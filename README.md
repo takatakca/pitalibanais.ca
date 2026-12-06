@@ -5,13 +5,14 @@
 | Élément | Information |
 |---|---|
 | Marque | Pita Libanais |
-| Domaine | pitalibanais.ca (à commander — pas encore acheté) |
+| Domaine | pitalibanais.ca (à commander — pas encore acheté ; aucun achat sans l'accord de Matt) |
 | Courriel de marque | pitalibanais.ca@gmail.com |
 | Téléphone | +1 450-999-4999 |
 | Heures | 11:00 – 23:00, tous les jours |
 | NDG | 6280 av. Somerled, Montréal QC H3X 2B6 |
 | Saint-Léonard | 5839 rue Jean-Talon E, Montréal QC H1S 1M4 |
-| Hochelaga | 3583 rue Sainte-Catherine E, Montréal QC H1W 3E4 |
 | Nom public | Groupe TAKATAK |
 
 > Information légale : Quadro Holdings Ltée, NEQ 1176760537.
+
+État vérifié et blocages : [docs/ETAT-2026-12-05.md](docs/ETAT-2026-12-05.md).
