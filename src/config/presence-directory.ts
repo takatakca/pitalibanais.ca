@@ -58,8 +58,9 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.social.facebook,
     locationScope: "brand",
     status: "active",
-    blurbEn: "PPP's main Facebook page — announcements, promos and kitchen updates.",
-    blurbFr: "La page Facebook principale de PPP — annonces, promos et nouvelles de la cuisine.",
+    blurbEn: "Pita Libanais's main Facebook page — announcements, promos and kitchen updates.",
+    blurbFr:
+      "La page Facebook principale de Pita Libanais — annonces, promos et nouvelles de la cuisine.",
     iconKey: "facebook",
   },
   {
@@ -80,8 +81,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.social.instagram,
     locationScope: "brand",
     status: "active",
-    blurbEn: "Food photos, drops and behind-the-counter moments from PPP.",
-    blurbFr: "Photos de plats, nouveautés et coulisses du comptoir PPP.",
+    blurbEn: "Food photos, drops and behind-the-counter moments from Pita Libanais.",
+    blurbFr: "Photos de plats, nouveautés et coulisses du comptoir Pita Libanais.",
     iconKey: "instagram",
   },
   {
@@ -92,9 +93,9 @@ export const presenceDirectory: PresenceRecord[] = [
     locationScope: "brand",
     status: "active",
     blurbEn:
-      "Short clips from the PPP kitchen — historically posted under the Montréal-Nord handle.",
+      "Short clips from the Pita Libanais kitchen — historically posted under the Montréal-Nord handle.",
     blurbFr:
-      "Courtes vidéos de la cuisine PPP — publiées historiquement sous le compte Montréal-Nord.",
+      "Courtes vidéos de la cuisine Pita Libanais — publiées historiquement sous le compte Montréal-Nord.",
     iconKey: "tiktok",
   },
   {
@@ -116,8 +117,10 @@ export const presenceDirectory: PresenceRecord[] = [
     url: pppBusiness.google.listingUrl,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Read and leave a Google review for the NDG location — PPP's primary listing.",
-    blurbFr: "Lisez et laissez un avis Google pour l'emplacement NDG — la fiche principale de PPP.",
+    blurbEn:
+      "Read and leave a Google review for the NDG location — Pita Libanais's primary listing.",
+    blurbFr:
+      "Lisez et laissez un avis Google pour l'emplacement NDG — la fiche principale de Pita Libanais.",
     iconKey: "google",
   },
   {
@@ -175,8 +178,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.discovery.restoEnLigne,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "PPP's directory entry on RestoEnLigne for the NDG location.",
-    blurbFr: "La fiche de PPP sur RestoEnLigne pour l'emplacement NDG.",
+    blurbEn: "Pita Libanais's directory entry on RestoEnLigne for the NDG location.",
+    blurbFr: "La fiche de Pita Libanais sur RestoEnLigne pour l'emplacement NDG.",
     iconKey: "resto-en-ligne",
   },
   {
@@ -199,8 +202,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.uberEats,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order PPP NDG for delivery or pickup through Uber Eats.",
-    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur Uber Eats.",
+    blurbEn: "Order Pita Libanais NDG for delivery or pickup through Uber Eats.",
+    blurbFr: "Commandez Pita Libanais NDG en livraison ou cueillette sur Uber Eats.",
     iconKey: "uber-eats",
   },
   {
@@ -210,8 +213,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.doorDash,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order PPP NDG for delivery or pickup through DoorDash.",
-    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur DoorDash.",
+    blurbEn: "Order Pita Libanais NDG for delivery or pickup through DoorDash.",
+    blurbFr: "Commandez Pita Libanais NDG en livraison ou cueillette sur DoorDash.",
     iconKey: "doordash",
   },
   {
@@ -221,8 +224,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.skip,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order PPP NDG for delivery or pickup through Skip.",
-    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur Skip.",
+    blurbEn: "Order Pita Libanais NDG for delivery or pickup through Skip.",
+    blurbFr: "Commandez Pita Libanais NDG en livraison ou cueillette sur Skip.",
     iconKey: "skip",
   },
   {

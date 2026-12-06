@@ -20,15 +20,15 @@ export function FreshFromPPP() {
       <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("Fresh from PPP", "Fraîchement de chez PPP")}
+            {t("Fresh from Pita Libanais", "Fraîchement de chez Pita Libanais")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-5xl">
             {t("Straight from the kitchen", "Tout droit de la cuisine")}
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             {t(
-              "A look at what's coming out of the kitchen, plus where to find PPP online.",
-              "Un aperçu de ce qui sort de la cuisine, et où retrouver PPP en ligne.",
+              "A look at what's coming out of the kitchen, plus where to find Pita Libanais online.",
+              "Un aperçu de ce qui sort de la cuisine, et où retrouver Pita Libanais en ligne.",
             )}
           </p>
         </div>
@@ -41,7 +41,7 @@ export function FreshFromPPP() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
+                  aria-label={`Visit Pita Libanais on ${s.name}`}
                   className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.05] hover:text-foreground focus-ppp"
                 >
                   <s.Icon className="h-3.5 w-3.5 text-primary" aria-hidden />

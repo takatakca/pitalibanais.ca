@@ -204,7 +204,7 @@ export function parseDoorDashDelivery(
 
 /** DoorDash's external_delivery_id: our order number plus a random suffix, one per quote round. */
 export function doorDashExternalId(orderNumber: string, random: string): string {
-  const base = orderNumber.replace(/[^A-Za-z0-9-]/g, "").slice(0, 40) || "PPP";
+  const base = orderNumber.replace(/[^A-Za-z0-9-]/g, "").slice(0, 40) || "Pita Libanais";
   return `${base}-${random.replace(/[^A-Za-z0-9]/g, "").slice(0, 10)}`;
 }
 

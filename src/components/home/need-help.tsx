@@ -44,7 +44,7 @@ export function NeedHelp() {
               className="press-tap inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-display text-xs uppercase tracking-widest text-primary-foreground focus-ppp"
             >
               <Phone className="h-3.5 w-3.5" />
-              {t("Call PPP", "Appeler PPP")}
+              {t("Call Pita Libanais", "Appeler Pita Libanais")}
             </a>
           )}
         </div>

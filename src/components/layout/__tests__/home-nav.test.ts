@@ -10,7 +10,7 @@ const promoTicker = readFileSync(
   "utf8",
 );
 
-describe("PPP Deals and Rewards public navigation", () => {
+describe("Pita Libanais Deals and Rewards public navigation", () => {
   it("routes both desktop and mobile Deals links to the existing /offers page", () => {
     expect(header.match(/navigation\.deals", href: "\/offers"/g)).toHaveLength(2);
     expect(header).not.toContain('href: "#deals"');

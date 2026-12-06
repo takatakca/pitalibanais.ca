@@ -91,7 +91,7 @@ export function draftLines(draft: UniversalOrderDraft): CheckoutLineInput[] {
 
 /** Short number said to the customer and shown on the Clover ticket. */
 export function websiteOrderNumber(orderId: string): string {
-  return `PPP-${orderId
+  return `PL-${orderId
     .replace(/[^a-z0-9]/gi, "")
     .slice(-5)
     .toUpperCase()}`;
@@ -135,7 +135,7 @@ export const cloverOrderAdapter: OrderAdapter = {
   getOrder: async () => ({
     ok: false,
     code: "invalid_request",
-    message: "Read orders from the PPP order service.",
+    message: "Read orders from the Pita Libanais order service.",
   }),
   listOrders: async () => ({ ok: true, data: [] }),
   cancelOrder: async () => ({

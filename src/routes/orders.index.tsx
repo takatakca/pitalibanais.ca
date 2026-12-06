@@ -10,14 +10,14 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/orders/")({
   head: () => ({
     meta: [
-      { title: "My Orders | PPP Pizzeria" },
+      { title: "My Orders | Pita Libanais" },
       {
         name: "description",
         content:
-          "Follow your PPP Pizzeria orders — received, preparing, ready and completed — from the Notre-Dame-de-Grâce kitchen.",
+          "Follow your Pita Libanais orders — received, preparing, ready and completed — from the Notre-Dame-de-Grâce kitchen.",
       },
-      { property: "og:title", content: "My Orders | PPP Pizzeria" },
-      { property: "og:description", content: "Follow your PPP Pizzeria orders." },
+      { property: "og:title", content: "My Orders | Pita Libanais" },
+      { property: "og:description", content: "Follow your Pita Libanais orders." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/orders") },

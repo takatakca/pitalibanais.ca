@@ -16,16 +16,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers at PPP Pizzeria | Work With PPP" },
+      { title: "Careers at Pita Libanais | Work With Pita Libanais" },
       {
         name: "description",
         content:
-          "Kitchen, counter and delivery roles at PPP Pizzeria Montréal. See what it's like to work with PPP and how to apply.",
+          "Kitchen, counter and delivery roles at Pita Libanais Montréal. See what it's like to work with Pita Libanais and how to apply.",
       },
-      { property: "og:title", content: "Careers at PPP Pizzeria" },
+      { property: "og:title", content: "Careers at Pita Libanais" },
       {
         property: "og:description",
-        content: "Work with PPP — kitchen, counter and delivery roles.",
+        content: "Work with Pita Libanais — kitchen, counter and delivery roles.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,8 +39,8 @@ export const Route = createFileRoute("/careers")({
 const roles = [
   {
     icon: ChefHat,
-    en: { t: "Kitchen", d: "Line cooks and prep, rotisserie, pizza and fry stations." },
-    fr: { t: "Cuisine", d: "Cuisiniers et préparation, rôtisserie, pizza et friture." },
+    en: { t: "Kitchen", d: "Line cooks and prep, grill, pita and fry stations." },
+    fr: { t: "Cuisine", d: "Cuisiniers et préparation, grill, pitas et friture." },
   },
   {
     icon: Users,
@@ -66,8 +66,11 @@ const roles = [
   },
   {
     icon: Wrench,
-    en: { t: "Management", d: "Shift leads and store management across PPP locations." },
-    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans les emplacements PPP." },
+    en: { t: "Management", d: "Shift leads and store management across Pita Libanais locations." },
+    fr: {
+      t: "Gestion",
+      d: "Chefs de quart et gestion de commerce dans les emplacements Pita Libanais.",
+    },
   },
 ];
 
@@ -97,7 +100,7 @@ function CareersPage() {
               {t("Careers", "Carrières")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Work with PPP", "Travaillez chez PPP")}
+              {t("Work with Pita Libanais", "Travaillez chez Pita Libanais")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
@@ -139,15 +142,15 @@ function CareersPage() {
           <div className="mx-auto max-w-[70rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal className="max-w-2xl">
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Life at PPP", "La vie chez PPP")}
+                {t("Life at Pita Libanais", "La vie chez Pita Libanais")}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t("Real kitchens, real teams", "De vraies cuisines, de vraies équipes")}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "PPP crews cook rotisserie, pizza and poutine to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
-                  "Les équipes PPP cuisinent rôtisserie, pizza et poutine sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
+                  "Pita Libanais crews cook shish taouk, shawarma and pitas to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
+                  "Les équipes Pita Libanais cuisinent shish taouk, shawarma et pitas sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
                 )}
               </p>
             </Reveal>

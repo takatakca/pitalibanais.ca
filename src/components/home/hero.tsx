@@ -11,9 +11,9 @@ import { pppBusiness } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
 
 const cravings = [
+  { en: "Shish taouk", fr: "Shish taouk" },
+  { en: "Shawarma", fr: "Shawarma" },
   { en: "Poutine", fr: "Poutine" },
-  { en: "Chicken", fr: "Poulet" },
-  { en: "Pizza", fr: "Pizza" },
   { en: "Shawarma", fr: "Shawarma" },
   { en: "Burger", fr: "Burger" },
   { en: "Combos", fr: "Combos" },
@@ -66,7 +66,7 @@ export function Hero() {
                 {t("Craving", "Envie de")}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
-                <span className="text-flame">{t("PPP?", "PPP?")}</span>
+                <span className="text-flame">{t("Pita Libanais?", "Pita Libanais?")}</span>
               </span>
             </h1>
             <p
@@ -74,8 +74,8 @@ export function Hero() {
               style={{ animationDelay: "280ms" }}
             >
               {t(
-                `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
-                `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
+                `Lebanese · shish taouk · shawarma, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
+                `Libanais · shish taouk · shawarma, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
               )}
             </p>
 

@@ -62,7 +62,7 @@ export function MarketingPreferencesPanel({ className = "" }: { className?: stri
   return (
     <section className={`border border-border bg-card p-5 ${className}`}>
       <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-        {t("PPP Member", "Membre PPP")}
+        {t("Pita Libanais Member", "Membre Pita Libanais")}
       </p>
       <h2 className="mt-1 font-display text-3xl uppercase leading-none">
         {t("Communication preferences", "Préférences de communication")}

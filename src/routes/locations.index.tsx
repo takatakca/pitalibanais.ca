@@ -13,16 +13,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/locations/")({
   head: () => ({
     meta: [
-      { title: "PPP Pizzeria Locations | Montréal & Area" },
+      { title: "Pita Libanais Locations | Montréal & Area" },
       {
         name: "description",
         content:
-          "Every PPP Pizzeria location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Every Pita Libanais location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
       },
-      { property: "og:title", content: "PPP Pizzeria Locations" },
+      { property: "og:title", content: "Pita Libanais Locations" },
       {
         property: "og:description",
-        content: "Find an open PPP, see what's coming soon, and read our location history.",
+        content:
+          "Find an open Pita Libanais, see what's coming soon, and read our location history.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },

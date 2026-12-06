@@ -21,7 +21,7 @@ const {
 const { cookieFrom, signValue, verifyValue } = await import("../signed-cookie");
 
 const ISSUER = DEFAULT_TAKATAK_ISSUER;
-const SITE = "https://pppmtl.com";
+const SITE = "https://pitalibanais.ca";
 let key: CryptoKey;
 let jwk: JWK;
 let otherKey: CryptoKey;

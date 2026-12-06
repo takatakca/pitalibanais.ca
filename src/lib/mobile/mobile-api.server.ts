@@ -302,7 +302,7 @@ export function requestOrigin(request: Request): string {
     const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
     return `${proto === "http" && !/^(localhost|127\.)/.test(host) ? "https" : proto}://${host}`;
   } catch {
-    return "https://pppmtl.com";
+    return "https://pitalibanais.ca";
   }
 }
 

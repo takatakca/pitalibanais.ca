@@ -26,13 +26,13 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/help")({
   head: () => ({
     meta: [
-      { title: "PPP Pizzeria Help Centre | Orders, Delivery & Account" },
+      { title: "Pita Libanais Help Centre | Orders, Delivery & Account" },
       {
         name: "description",
         content:
-          "Get help with a PPP Pizzeria order, delivery on Uber Eats, DoorDash or Skip, your PPP account, and questions about the menu, hours and locations.",
+          "Get help with a Pita Libanais order, delivery on Uber Eats, DoorDash or Skip, your Pita Libanais account, and questions about the menu, hours and locations.",
       },
-      { property: "og:title", content: "PPP Pizzeria Help Centre" },
+      { property: "og:title", content: "Pita Libanais Help Centre" },
       {
         property: "og:description",
         content: "Order help, delivery help, account help and restaurant questions, in one place.",
@@ -85,7 +85,7 @@ function HelpPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            PPP {pppBusiness.shortLocationName}
+            Pita Libanais {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {tr("help.title")}
@@ -182,7 +182,11 @@ function HelpPage() {
                     to="/account"
                     className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
                   >
-                    {t("Open My PPP", "Ouvrir Mon PPP", "Abrir Mi PPP")}
+                    {t(
+                      "Open My Pita Libanais",
+                      "Ouvrir Mon Pita Libanais",
+                      "Abrir Mi Pita Libanais",
+                    )}
                   </Link>
                   <Link
                     to="/account/forgot-password"

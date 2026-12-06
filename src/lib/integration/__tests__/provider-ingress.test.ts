@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MAX_WEBHOOK_BYTES } from "../core/webhook-body.server";
 import { Route } from "@/routes/api/public/webhooks/provider";
 
-const endpoint = "https://pppmtl.com/api/public/webhooks/provider?provider=urbanpiper";
+const endpoint = "https://pitalibanais.ca/api/public/webhooks/provider?provider=urbanpiper";
 
 /** Exercise the actual public route without sending a network request. */
 const route = Route as unknown as {

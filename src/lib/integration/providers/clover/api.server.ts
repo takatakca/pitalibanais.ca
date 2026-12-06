@@ -22,7 +22,7 @@ import {
 const TIMEOUT_MS = 12_000;
 const CACHE_MS = 5 * 60_000;
 /** Clover's Hosted Checkout reference lists User-Agent as a required header. */
-const USER_AGENT = "PPPMTL/1.0 (+https://pppmtl.com)";
+const USER_AGENT = "PPPMTL/1.0 (+https://pitalibanais.ca)";
 
 type Json = Record<string, unknown>;
 

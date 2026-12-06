@@ -28,13 +28,13 @@ export function IdentityGate({
         {t("Before you check out", "Avant de commander")}
       </p>
       <h2 className="mt-1 font-display text-3xl uppercase leading-[0.9] sm:text-4xl">
-        {t("Get your PPP points.", "Obtenez vos points PPP.")}
+        {t("Get your Pita Libanais points.", "Obtenez vos points Pita Libanais.")}
       </h2>
       <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
         <Star className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         {t(
-          "Sign in to attach this order to your PPP account and earn eligible rewards.",
-          "Connectez-vous pour associer cette commande à votre compte PPP et gagner des récompenses admissibles.",
+          "Sign in to attach this order to your Pita Libanais account and earn eligible rewards.",
+          "Connectez-vous pour associer cette commande à votre compte Pita Libanais et gagner des récompenses admissibles.",
         )}
       </p>
 

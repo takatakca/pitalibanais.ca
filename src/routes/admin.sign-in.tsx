@@ -5,7 +5,7 @@ import { signInAdmin } from "@/lib/security/admin.functions";
 export const Route = createFileRoute("/admin/sign-in")({
   head: () => ({
     meta: [
-      { title: "Administrator sign in | PPP" },
+      { title: "Administrator sign in | Pita Libanais" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -47,7 +47,7 @@ function AdminSignIn() {
     <main className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="w-full max-w-md border border-border bg-card p-6 sm:p-8">
         <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-          PPP · Internal operations
+          Pita Libanais · Internal operations
         </p>
         <h1 className="mt-3 font-display text-3xl uppercase">Administrator sign in</h1>
         <p className="mt-3 text-sm text-muted-foreground">

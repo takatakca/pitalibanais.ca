@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { DEFAULT_BRAND_ID } from "@/config/brands";
 import {
   Outlet,
   Link,
@@ -133,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== DEFAULT_BRAND_ID) return franchiseHead(brand, currentIsPreview());
     return pppHead();
   },
   shellComponent: RootShell,
@@ -147,24 +148,27 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
+      { title: "Pita Libanais Montreal NDG | Shish taouk, Shawarma & repas à partager" },
       {
         name: "description",
         content:
-          "Order PPP Pizzeria Montreal (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, PPP Rewards and gift cards.",
+          "Order Pita Libanais Montreal (Notre-Dame-de-Grâce) for pickup or delivery. Lebanese plates and pitas to share, shish taouk and shawarma, Pita Libanais Rewards and gift cards.",
       },
-      { name: "author", content: "PPP Pizzeria Montreal" },
-      { property: "og:title", content: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
+      { name: "author", content: "Pita Libanais Montreal" },
+      {
+        property: "og:title",
+        content: "Pita Libanais Montreal NDG | Shish taouk, Shawarma & repas à partager",
+      },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn PPP Rewards.",
+          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn Pita Libanais Rewards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "PPP NDG" },
+      { name: "apple-mobile-web-app-title", content: "Pita Libanais NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
@@ -212,8 +216,8 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
-            {/* PPP's own sign-up offer: only on PPP's domain. */}
-            {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
+            {/* Pita Libanais's own sign-up offer: only on Pita Libanais's domain. */}
+            {(brandId ?? DEFAULT_BRAND_ID) === DEFAULT_BRAND_ID && <AcquisitionPopup />}
           </CustomerSessionProvider>
         </PPPProvider>
       </BrandProvider>

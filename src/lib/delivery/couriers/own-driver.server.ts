@@ -53,7 +53,7 @@ export function driverMessage(request: CourierRequest): string {
   const note = dropoffNote(request.dropoff.address);
   return truncate(
     [
-      `PPP ${request.orderNumber} — livraison / delivery`,
+      `Pita Libanais ${request.orderNumber} — livraison / delivery`,
       `Ramassage / Pickup: ${addressOneLine(request.pickup.address)}`,
       `Client: ${request.dropoff.contactName} ${request.dropoff.phoneE164}`,
       `Adresse / Drop-off: ${addressOneLine(request.dropoff.address)}`,

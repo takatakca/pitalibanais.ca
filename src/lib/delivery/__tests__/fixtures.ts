@@ -52,7 +52,7 @@ export function paidDeliveryOrder(overrides: Partial<InternalOrder> = {}): Inter
   const id = overrides.id ?? newOrderId();
   return {
     id,
-    orderNumber: "PPP-AB12C",
+    orderNumber: "PL-AB12C",
     customerId: null,
     locationId: "loc-ndg-somerled",
     providerLocationId: null,

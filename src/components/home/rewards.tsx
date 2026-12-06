@@ -64,10 +64,10 @@ export function Rewards() {
             <TierDial />
             <div>
               <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground/80">
-                PPP Rewards
+                Pita Libanais Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
-                {t("PPP", "Les", "Las")}
+                {t("Pita Libanais", "Les", "Las")}
                 <br />
                 {t("rewards", "récompenses", "recompensas")}
                 <br />
@@ -77,9 +77,9 @@ export function Rewards() {
           </div>
           <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
             {t(
-              "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
-              "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
-              "PPP Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
+              "Pita Libanais Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
+              "Les récompenses Pita Libanais sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
+              "Pita Libanais Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -107,8 +107,8 @@ export function Rewards() {
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               {t(
-                "Preview PPP gift cards; online purchase is not available yet.",
-                "Découvrez les cartes-cadeaux PPP; l'achat en ligne n'est pas encore disponible.",
+                "Preview Pita Libanais gift cards; online purchase is not available yet.",
+                "Découvrez les cartes-cadeaux Pita Libanais; l'achat en ligne n'est pas encore disponible.",
               )}
             </p>
             <Link

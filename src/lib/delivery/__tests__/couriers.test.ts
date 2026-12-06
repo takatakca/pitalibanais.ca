@@ -282,10 +282,10 @@ describe("DoorDash Drive", () => {
       external_delivery_id: result.quote.quoteId,
       locale: "fr-CA",
       pickup_address: "6280 Av. Somerled, Montréal, QC H3X 2B6, Canada",
-      pickup_business_name: "PPP Pizzeria — NDG",
+      pickup_business_name: "Pita Libanais — NDG",
       pickup_phone_number: "+14509994999",
-      pickup_instructions: expect.stringContaining("PPP-AB12C"),
-      pickup_reference_tag: "PPP-AB12C",
+      pickup_instructions: expect.stringContaining("PL-AB12C"),
+      pickup_reference_tag: "PL-AB12C",
       dropoff_address: "5555 Av. de Monkland, Montréal, QC H4A 1C9, Canada",
       dropoff_phone_number: "+15145550199",
       dropoff_instructions: "App./Apt 4 — Sonnez au 4",
@@ -293,7 +293,7 @@ describe("DoorDash Drive", () => {
       dropoff_contact_family_name: "Tremblay",
       order_value: 3448,
     });
-    expect(result.quote.quoteId).toMatch(/^PPP-AB12C-[a-z0-9]+$/);
+    expect(result.quote.quoteId).toMatch(/^PL-AB12C-[a-z0-9]+$/);
   });
 
   it("reports DoorDash's refusal (outside coverage) without a price", async () => {
@@ -310,11 +310,11 @@ describe("DoorDash Drive", () => {
   it("accepts the quote with the tip and reads the delivery", async () => {
     stubEnv(DD_ENV);
     const calls = mockFetch((call) =>
-      call.url.endsWith("/drive/v2/quotes/PPP-AB12C-abc/accept")
+      call.url.endsWith("/drive/v2/quotes/PL-AB12C-abc/accept")
         ? {
             status: 200,
             body: {
-              external_delivery_id: "PPP-AB12C-abc",
+              external_delivery_id: "PL-AB12C-abc",
               delivery_status: "created",
               fee: 975,
               tip: 300,
@@ -329,7 +329,7 @@ describe("DoorDash Drive", () => {
     );
     const quote: StoredQuote = {
       provider: "doordash",
-      quoteId: "PPP-AB12C-abc",
+      quoteId: "PL-AB12C-abc",
       feeCents: 975,
       currency: "CAD",
       pickupEta: null,
@@ -348,7 +348,7 @@ describe("DoorDash Drive", () => {
     expect(result).toMatchObject({
       ok: true,
       update: {
-        externalId: "PPP-AB12C-abc",
+        externalId: "PL-AB12C-abc",
         status: "requested",
         trackingUrl: "https://doordash.com/drive/portal/track/abc",
         feeCents: 975,
@@ -368,7 +368,7 @@ describe("DoorDash Drive", () => {
       request: request(),
       quote: {
         provider: "doordash",
-        quoteId: "PPP-AB12C-abc",
+        quoteId: "PL-AB12C-abc",
         feeCents: 975,
         currency: "CAD",
         pickupEta: null,
@@ -387,28 +387,28 @@ describe("DoorDash Drive", () => {
     stubEnv(DD_ENV);
     let answer = 200;
     const calls = mockFetch((call) =>
-      call.url.endsWith("/drive/v2/deliveries/PPP-AB12C-abc/cancel") && call.method === "PUT"
+      call.url.endsWith("/drive/v2/deliveries/PL-AB12C-abc/cancel") && call.method === "PUT"
         ? {
             status: answer,
             body:
               answer === 200
-                ? { external_delivery_id: "PPP-AB12C-abc", delivery_status: "cancelled" }
+                ? { external_delivery_id: "PL-AB12C-abc", delivery_status: "cancelled" }
                 : { code: "conflict", message: "cannot cancel" },
           }
         : null,
     );
-    expect(await doorDashProvider.cancel("PPP-AB12C-abc")).toMatchObject({
+    expect(await doorDashProvider.cancel("PL-AB12C-abc")).toMatchObject({
       ok: true,
       update: { status: "cancelled" },
     });
     answer = 409;
-    expect(await doorDashProvider.cancel("PPP-AB12C-abc")).toMatchObject({
+    expect(await doorDashProvider.cancel("PL-AB12C-abc")).toMatchObject({
       ok: false,
       notCancellable: true,
       notFound: false,
     });
     answer = 404;
-    expect(await doorDashProvider.cancel("PPP-AB12C-abc")).toMatchObject({
+    expect(await doorDashProvider.cancel("PL-AB12C-abc")).toMatchObject({
       ok: false,
       notFound: true,
     });
@@ -564,12 +564,12 @@ describe("Uber Direct", () => {
     const body = json<Record<string, unknown>>(calls.find((c) => c.url.endsWith("/deliveries")));
     expect(body).toMatchObject({
       quote_id: "dqt_test_quote",
-      pickup_name: "PPP Pizzeria — NDG",
+      pickup_name: "Pita Libanais — NDG",
       dropoff_name: "Marie Tremblay",
       dropoff_phone_number: "+15145550199",
       dropoff_notes: "App./Apt 4 — Sonnez au 4",
-      external_id: "PPP-AB12C",
-      manifest_reference: "PPP-AB12C-abcdef",
+      external_id: "PL-AB12C",
+      manifest_reference: "PL-AB12C-abcdef",
       idempotency_key: "dsp_0123456789abcdef",
       tip: 300,
     });

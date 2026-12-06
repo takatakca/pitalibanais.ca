@@ -74,8 +74,8 @@ export function GoogleTrustCard({
 
         <p className="mt-4 max-w-md text-sm text-muted-foreground">
           {t(
-            "Google is PPP's main listing. Every rating and comment there is written by real customers — read them, or add yours after your next order.",
-            "Google est la fiche principale de PPP. Chaque note et commentaire y est écrit par de vrais clients — lisez-les, ou ajoutez le vôtre après votre prochaine commande.",
+            "Google is Pita Libanais's main listing. Every rating and comment there is written by real customers — read them, or add yours after your next order.",
+            "Google est la fiche principale de Pita Libanais. Chaque note et commentaire y est écrit par de vrais clients — lisez-les, ou ajoutez le vôtre après votre prochaine commande.",
           )}
         </p>
       </div>
@@ -94,7 +94,7 @@ export function GoogleTrustCard({
           }
           className="press-tap inline-flex items-center justify-center gap-2 bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
         >
-          {t("Read PPP reviews on Google", "Lire les avis PPP sur Google")}
+          {t("Read Pita Libanais reviews on Google", "Lire les avis Pita Libanais sur Google")}
           <ArrowUpRight className="h-4 w-4" />
         </a>
       </div>

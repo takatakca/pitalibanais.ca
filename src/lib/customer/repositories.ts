@@ -28,7 +28,7 @@ function unavailable<T>(): Promise<AuthResult<T>> {
     ok: false,
     code: "unavailable",
     message:
-      "PPP accounts are coming soon. Nothing was saved — please try again once accounts open.",
+      "Pita Libanais accounts are coming soon. Nothing was saved — please try again once accounts open.",
   });
 }
 

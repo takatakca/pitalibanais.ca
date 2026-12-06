@@ -37,7 +37,7 @@ export interface BmoTokens {
 }
 
 const env = (k: string) => process.env[k]?.trim() || "";
-const siteUrl = () => (env("PUBLIC_SITE_URL") || "https://pppmtl.com").replace(/\/+$/, "");
+const siteUrl = () => (env("PUBLIC_SITE_URL") || "https://pitalibanais.ca").replace(/\/+$/, "");
 export const bmoRedirectUri = () => `${siteUrl()}/auth/bmo/callback`;
 
 function derivedKey(purpose: string): Buffer | null {

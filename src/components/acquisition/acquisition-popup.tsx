@@ -97,11 +97,11 @@ export function AcquisitionPopup() {
         className="panel-in relative flex max-h-[92dvh] w-full flex-col overflow-y-auto border border-border bg-card shadow-[0_40px_120px_-40px_oklch(0_0_0/0.9)] sm:max-h-[88vh] sm:w-[min(62rem,94vw)] sm:flex-row"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        {/* Food panel — real PPP catalog photography, cropped and vignetted */}
+        {/* Food panel — real Pita Libanais catalog photography, cropped and vignetted */}
         <div className="relative h-[180px] shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
           <img
             src={popupFood}
-            alt="PPP Pizzeria rotisserie plate"
+            alt="Pita Libanais plate"
             className="image-in h-full w-full object-cover object-center"
             loading="lazy"
             decoding="async"
@@ -110,7 +110,7 @@ export function AcquisitionPopup() {
           <div className="absolute inset-y-0 right-0 hidden w-px bg-primary/60 sm:block" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-primary/60 sm:hidden" />
           <p className="absolute bottom-3 left-4 font-display text-sm uppercase tracking-[0.35em] text-foreground/80">
-            PPP Pizzeria
+            Pita Libanais
           </p>
         </div>
 

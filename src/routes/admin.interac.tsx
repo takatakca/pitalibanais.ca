@@ -17,7 +17,7 @@ import {
 export const Route = createFileRoute("/admin/interac")({
   head: () => ({
     meta: [
-      { title: "Interac orders | PPP internal" },
+      { title: "Interac orders | Pita Libanais internal" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -141,7 +141,7 @@ function InteracScreen() {
       <header className="flex flex-wrap items-center gap-3 border border-border bg-card p-4">
         <div className="mr-auto">
           <p className="font-display text-xs uppercase tracking-[0.35em] text-accent">
-            PPP internal
+            Pita Libanais internal
           </p>
           <h1 className="font-display text-3xl uppercase leading-none sm:text-4xl">
             Interac orders

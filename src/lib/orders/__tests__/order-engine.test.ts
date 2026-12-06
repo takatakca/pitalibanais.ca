@@ -204,7 +204,7 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     const other = restaurantLocations.find(
       (location) => !product.locationIds.includes(location.id),
     );
-    if (!other) throw new Error("Expected another real PPP location");
+    if (!other) throw new Error("Expected another real Pita Libanais location");
     const request = { ...requestFor(product), locationId: other.id };
     expect(validateOrder(request).errors.map((e) => e.code)).toContain("item_unavailable");
     expect(createOrder(request).ok).toBe(false);
@@ -354,7 +354,7 @@ describe("order mapping", () => {
     expect(universal.lines[0]?.modifiers[0]?.externalChoiceId).toBe("TEST-LG");
   });
 
-  it("retains the PPP destination and delivery details without vendor payloads", () => {
+  it("retains the Pita Libanais destination and delivery details without vendor payloads", () => {
     const universal = orderToUniversalDraft(order);
     expect(universal.locationId).toBe("ndg");
     expect(universal.orderType).toBe("DELIVERY");

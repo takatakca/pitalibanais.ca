@@ -52,5 +52,5 @@ export const sourceStorefront = {
   address: "6284 Av Somerled, Montréal, QC",
   storeSlug: "po-poulet-ndg-montréal-27982486",
   url: "https://www.doordash.com/en-CA/store/po-poulet-ndg-montr%C3%A9al-27982486/110185563/",
-  note: "A separate 'PPP Pizzeria' storefront is indexed publicly with overlapping products and different prices. No item from it is imported.",
+  note: "A separate 'Pita Libanais' storefront is indexed publicly with overlapping products and different prices. No item from it is imported.",
 } as const;

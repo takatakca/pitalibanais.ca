@@ -27,7 +27,7 @@ export function FranchiseCareers() {
             {t("Franchise", "Franchise")}
           </p>
           <h2 className="font-display text-4xl uppercase leading-[0.86] sm:text-6xl lg:text-7xl">
-            {t("Bring PPP to", "Amenez PPP dans")}
+            {t("Bring Pita Libanais to", "Amenez Pita Libanais dans")}
             <br />
             <span className="text-flame">{t("your city", "votre ville")}</span>
           </h2>
@@ -62,7 +62,7 @@ export function FranchiseCareers() {
                 {t("Careers", "Carrières")}
               </p>
               <h2 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-                {t("Work with PPP", "Travaillez chez PPP")}
+                {t("Work with Pita Libanais", "Travaillez chez Pita Libanais")}
               </h2>
               <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                 {t(

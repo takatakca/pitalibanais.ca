@@ -26,13 +26,13 @@ import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 export const Route = createFileRoute("/track")({
   head: () => ({
     meta: [
-      { title: "Track your order | PPP Pizzeria Montréal" },
+      { title: "Track your order | Pita Libanais Montréal" },
       {
         name: "description",
         content:
-          "Find out where to track a PPP Pizzeria order — PPP Direct, phone orders, Uber Eats, DoorDash or Skip the Dishes.",
+          "Find out where to track a Pita Libanais order — Pita Libanais Direct, phone orders, Uber Eats, DoorDash or Skip the Dishes.",
       },
-      { property: "og:title", content: "Track your PPP order" },
+      { property: "og:title", content: "Track your Pita Libanais order" },
       {
         property: "og:description",
         content: "Pick the way you ordered to find the right place to check its status.",
@@ -153,7 +153,7 @@ function TrackPage() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {(
               [
-                { key: "ppp_direct", en: "PPP Direct", fr: "PPP Direct" },
+                { key: "ppp_direct", en: "Pita Libanais Direct", fr: "Pita Libanais Direct" },
                 { key: "phone", en: "Phone", fr: "Téléphone" },
                 { key: "uber_eats", en: "Uber Eats", fr: "Uber Eats" },
                 { key: "doordash", en: "DoorDash", fr: "DoorDash" },
@@ -178,7 +178,7 @@ function TrackPage() {
           {provider === "ppp_direct" && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Live PPP Direct tracking", "Suivi PPP Direct en direct")}
+                {t("Live Pita Libanais Direct tracking", "Suivi Pita Libanais Direct en direct")}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
@@ -207,8 +207,8 @@ function TrackPage() {
                 {lookupTried && !lookupError && !foundOrder && (
                   <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
                     {t(
-                      "We couldn't find a PPP Direct order with those details. Phone and marketplace orders are tracked in the app you used.",
-                      "Nous n'avons pas trouvé de commande PPP Direct avec ces détails. Les commandes téléphoniques et par plateforme se suivent dans l'application utilisée.",
+                      "We couldn't find a Pita Libanais Direct order with those details. Phone and marketplace orders are tracked in the app you used.",
+                      "Nous n'avons pas trouvé de commande Pita Libanais Direct avec ces détails. Les commandes téléphoniques et par plateforme se suivent dans l'application utilisée.",
                     )}
                   </p>
                 )}
@@ -248,7 +248,10 @@ function TrackPage() {
                   to="/order"
                   className="press-tap inline-flex items-center border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
                 >
-                  {t("Place a PPP Direct order", "Passer une commande PPP Direct")}
+                  {t(
+                    "Place a Pita Libanais Direct order",
+                    "Passer une commande Pita Libanais Direct",
+                  )}
                 </Link>
                 <CallbackSheet defaultReason="order_issue" />
               </div>
@@ -262,8 +265,8 @@ function TrackPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Phone orders are not stored in PPP online yet. For a real-time answer, please call the location directly.",
-                  "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez PPP. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
+                  "Phone orders are not stored in Pita Libanais online yet. For a real-time answer, please call the location directly.",
+                  "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez Pita Libanais. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
                 )}
               </p>
               <form onSubmit={handleLookup} className="mt-5 grid max-w-md gap-3">
@@ -320,8 +323,8 @@ function TrackPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — PPP does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — PPP n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
+                  `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — Pita Libanais does not have access to live status for marketplace orders.`,
+                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — Pita Libanais n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
                 )}
               </p>
               <a

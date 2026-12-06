@@ -61,7 +61,7 @@ export function bmoSettings(): BmoSettings {
     clientSecret: env("BMO_CLIENT_SECRET"),
     apiKey: env("BMO_API_KEY") || env("BMO_CLIENT_ID"),
     creditorAccount: env("BMO_CREDITOR_ACCOUNT"),
-    creditorName: env("BMO_CREDITOR_NAME") || "PPP Pizzeria",
+    creditorName: env("BMO_CREDITOR_NAME") || "Pita Libanais",
     creditorAgentId: env("BMO_CREDITOR_AGENT_ID") || "001",
     encrypt: !/^(off|false|no|0)$/i.test(env("BMO_PAYLOAD_ENCRYPTION")),
     bmoPublicKey: pem("BMO_ENCRYPTION_PUBLIC_KEY"),

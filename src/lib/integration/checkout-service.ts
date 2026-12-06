@@ -11,7 +11,7 @@ import { createServerFn } from "@tanstack/react-start";
 import type { IntegrationResult, UniversalOrder, UniversalOrderDraft } from "./core/contracts";
 import type { OrderQuote } from "./core/adapter";
 
-const NOT_CONNECTED = "Online ordering is completed by phone until PPP Direct opens.";
+const NOT_CONNECTED = "Online ordering is completed by phone until Pita Libanais Direct opens.";
 
 function validateDraft(draft: UniversalOrderDraft): string | null {
   if (!draft.locationId) return "Choose a restaurant first.";

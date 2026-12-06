@@ -139,7 +139,7 @@ export interface Brand {
  * The phone on the Google Business Profiles of the brands (same NAP everywhere), shown until each brand has its own
  * line. Google notes 2026-10-08: (450) 999-4999 on every profile except Café Bolon NDG and Gâteau Montréal NDG.
  */
-export const GROUP_PHONE = { display: "(450) 999-4999", e164: "+14509994999" } as const;
+export const GROUP_PHONE = { display: "450-999-4999", e164: "+14509994999" } as const;
 
 /**
  * Clover Online Ordering page of the On2GO.ca merchant: the first "Commander" button of every brand that cooks at
@@ -203,14 +203,11 @@ const both = (
     orderLinks: stLeonard,
     ...(google.stLeonard ? { googleCid: google.stLeonard } : {}),
   },
-  // Owner, 2026-10-10: every brand is also served at Hochelaga. No store links recorded there yet.
-  { kitchen: "hochelaga", orderLinks: [] },
 ];
 
 const KITCHENS_FR =
-  "dans nos cuisines de Notre-Dame-de-Grâce (NDG), de Saint-Léonard et d’Hochelaga, à Montréal";
-const KITCHENS_EN =
-  "in our kitchens in Notre-Dame-de-Grâce (NDG), Saint-Léonard and Hochelaga, Montréal";
+  "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
+const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
 export const BRANDS: Brand[] = [
   {
@@ -263,7 +260,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -631,7 +627,7 @@ export const BRANDS: Brand[] = [
   },
   {
     id: "pitalibanais",
-    domain: "pitalibanais.pppmtl.com",
+    domain: "pitalibanais.ca",
     name: "Pita Libanais",
     icon: "pita",
     primary: "#b3261e",
@@ -707,15 +703,7 @@ export const BRANDS: Brand[] = [
           note: "hidden",
         },
       ],
-      [
-        {
-          platform: "ubereats",
-          uuid: "c6b9e38d-15da-4771-9bcc-7cfa9f9abea9",
-          slug: "pita-libanais-hochelaga",
-          live: false,
-          note: "hidden",
-        },
-      ],
+      [],
     ),
     phone: null,
     email: null,
@@ -1495,7 +1483,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -1577,7 +1564,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -1841,7 +1827,22 @@ export const BRANDS: Brand[] = [
   },
 ];
 
-export const DEFAULT_BRAND_ID: BrandId = "ppp";
+/**
+ * The brand this deployment IS (the one served on unknown hosts, with the full site: home, menu, offers, rewards,
+ * order, contact). `pitalibanais` for this site. `VITE_SITE_BRAND` overrides it at build time (the test suite sets it
+ * to `ppp` so the order engine keeps being tested on the whole shared Clover catalog).
+ */
+function configuredDefaultBrand(): BrandId {
+  // process.env first (server and tests); Vite inlines import.meta.env at build time for the browser bundle.
+  const fromProcess = typeof process !== "undefined" ? process.env["VITE_SITE_BRAND"] : undefined;
+  const fromVite = (import.meta as { env?: Record<string, string | undefined> }).env?.[
+    "VITE_SITE_BRAND"
+  ];
+  const raw = fromProcess ?? fromVite;
+  return BRANDS.some((b) => b.id === raw) ? (raw as BrandId) : "pitalibanais";
+}
+
+export const DEFAULT_BRAND_ID: BrandId = configuredDefaultBrand();
 
 const byId = new Map(BRANDS.map((b) => [b.id, b]));
 
@@ -1852,7 +1853,7 @@ export function getBrand(id: BrandId): Brand {
 /**
  * Host → brand. Accepts the brand host itself, `www.` and `preview.` in front of it, Coolify / sslip preview hosts
  * (`ooeuf-ca.31-220-96-134.sslip.io`: first label = the host with dashes) and local hosts (`ooeuf.localhost`,
- * `ooeuf-ca.localhost`). Anything else is PPP.
+ * `ooeuf-ca.localhost`). Anything else is Pita Libanais (the default brand of this site).
  */
 export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
@@ -1933,7 +1934,7 @@ export function uuidToBase64Url(uuid: string): string {
  * NDG is never shown or linked, owner's order).
  */
 export function listKitchens(site: Brand): KitchenId[] {
-  return site.id === "popoulet" ? ["st-leonard", "hochelaga"] : ["ndg", "st-leonard", "hochelaga"];
+  return site.id === "popoulet" ? ["st-leonard"] : ["ndg", "st-leonard"];
 }
 
 /** The kitchen a site shows first: its own brand's first kitchen, if listed. */

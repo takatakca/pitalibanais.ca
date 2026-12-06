@@ -6,6 +6,7 @@ import {
   isPreviewHost,
   orderLinkUrl,
   resolveBrandId,
+  DEFAULT_BRAND_ID,
   uuidToBase64Url,
   formatTime,
   listKitchens,
@@ -49,7 +50,7 @@ describe("brand registry", () => {
     const text = JSON.stringify(BRANDS);
     expect(text).not.toContain("27982486");
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
-    expect(popoulet.kitchens.map((k) => k.kitchen)).toEqual(["st-leonard", "hochelaga"]);
+    expect(popoulet.kitchens.map((k) => k.kitchen)).toEqual(["st-leonard"]);
     expect(llmsTxt(popoulet)).not.toContain("Somerled");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("Somerled");
   });
@@ -66,13 +67,13 @@ describe("brand registry", () => {
     for (const b of franchise) expect(b.primary, b.id).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
-  it("puts every brand in its kitchens, and every brand at Hochelaga (owner, 2026-10-10)", () => {
+  it("puts every brand in its kitchens; Hochelaga is closed and serves no brand", () => {
     expect(brandsInKitchen("ndg").length).toBeGreaterThan(10);
     expect(brandsInKitchen("st-leonard").length).toBeGreaterThan(10);
-    expect(brandsInKitchen("hochelaga").length).toBe(BRANDS.length);
+    expect(brandsInKitchen("hochelaga").length).toBe(0);
     expect(brandsInKitchen("ndg").some((b) => b.id === "popoulet")).toBe(false);
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
-    expect(listKitchens(popoulet)).toEqual(["st-leonard", "hochelaga"]);
+    expect(listKitchens(popoulet)).toEqual(["st-leonard"]);
     expect(defaultKitchen(popoulet, "ndg")).toBe("st-leonard");
     expect(defaultKitchen(BRANDS.find((b) => b.id === "ppp")!)).toBe("ndg");
   });
@@ -141,7 +142,7 @@ describe("domain → brand", () => {
     expect(resolveBrandId("pppmtl.com")).toBe("ppp");
     expect(resolveBrandId("www.ooeuf.ca")).toBe("ooeuf");
     expect(resolveBrandId("dejeuner.ooeuf.ca")).toBe("dejeuner");
-    expect(resolveBrandId("pitalibanais.pppmtl.com")).toBe("pitalibanais");
+    expect(resolveBrandId("pitalibanais.ca")).toBe("pitalibanais");
     expect(resolveBrandId("preview.pipita.ca")).toBe("pipita");
     expect(resolveBrandId("POPOULET.CA:443")).toBe("popoulet");
     expect(resolveBrandId("pouletpoulet.popoulet.ca")).toBe("pouletpoulet");
@@ -156,10 +157,10 @@ describe("domain → brand", () => {
     expect(isPreviewHost("ooeuf.ca")).toBe(false);
   });
 
-  it("falls back to PPP for any other host", () => {
-    expect(resolveBrandId("")).toBe("ppp");
-    expect(resolveBrandId("evil.example.com")).toBe("ppp");
-    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe("ppp");
+  it("falls back to Pita Libanais for any other host", () => {
+    expect(resolveBrandId("")).toBe(DEFAULT_BRAND_ID);
+    expect(resolveBrandId("evil.example.com")).toBe(DEFAULT_BRAND_ID);
+    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe(DEFAULT_BRAND_ID);
   });
 });
 
@@ -204,7 +205,7 @@ describe("links and facts", () => {
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
 
-  it("lists every franchise brand in PPP's llms.txt", () => {
+  it("lists every franchise brand in Pita Libanais's llms.txt", () => {
     const hub = hubLlmsTxt();
     for (const b of franchise) expect(hub).toContain(`https://${b.domain}/`);
   });

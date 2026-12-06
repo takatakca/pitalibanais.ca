@@ -19,7 +19,7 @@ export function OrderYourWay() {
           {t("Online ordering", "Commande en ligne")}
         </p>
         <h2 className="mt-1 font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Order PPP", "Commandez PPP")}{" "}
+          {t("Order Pita Libanais", "Commandez Pita Libanais")}{" "}
           <span className="text-flame">{t("your way", "à votre façon")}</span>
         </h2>
       </Reveal>
@@ -31,7 +31,7 @@ export function OrderYourWay() {
               {t("Straight from our kitchen", "Directement de notre cuisine")}
             </p>
             <h3 className="mt-1 font-display text-4xl uppercase leading-none sm:text-5xl">
-              {t("Order direct with PPP", "Commander direct avec PPP")}
+              {t("Order direct with Pita Libanais", "Commander direct avec Pita Libanais")}
             </h3>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
               {t(

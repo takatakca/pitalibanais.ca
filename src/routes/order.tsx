@@ -29,17 +29,17 @@ export const Route = createFileRoute("/order")({
   },
   head: () => ({
     meta: [
-      { title: "Order Online | PPP Pizzeria NDG — Pickup & Delivery" },
+      { title: "Order Online | Pita Libanais NDG — Pickup & Delivery" },
       {
         name: "description",
         content:
-          "Build your PPP order from the Notre-Dame-de-Grâce menu: fried chicken, trios, poutine, subs, pitas and pizza. Pickup or delivery from 6280 Av. Somerled.",
+          "Build your Pita Libanais order from the Notre-Dame-de-Grâce menu: plates and pitas to share, trios, subs, poutines and pizzas. Pickup or delivery from 6280 Av. Somerled.",
       },
-      { property: "og:title", content: "Order Online | PPP Pizzeria NDG" },
+      { property: "og:title", content: "Order Online | Pita Libanais NDG" },
       {
         property: "og:description",
         content:
-          "Search the PPP NDG menu by text or voice, build your order and continue by phone or app.",
+          "Search the Pita Libanais NDG menu by text or voice, build your order and continue by phone or app.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/order") },
@@ -150,8 +150,8 @@ function OrderPage() {
                 enterKeyHint="search"
                 aria-label={t("Search the menu", "Rechercher au menu")}
                 placeholder={t(
-                  "Search chicken, poutine, subs…",
-                  "Chercher poulet, poutine, sous-marins…",
+                  "Search taouk, shawarma, subs…",
+                  "Chercher taouk, shawarma, sous-marins…",
                 )}
                 className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
               />

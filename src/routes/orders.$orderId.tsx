@@ -11,11 +11,11 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/orders/$orderId")({
   head: ({ params }) => ({
     meta: [
-      { title: `Order #${params.orderId} | PPP Pizzeria` },
+      { title: `Order #${params.orderId} | Pita Libanais` },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "View your PPP order receipt and live status." },
-      { property: "og:title", content: `PPP Order #${params.orderId}` },
-      { property: "og:description", content: "Your PPP order receipt." },
+      { name: "description", content: "View your Pita Libanais order receipt and live status." },
+      { property: "og:title", content: `Pita Libanais Order #${params.orderId}` },
+      { property: "og:description", content: "Your Pita Libanais order receipt." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -202,14 +202,14 @@ function OrderReceiptPage() {
               <p className="mt-2">
                 {order.interac.status === "requested"
                   ? t(
-                      "PPP Pizzeria sent you the request. Accept it in your bank app or from the email.",
-                      "PPP Pizzeria vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.",
-                      "PPP Pizzeria te envió la solicitud. Acéptala en tu app bancaria o desde el correo.",
+                      "Pita Libanais sent you the request. Accept it in your bank app or from the email.",
+                      "Pita Libanais vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.",
+                      "Pita Libanais te envió la solicitud. Acéptala en tu app bancaria o desde el correo.",
                     )
                   : t(
-                      "PPP Pizzeria is sending you an Interac e-Transfer request by email. Accept it in your bank app.",
-                      "PPP Pizzeria vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.",
-                      "PPP Pizzeria te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.",
+                      "Pita Libanais is sending you an Interac e-Transfer request by email. Accept it in your bank app.",
+                      "Pita Libanais vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.",
+                      "Pita Libanais te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.",
                     )}
               </p>
               {order.interac.payUrl && (

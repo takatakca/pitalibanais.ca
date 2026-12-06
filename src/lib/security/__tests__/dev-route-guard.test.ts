@@ -16,7 +16,7 @@ function signedCookie() {
 }
 
 function request(cookie?: string) {
-  return new Request("https://pppmtl.com/dev/menu-audit", {
+  return new Request("https://pitalibanais.ca/dev/menu-audit", {
     headers: cookie ? { cookie } : {},
   });
 }

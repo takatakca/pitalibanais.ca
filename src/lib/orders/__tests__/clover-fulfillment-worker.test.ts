@@ -38,7 +38,7 @@ const work: ClaimedFulfillmentWork = {
 
 const paidOrder: InternalOrder = {
   id: work.order_id,
-  orderNumber: "PPP-ABC12",
+  orderNumber: "PL-ABC12",
   customerId: null,
   locationId: "loc-ndg-somerled",
   providerLocationId: "MTEST",
@@ -100,10 +100,10 @@ function dbFixture(
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(printWebOrders).mockReturnValue(true);
-  vi.mocked(siteBaseUrl).mockReturnValue("https://pppmtl.com");
+  vi.mocked(siteBaseUrl).mockReturnValue("https://pitalibanais.ca");
   vi.mocked(orderForPayment).mockResolvedValue({
     orderId: "CLOVER_ORDER1",
-    title: "🌐 Site web · PPP-ABC12 · Marie",
+    title: "🌐 Site web · PL-ABC12 · Marie",
     printed: false,
     customerFirstName: "Marie",
     customerPhone: "5145550000",
@@ -141,7 +141,7 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
   it("never duplicates a print that Clover already reports as printed", async () => {
     vi.mocked(orderForPayment).mockResolvedValue({
       orderId: "CLOVER_ORDER1",
-      title: "🌐 Site web · PPP-ABC12 · Marie",
+      title: "🌐 Site web · PL-ABC12 · Marie",
       printed: true,
       customerFirstName: "Marie",
       customerPhone: "5145550000",

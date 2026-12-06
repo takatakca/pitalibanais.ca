@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DEFAULT_BRAND_ID } from "@/config/brands";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -21,7 +22,6 @@ import { WhatPeopleSay } from "@/components/home/what-people-say";
 import { NeedHelp } from "@/components/home/need-help";
 import { LocationsSection } from "@/components/home/locations-section";
 import { LocationStrip } from "@/components/home/location-strip";
-import { StoryBand } from "@/components/home/story-band";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
@@ -58,7 +58,7 @@ function franchiseHomeHead(brand: Brand) {
 export const Route = createFileRoute("/")({
   head: () => {
     const brand = currentBrand();
-    return brand.id === "ppp" ? pppHomeHead() : franchiseHomeHead(brand);
+    return brand.id === DEFAULT_BRAND_ID ? pppHomeHead() : franchiseHomeHead(brand);
   },
   component: Index,
 });
@@ -66,17 +66,20 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "PPP Pizzeria Montreal | Pizza, Chicken & Poutine in NDG" },
+      { title: "Pita Libanais Montreal | Lebanese Shish Taouk & Shawarma in NDG" },
       {
         name: "description",
         content:
-          "Order pickup or delivery from PPP Pizzeria Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
+          "Order pickup or delivery from Pita Libanais Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Lebanese plates and pitas to share, shish taouk and shawarma.",
       },
-      { property: "og:title", content: "PPP Pizzeria NDG | Poulet · Pizza · Poutine" },
+      {
+        property: "og:title",
+        content: "Pita Libanais NDG | Shish taouk · Shawarma · Repas à partager",
+      },
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and PPP Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Voice and text food search, pickup or delivery, combos and Pita Libanais Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -89,7 +92,7 @@ function pppHomeHead() {
 
 function Index() {
   const brand = useBrand();
-  if (brand.id !== "ppp") {
+  if (brand.id !== DEFAULT_BRAND_ID) {
     return (
       <FranchiseShell>
         <BrandStorePage brand={brand} origin={currentOrigin()} />
@@ -117,7 +120,6 @@ function PPPIndex() {
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />
-        <StoryBand />
         <WhatPeopleSay />
         <FreshFromPPP />
         <NeedHelp />

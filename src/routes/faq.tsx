@@ -13,16 +13,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ | PPP Pizzeria Montréal" },
+      { title: "FAQ | Pita Libanais Montréal" },
       {
         name: "description",
         content:
-          "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at PPP Pizzeria.",
+          "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Pita Libanais.",
       },
-      { property: "og:title", content: "PPP FAQ" },
+      { property: "og:title", content: "Pita Libanais FAQ" },
       {
         property: "og:description",
-        content: "Searchable answers about ordering, delivery, accounts and PPP locations.",
+        content:
+          "Searchable answers about ordering, delivery, accounts and Pita Libanais locations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

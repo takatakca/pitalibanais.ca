@@ -15,16 +15,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
-      { title: "Offers & Deals | PPP Pizzeria NDG Montréal" },
+      { title: "Offers & Deals | Pita Libanais NDG Montréal" },
       {
         name: "description",
         content:
-          "Every current PPP NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
+          "Every current Pita Libanais NDG discount in one place — promotions on Lebanese plates, pitas and more, for pickup or delivery from 6280 Av. Somerled.",
       },
-      { property: "og:title", content: "Offers & Deals | PPP Pizzeria NDG" },
+      { property: "og:title", content: "Offers & Deals | Pita Libanais NDG" },
       {
         property: "og:description",
-        content: "All current PPP Notre-Dame-de-Grâce discounts, straight from the menu.",
+        content: "All current Pita Libanais Notre-Dame-de-Grâce discounts, straight from the menu.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },

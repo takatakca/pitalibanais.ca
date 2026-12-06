@@ -51,16 +51,16 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
     <>
       <section className="border border-border bg-primary p-6 sm:p-10">
         <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-          PPP {pppBusiness.shortLocationName}
+          Pita Libanais {pppBusiness.shortLocationName}
         </p>
         <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
           {t("Hey", "Salut", "Hola")} {name}
         </h1>
         <p className="mt-3 max-w-xl text-sm text-primary-foreground/90">
           {t(
-            "Everything PPP knows about how you like to order, in one place.",
-            "Tout ce que PPP sait de vos habitudes de commande, au même endroit.",
-            "Todo lo que PPP sabe sobre cómo te gusta pedir, en un solo lugar.",
+            "Everything Pita Libanais knows about how you like to order, in one place.",
+            "Tout ce que Pita Libanais sait de vos habitudes de commande, au même endroit.",
+            "Todo lo que Pita Libanais sabe sobre cómo te gusta pedir, en un solo lugar.",
           )}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
 
       <section className="mt-2 border border-border bg-card p-5">
         <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-          {t("PPP Rewards", "Points PPP", "Recompensas PPP")}
+          {t("Pita Libanais Rewards", "Points Pita Libanais", "Recompensas Pita Libanais")}
         </p>
         <h2 className="mt-1 font-display text-3xl uppercase leading-none">
           {t("Your rewards progress", "Votre progression", "Tu progreso de recompensas")}
@@ -92,9 +92,9 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
           <Star className="h-8 w-8 shrink-0 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
             {t(
-              "No points yet. Order directly from PPP to start earning.",
-              "Aucun point pour l'instant. Commandez directement chez PPP pour en gagner.",
-              "Aún no hay puntos. Pide directamente en PPP para empezar a acumular.",
+              "No points yet. Order directly from Pita Libanais to start earning.",
+              "Aucun point pour l'instant. Commandez directement chez Pita Libanais pour en gagner.",
+              "Aún no hay puntos. Pide directamente en Pita Libanais para empezar a acumular.",
             )}
           </p>
         </div>
@@ -275,8 +275,8 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
             <dd className="mt-1 font-display text-2xl uppercase">{name}</dd>
             <p className="mt-1 text-[0.7rem] text-muted-foreground">
               {t(
-                "Set once. Contact PPP Help to change it.",
-                "Défini une seule fois. Contactez l'aide PPP pour le modifier.",
+                "Set once. Contact Pita Libanais Help to change it.",
+                "Défini une seule fois. Contactez l'aide Pita Libanais pour le modifier.",
               )}
             </p>
           </div>

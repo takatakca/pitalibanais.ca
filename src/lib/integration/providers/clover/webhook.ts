@@ -181,7 +181,7 @@ export async function handleCloverHostedCheckoutWebhook(request: Request): Promi
         status: "error",
         payloadReference: event.checkoutSessionId,
       });
-      return new Response("Checkout session not linked to a PPP order", {
+      return new Response("Checkout session not linked to a Pita Libanais order", {
         status: 503,
         headers: { "Retry-After": "30", "Cache-Control": "no-store" },
       });

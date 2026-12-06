@@ -41,7 +41,7 @@ export function PPPLogo({
       {isPPP ? (
         <img
           src={LOGO_SRC}
-          alt="PPP Pizzeria"
+          alt="Pita Libanais"
           loading={variant === "header" ? "eager" : "lazy"}
           decoding="async"
           className={`${BOX[variant]} object-contain ${className}`}

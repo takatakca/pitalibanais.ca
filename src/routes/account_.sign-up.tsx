@@ -20,16 +20,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
     meta: [
-      { title: "Create your PPP account | PPP Pizzeria NDG" },
+      { title: "Create your Pita Libanais account | Pita Libanais NDG" },
       {
         name: "description",
         content:
-          "Create a PPP account to order faster, save favourites, reorder past meals and keep your rewards at PPP Pizzeria Montreal in Notre-Dame-de-Grâce.",
+          "Create a Pita Libanais account to order faster, save favourites, reorder past meals and keep your rewards at Pita Libanais Montreal in Notre-Dame-de-Grâce.",
       },
-      { property: "og:title", content: "Create your PPP account" },
+      { property: "og:title", content: "Create your Pita Libanais account" },
       {
         property: "og:description",
-        content: "Order faster, save favourites and keep your PPP rewards.",
+        content: "Order faster, save favourites and keep your Pita Libanais rewards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -93,7 +93,7 @@ function SignUpPage() {
   if (!backendEnabled) {
     return (
       <AuthShell
-        eyebrow={t("PPP customer account", "Compte client PPP")}
+        eyebrow={t("Pita Libanais customer account", "Compte client Pita Libanais")}
         title={t("Accounts open soon", "Comptes bientôt ouverts")}
       >
         <div className="rise-in border border-border bg-card p-5">
@@ -133,12 +133,12 @@ function SignUpPage() {
 
   return (
     <AuthShell
-      eyebrow={t("PPP customer account", "Compte client PPP")}
+      eyebrow={t("Pita Libanais customer account", "Compte client Pita Libanais")}
       title={
         <>
           {t("Create your", "Créez votre")}
           <br />
-          <span className="text-flame">{t("PPP account", "compte PPP")}</span>
+          <span className="text-flame">{t("Pita Libanais account", "compte Pita Libanais")}</span>
         </>
       }
       intro={t(
@@ -229,7 +229,7 @@ function SignUpPage() {
           disabled={pending}
           className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground disabled:opacity-60 focus-ppp"
         >
-          {t("Create my PPP account", "Créer mon compte PPP")}
+          {t("Create my Pita Libanais account", "Créer mon compte Pita Libanais")}
         </button>
 
         <p className="text-center text-[0.65rem] uppercase tracking-widest text-muted-foreground">

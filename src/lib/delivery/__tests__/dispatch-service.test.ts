@@ -64,7 +64,7 @@ function doorDashAccept(calls?: { accepted: number }) {
 
 async function doorDashWebhook(body: Record<string, unknown>, authorization = DD_WEBHOOK_SECRET) {
   return handleDoorDashWebhook(
-    new Request("https://pppmtl.com/api/public/webhooks/doordash", {
+    new Request("https://pitalibanais.ca/api/public/webhooks/doordash", {
       method: "POST",
       headers: { authorization, "content-type": "application/json" },
       body: JSON.stringify(body),
@@ -246,7 +246,7 @@ describe("booking, webhooks and cancel", () => {
     });
     expect(res.status).toBe(503);
     const uber = await handleUberWebhook(
-      new Request("https://pppmtl.com/x", { method: "POST", body: "{}" }),
+      new Request("https://pitalibanais.ca/x", { method: "POST", body: "{}" }),
     );
     expect(uber.status).toBe(503);
   });
@@ -283,7 +283,7 @@ describe("booking, webhooks and cancel", () => {
     const send = (payload: Record<string, unknown>, key = UBER_WEBHOOK_SECRET) => {
       const raw = JSON.stringify(payload);
       return handleUberWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/uber", {
+        new Request("https://pitalibanais.ca/api/public/webhooks/uber", {
           method: "POST",
           headers: { "x-uber-signature": createHmac("sha256", key).update(raw).digest("hex") },
           body: raw,
@@ -345,12 +345,12 @@ describe("booking, webhooks and cancel", () => {
       data: {
         id: "del_lost",
         status: "pending",
-        external_id: "PPP-AB12C",
+        external_id: "PL-AB12C",
         tracking_url: "https://u/t",
       },
     });
     await handleUberWebhook(
-      new Request("https://pppmtl.com/api/public/webhooks/uber", {
+      new Request("https://pitalibanais.ca/api/public/webhooks/uber", {
         method: "POST",
         headers: {
           "x-postmates-signature": createHmac("sha256", UBER_WEBHOOK_SECRET)
@@ -474,7 +474,7 @@ describe("own driver and Skip", () => {
     });
     const sms = new URLSearchParams(calls[0]!.body ?? "");
     expect(sms.get("To")).toBe("+15145550100");
-    expect(sms.get("Body")).toContain("PPP-AB12C");
+    expect(sms.get("Body")).toContain("PL-AB12C");
     expect(sms.get("Body")).toContain("5555 Av. de Monkland");
     // The driver is now offered on the next order.
     const board = await dispatchBoard();

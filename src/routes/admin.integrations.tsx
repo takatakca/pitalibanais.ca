@@ -11,9 +11,9 @@ import { integrationRoadmap, providerPlans } from "@/config/integration-readines
 export const Route = createFileRoute("/admin/integrations")({
   head: () => ({
     meta: [
-      { title: "PPP / Food Hub integrations | Internal" },
+      { title: "Pita Libanais / Food Hub integrations | Internal" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "description", content: "Internal PPP Pizzeria platform readiness." },
+      { name: "description", content: "Internal Pita Libanais platform readiness." },
     ],
   }),
   component: IntegrationsAdmin,
@@ -50,7 +50,7 @@ function IntegrationsAdmin() {
       <header className="border border-border bg-card p-6">
         <div className="flex items-center justify-between gap-4">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            PPP Pizzeria · TAKATAK
+            Pita Libanais · TAKATAK
           </p>
           <button
             type="button"
@@ -137,7 +137,7 @@ function IntegrationsAdmin() {
               <table className="w-full text-left text-sm">
                 <thead className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
                   <tr>
-                    <th className="py-2 pr-4">PPP location</th>
+                    <th className="py-2 pr-4">Pita Libanais location</th>
                     <th className="py-2 pr-4">Menu</th>
                     <th className="py-2 pr-4">Order engine</th>
                     <th className="py-2">Connected store</th>
@@ -213,7 +213,7 @@ function IntegrationsAdmin() {
                   <h3 className="font-display text-xl uppercase leading-none">{plan.label}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{plan.role}</p>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-accent">
-                    PPP controls
+                    Pita Libanais controls
                   </p>
                   <p className="text-sm">{plan.ppmOwns}</p>
                   <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-accent">

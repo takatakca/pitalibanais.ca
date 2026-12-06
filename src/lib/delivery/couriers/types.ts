@@ -33,7 +33,7 @@ export interface DispatchAddress {
 /** Everything a courier provider needs, built on the server from a stored, paid order. */
 export interface CourierRequest {
   orderId: string;
-  /** Human order number (PPP-AB12C), or the order id when none was issued. */
+  /** Human order number (PL-AB12C), or the order id when none was issued. */
   orderNumber: string;
   pickup: {
     businessName: string;

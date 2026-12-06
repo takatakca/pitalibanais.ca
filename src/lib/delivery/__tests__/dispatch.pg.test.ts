@@ -123,7 +123,7 @@ describe.skipIf(!databaseUrl)("courier dispatch (real PostgreSQL)", () => {
     expect(doc).toMatchObject({
       id: order.id,
       paymentStatus: "PAID",
-      orderNumber: "PPP-AB12C",
+      orderNumber: "PL-AB12C",
       items: [{ name: "Pizza pepperoni (large)" }, { name: "Pepsi" }],
       dispatch: { active: { provider: "doordash", status: "requested", chosenBy: "Sam" } },
     });
@@ -142,7 +142,7 @@ describe.skipIf(!databaseUrl)("courier dispatch (real PostgreSQL)", () => {
     resetOrderStoreForTests();
 
     const res = await handleDoorDashWebhook(
-      new Request("https://pppmtl.com/api/public/webhooks/doordash", {
+      new Request("https://pitalibanais.ca/api/public/webhooks/doordash", {
         method: "POST",
         headers: { authorization: DD_WEBHOOK_SECRET },
         body: JSON.stringify({

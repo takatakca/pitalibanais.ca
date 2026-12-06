@@ -156,7 +156,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     const t = Math.floor(Date.now() / 1000);
     const v1 = createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex");
     return handleCloverHostedCheckoutWebhook(
-      new Request("https://pppmtl.com/api/public/webhooks/clover", {
+      new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
         method: "POST",
         body: raw,
         headers: { "clover-signature": `t=${t},v1=${v1}` },
@@ -176,7 +176,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       providerOrderId: session,
       paymentUrl: paymentHref,
     });
-    expect(stored?.orderNumber).toMatch(/^PPP-[A-Z0-9]{5}$/);
+    expect(stored?.orderNumber).toMatch(/^PL-[A-Z0-9]{5}$/);
     expect(stored?.total).toBeGreaterThan(stored?.subtotal ?? 0);
 
     restart();
@@ -202,7 +202,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       duplicate: false,
       kitchen: { done: 2, retry: 0, manualReview: 0 },
     });
-    expect(title.startsWith("🌐 Site web · PPP-")).toBe(true);
+    expect(title.startsWith("🌐 Site web · Pita Libanais-")).toBe(true);
     expect(printed).toBe(1);
     expect(await getOrderById(created.id)).toMatchObject({
       paymentStatus: "PAID",

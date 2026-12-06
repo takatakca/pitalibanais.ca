@@ -127,12 +127,14 @@ describe.skipIf(!databaseUrl)("BMO Interac on PostgreSQL", () => {
 
   async function connect() {
     const start = startBmoConnect(
-      new Request("https://pppmtl.com/auth/bmo/connect", { headers: { cookie: adminCookie() } }),
+      new Request("https://pitalibanais.ca/auth/bmo/connect", {
+        headers: { cookie: adminCookie() },
+      }),
     );
     const state = new URL(start.headers.get("location")!).searchParams.get("state");
     const flow = start.headers.get("set-cookie")!.split(";")[0]!;
     const back = await finishBmoConnect(
-      new Request(`https://pppmtl.com/auth/bmo/callback?code=C1&state=${state}`, {
+      new Request(`https://pitalibanais.ca/auth/bmo/callback?code=C1&state=${state}`, {
         headers: { cookie: flow },
       }),
     );
@@ -190,7 +192,7 @@ describe.skipIf(!databaseUrl)("BMO Interac on PostgreSQL", () => {
     const e2e = made.data.id.replace(/^ord_/, "");
     const notice = (status: string) =>
       handleBmoPush(
-        new Request("https://pppmtl.com/api/public/webhooks/bmo", {
+        new Request("https://pitalibanais.ca/api/public/webhooks/bmo", {
           method: "POST",
           headers: { "x-api-key": "push-secret-value", "content-type": "application/json" },
           body: JSON.stringify(

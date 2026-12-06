@@ -24,16 +24,17 @@ const CANONICAL = canonicalUrl("/around-the-web");
 export const Route = createFileRoute("/around-the-web")({
   head: () => ({
     meta: [
-      { title: "Talking About PPP — Around the Web | PPP Pizzeria Montréal" },
+      { title: "Talking About Pita Libanais — Around the Web | Pita Libanais Montréal" },
       {
         name: "description",
         content:
-          "Every place PPP Pizzeria shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
+          "Every place Pita Libanais shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
       },
-      { property: "og:title", content: "Talking About PPP — Around the Web" },
+      { property: "og:title", content: "Talking About Pita Libanais — Around the Web" },
       {
         property: "og:description",
-        content: "A single directory of PPP Pizzeria's real online presence, current and historic.",
+        content:
+          "A single directory of Pita Libanais's real online presence, current and historic.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: CANONICAL },
@@ -127,8 +128,8 @@ function AroundTheWebPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               {t(
-                "PPP doesn't republish customer reviews here. Read them where they were written, on the platforms customers trust.",
-                "PPP ne republie pas les avis ici. Lisez-les là où ils ont été écrits, sur les plateformes de confiance.",
+                "Pita Libanais doesn't republish customer reviews here. Read them where they were written, on the platforms customers trust.",
+                "Pita Libanais ne republie pas les avis ici. Lisez-les là où ils ont été écrits, sur les plateformes de confiance.",
               )}
             </p>
             <div className="mt-6">
@@ -150,10 +151,10 @@ function AroundTheWebPage() {
 
         <PresenceBand
           eyebrow={t("Follow the kitchen", "Suivez la cuisine")}
-          title={t("PPP, day to day", "PPP, au quotidien")}
+          title={t("Pita Libanais, day to day", "Pita Libanais, au quotidien")}
           intro={t(
-            "New drops, specials and what's coming out of the fryer — posted by the PPP team on the accounts below.",
-            "Nouveautés, spéciaux et ce qui sort de la friteuse — publiés par l'équipe PPP sur les comptes ci-dessous.",
+            "New drops, specials and what's coming out of the fryer — posted by the Pita Libanais team on the accounts below.",
+            "Nouveautés, spéciaux et ce qui sort de la friteuse — publiés par l'équipe Pita Libanais sur les comptes ci-dessous.",
           )}
           records={social}
           actionLabel={t("Follow", "Suivre")}
@@ -161,10 +162,10 @@ function AroundTheWebPage() {
 
         <PresenceBand
           eyebrow={t("Order your way", "Commandez à votre façon")}
-          title={t("Where you can order PPP", "Où commander PPP")}
+          title={t("Where you can order Pita Libanais", "Où commander Pita Libanais")}
           intro={t(
-            "Delivery marketplaces carry the PPP menu too. Prices and fees are set by each platform.",
-            "Les plateformes de livraison proposent aussi le menu PPP. Les prix et frais sont fixés par chaque plateforme.",
+            "Delivery marketplaces carry the Pita Libanais menu too. Prices and fees are set by each platform.",
+            "Les plateformes de livraison proposent aussi le menu Pita Libanais. Les prix et frais sont fixés par chaque plateforme.",
           )}
           records={ordering}
           actionLabel={t("Order here", "Commander ici")}
@@ -180,8 +181,8 @@ function AroundTheWebPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               {t(
-                "PPP began on Rue Léger in Montréal-Nord. Those pages still exist online, so we point at them honestly — they belong to that first kitchen, not to the Somerled restaurant serving you today.",
-                "PPP a commencé rue Léger, à Montréal-Nord. Ces pages existent toujours en ligne, alors nous les indiquons honnêtement — elles appartiennent à cette première cuisine, pas au restaurant de Somerled qui vous sert aujourd'hui.",
+                "Pita Libanais began on Rue Léger in Montréal-Nord. Those pages still exist online, so we point at them honestly — they belong to that first kitchen, not to the Somerled restaurant serving you today.",
+                "Pita Libanais a commencé rue Léger, à Montréal-Nord. Ces pages existent toujours en ligne, alors nous les indiquons honnêtement — elles appartiennent à cette première cuisine, pas au restaurant de Somerled qui vous sert aujourd'hui.",
               )}
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -200,7 +201,10 @@ function AroundTheWebPage() {
 
         <Reveal as="section" className="mt-16">
           <h2 className="font-display text-2xl uppercase leading-none">
-            {t("Every PPP link, in one place", "Tous les liens PPP, au même endroit")}
+            {t(
+              "Every Pita Libanais link, in one place",
+              "Tous les liens Pita Libanais, au même endroit",
+            )}
           </h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {everything.map((r) => (
@@ -217,8 +221,8 @@ function AroundTheWebPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Ordering straight from PPP keeps the menu, the prices and the crew all in one place.",
-                  "Commander directement chez PPP garde le menu, les prix et l'équipe au même endroit.",
+                  "Ordering straight from Pita Libanais keeps the menu, the prices and the crew all in one place.",
+                  "Commander directement chez Pita Libanais garde le menu, les prix et l'équipe au même endroit.",
                 )}
               </p>
             </div>
@@ -233,7 +237,7 @@ function AroundTheWebPage() {
                 to="/locations"
                 className="press-tap inline-flex items-center justify-center border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp"
               >
-                {t("Find a PPP", "Trouver un PPP")}
+                {t("Find a Pita Libanais", "Trouver un Pita Libanais")}
               </Link>
             </div>
           </div>

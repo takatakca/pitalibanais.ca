@@ -47,15 +47,15 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
     <div className="border border-border bg-card p-4 sm:p-6">
       <p className="flex items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
         <Sparkles className="h-3.5 w-3.5" />
-        {t("Ask PPP", "Demandez à PPP")}
+        {t("Ask Pita Libanais", "Demandez à Pita Libanais")}
       </p>
       <h3 className="mt-1 font-display text-2xl uppercase leading-none">
         {t("Help me find it", "Aidez-moi à trouver")}
       </h3>
       <p className="mt-2 text-xs text-muted-foreground">
         {t(
-          "Answers come only from PPP's published help articles below — never a live order lookup or an AI guess.",
-          "Les réponses proviennent uniquement des articles d'aide publiés par PPP ci-dessous — jamais d'une vérification de commande en direct ni d'une supposition d'IA.",
+          "Answers come only from Pita Libanais's published help articles below — never a live order lookup or an AI guess.",
+          "Les réponses proviennent uniquement des articles d'aide publiés par Pita Libanais ci-dessous — jamais d'une vérification de commande en direct ni d'une supposition d'IA.",
         )}
       </p>
 
@@ -69,7 +69,7 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
             "Essayez : Où est ma commande DoorDash?",
           )}
           className="w-full bg-transparent text-sm outline-none"
-          aria-label={t("Ask PPP a question", "Posez une question à PPP")}
+          aria-label={t("Ask Pita Libanais a question", "Posez une question à Pita Libanais")}
         />
       </label>
 
@@ -78,8 +78,8 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
           {isOrderStatusQuery && (
             <p className="border border-border bg-background p-3 text-xs text-muted-foreground">
               {t(
-                "I can't see a current PPP order status yet. Use the support router below and I'll route you to the right place.",
-                "Je ne peux pas encore voir le statut actuel d'une commande PPP. Utilisez l'aiguillage support ci-dessous et je vous dirigerai au bon endroit.",
+                "I can't see a current Pita Libanais order status yet. Use the support router below and I'll route you to the right place.",
+                "Je ne peux pas encore voir le statut actuel d'une commande Pita Libanais. Utilisez l'aiguillage support ci-dessous et je vous dirigerai au bon endroit.",
               )}
             </p>
           )}
@@ -109,7 +109,10 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
                       </Link>
                     )}
                     <p className="mt-2 text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground/70">
-                      {t("Source: PPP help article", "Source : article d'aide PPP")}
+                      {t(
+                        "Source: Pita Libanais help article",
+                        "Source : article d'aide Pita Libanais",
+                      )}
                     </p>
                   </div>
                 );
@@ -117,8 +120,8 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
             : !isOrderStatusQuery && (
                 <p className="border border-border bg-background p-3 text-sm text-muted-foreground">
                   {t(
-                    "No match yet in PPP's help content. Use the support router below to reach the right help.",
-                    "Aucune correspondance dans le contenu d'aide de PPP. Utilisez l'aiguillage support ci-dessous pour obtenir la bonne aide.",
+                    "No match yet in Pita Libanais's help content. Use the support router below to reach the right help.",
+                    "Aucune correspondance dans le contenu d'aide de Pita Libanais. Utilisez l'aiguillage support ci-dessous pour obtenir la bonne aide.",
                   )}
                 </p>
               )}

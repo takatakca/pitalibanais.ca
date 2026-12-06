@@ -167,7 +167,7 @@ describe("Interac e-Transfer (manual)", () => {
     expect([first.ok, second.ok].sort()).toEqual([false, true]);
     expect(created()).toHaveLength(1);
     const createBody = JSON.parse(created()[0]!.body!);
-    expect(createBody.title).toMatch(/^🌐 Site web · PPP-[A-Z0-9]{5} · Marie · INTERAC$/);
+    expect(createBody.title).toMatch(/^🌐 Site web · PL-[A-Z0-9]{5} · Marie · INTERAC$/);
     expect(createBody.note).toContain("PAYÉ EN LIGNE / PAID ONLINE (Interac");
     const lines = JSON.parse(calls.find((c) => c.url.includes("bulk_line_items"))!.body!);
     expect(lines.items.map((l: { price: number }) => l.price)).toEqual([2698, 300]);

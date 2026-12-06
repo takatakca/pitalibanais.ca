@@ -50,7 +50,7 @@ export function BrandMark({ brand, className = "" }: { brand: Brand; className?:
     return (
       <img
         src="/brand/ppp-pizzeria-logo.png"
-        alt="PPP Pizzeria"
+        alt="Pita Libanais"
         className={`bg-black object-contain p-1 ${className}`}
         loading="lazy"
       />

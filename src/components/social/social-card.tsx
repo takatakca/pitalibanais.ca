@@ -41,7 +41,7 @@ export function SocialCard({ post }: { post: SocialPost }) {
         />
         {post.provenance === "ppp" ? (
           <span className="absolute left-2 top-2 inline-flex items-center bg-background/85 px-2 py-1 text-[0.55rem] font-bold uppercase tracking-widest text-primary backdrop-blur">
-            {t("From PPP", "De PPP")}
+            {t("From Pita Libanais", "De Pita Libanais")}
           </span>
         ) : meta ? (
           <span className="absolute left-2 top-2 inline-flex h-7 w-7 items-center justify-center bg-background/85 text-primary backdrop-blur">

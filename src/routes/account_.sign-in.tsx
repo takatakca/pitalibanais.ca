@@ -15,13 +15,14 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in to PPP | PPP Pizzeria NDG" },
+      { title: "Sign in to Pita Libanais | Pita Libanais NDG" },
       {
         name: "description",
-        content: "Sign in to your PPP account to reorder faster from PPP Pizzeria Montreal in NDG.",
+        content:
+          "Sign in to your Pita Libanais account to reorder faster from Pita Libanais Montreal in NDG.",
       },
-      { property: "og:title", content: "Sign in to PPP" },
-      { property: "og:description", content: "Reorder faster with your PPP account." },
+      { property: "og:title", content: "Sign in to Pita Libanais" },
+      { property: "og:description", content: "Reorder faster with your Pita Libanais account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -58,7 +59,7 @@ function SignInPage() {
   if (!backendEnabled) {
     return (
       <AuthShell
-        eyebrow={t("PPP customer account", "Compte client PPP")}
+        eyebrow={t("Pita Libanais customer account", "Compte client Pita Libanais")}
         title={t("Accounts open soon", "Comptes bientôt ouverts")}
       >
         <div className="rise-in border border-border bg-card p-5">
@@ -86,7 +87,7 @@ function SignInPage() {
         <>
           {t("Sign in to", "Connectez-vous à")}
           <br />
-          <span className="text-flame">PPP</span>
+          <span className="text-flame">Pita Libanais</span>
         </>
       }
       intro={t(

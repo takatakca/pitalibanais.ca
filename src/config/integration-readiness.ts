@@ -27,7 +27,7 @@ export const providerPlans: ProviderPlan[] = [
     id: "clover",
     label: "Clover",
     role: "Restaurant POS, real pricing and modifiers, hosted card checkout, kitchen ticket.",
-    ppmOwns: "PPP layout, product mappings, branded photos, order validation.",
+    ppmOwns: "Pita Libanais layout, product mappings, branded photos, order validation.",
     providerOwns: "POS inventory, payment authorization, merchant reconciliation and printing.",
     requiredCredentials: [
       "CLOVER_MERCHANT_ID",
@@ -55,12 +55,12 @@ export const integrationRoadmap: ChecklistItem[] = [
   {
     label: "1. Store + tenant mapping",
     detail:
-      "Resolve exact PPP branch, TAKATAK tenant, Food Hub location code and brand; never guess.",
+      "Resolve exact Pita Libanais branch, TAKATAK tenant, Food Hub location code and brand; never guess.",
   },
   {
     label: "2. Own menu & images",
     detail:
-      "Keep real Clover product facts and official PPP Canva images; publish only verified versions.",
+      "Keep real Clover product facts and official Pita Libanais Canva images; publish only verified versions.",
   },
   {
     label: "3. Durable signed order handoff",

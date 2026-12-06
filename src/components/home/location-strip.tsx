@@ -30,7 +30,7 @@ export function LocationStrip() {
       <div className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
         <Reveal>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("PPP is growing", "PPP est en croissance")}
+            {t("Pita Libanais is growing", "Pita Libanais est en croissance")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-6xl">
             {openLocations.length} {t("locations open", "emplacements ouverts")}
@@ -61,7 +61,7 @@ export function LocationStrip() {
             href="#franchise"
             className="inline-flex items-center gap-2 border border-border px-6 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
           >
-            {t("Bring PPP to your city", "Amenez PPP dans votre ville")}
+            {t("Bring Pita Libanais to your city", "Amenez Pita Libanais dans votre ville")}
           </a>
         </Reveal>
       </div>

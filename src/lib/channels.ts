@@ -20,7 +20,7 @@ export function orderChannels(location: Location | null, mode: OrderMode): Order
   const l = location.links;
   const direct = mode === "pickup" ? l.directPickupUrl : l.directDeliveryUrl;
   const list: OrderChannel[] = [
-    { id: "direct", label: "PPP Direct", kind: "direct", href: direct, priority: 0 },
+    { id: "direct", label: "Pita Libanais Direct", kind: "direct", href: direct, priority: 0 },
     {
       id: "phone",
       label: "Call the restaurant",

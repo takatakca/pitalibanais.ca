@@ -6,7 +6,7 @@ import {
 } from "../core/webhook-body.server";
 import { handleCloverHostedCheckoutWebhook } from "../providers/clover/webhook";
 
-const endpoint = "https://pppmtl.com/api/public/webhooks/clover";
+const endpoint = "https://pitalibanais.ca/api/public/webhooks/clover";
 
 describe("public webhook body limits", () => {
   it("accepts a small raw payload without changing its signature bytes", async () => {

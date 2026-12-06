@@ -39,85 +39,37 @@ function clean(url: string) {
   }
 }
 
-export const orderingChannels: OrderingChannelConfig[] = [
-  {
-    id: "uber_eats",
-    name: "Uber Eats",
-    orderingUrl: clean(
-      "https://www.ubereats.com/ca/store/ppp-pizzeria-ndg/3Ek_uhIPUpylCMrvapJt6Q?srsltid=AfmBOoqNFJmEOTNhfhIsmjqGmN7LomjbmipFI7KLPdHpQRT-WlOUzqNN",
-    ),
-    supportUrl: "https://help.uber.com/ubereats",
-    trackingUrl: "https://www.ubereats.com/orders",
-    logo: "/brands/uber-eats.svg",
-    labelEn: "Order on Uber Eats",
-    labelFr: "Commander sur Uber Eats",
-  },
-  {
-    id: "doordash",
-    name: "DoorDash",
-    orderingUrl: clean(
-      "https://www.doordash.com/en-CA/store/ppp-pizzeria-montr%C3%A9al-28040070/112031546/?srsltid=AfmBOoqojNGmDjaRfibExpfxYCx1T7_LCVAKWw0zeN3oS9FAAFp9kIXm",
-    ),
-    supportUrl: "https://help.doordash.com/en-ca/consumers",
-    trackingUrl: "https://www.doordash.com/orders/",
-    logo: "/brands/doordash.svg",
-    labelEn: "Order on DoorDash",
-    labelFr: "Commander sur DoorDash",
-  },
-  {
-    id: "skip",
-    name: "SkipTheDishes",
-    orderingUrl: "https://www.skipthedishes.com/ppp-somerled",
-    supportUrl: "https://www.skipthedishes.com/contact-us",
-    trackingUrl: "https://www.skipthedishes.com/account/orders",
-    logo: "/brands/skip.svg",
-    labelEn: "Order on Skip",
-    labelFr: "Commander sur Skip",
-  },
-];
+/**
+ * Pita Libanais has no live marketplace storefront confirmed (src/config/brands.ts marks them inactive or hidden),
+ * so no ordering channel is published here. Another brand's store links are never reused.
+ */
+export const orderingChannels: OrderingChannelConfig[] = [];
 
+const none = null as string | null;
+
+/**
+ * Pita Libanais external profiles. None is confirmed in this repository, so every value is null (never another
+ * brand's profile). Fill each one from the live profile, then it appears on the site.
+ */
 export const externalPresence = {
-  ordering: {
-    direct: null as string | null,
-    uberEats: orderingChannels[0]!.orderingUrl,
-    doorDash: orderingChannels[1]!.orderingUrl,
-    skip: orderingChannels[2]!.orderingUrl,
-  },
-  social: {
-    facebook: clean("https://www.facebook.com/pppmtl.com1?mibextid=ZbWKwL"),
-    facebookNdg: "https://www.facebook.com/pppmtlndg/",
-    instagram: "https://www.instagram.com/ppp_pizzeria/",
-    tiktok: clean("https://www.tiktok.com/@ppp.montralnord?_t=8k3XdsH9KxZ&_r=1"),
-    x: clean("https://x.com/pppmtlnord?t=0ECqmxBgyFs-cuqJ2NcEtg&s=09"),
-  },
-  discovery: {
-    google: "https://share.google/HFn24inA7Rv5e5KPP",
-    birdeye:
-      "https://reviews.birdeye.com/ppp-pizzeria-montreal-notre-dame-de-grace-178422350318628",
-    restoEnLigne:
-      "https://restoenligne.com/en/restaurants/home/ppp-pizzeria-montreal-notre-dame-de-grace",
-  },
-  /**
-   * Owner-supplied URLs that describe older Montréal-Nord / Hochelaga
-   * identities. Retained on purpose, never shown as NDG ordering or NDG truth.
-   */
+  ordering: { direct: none, uberEats: none, doorDash: none, skip: none },
+  social: { facebook: none, facebookNdg: none, instagram: none, tiktok: none, x: none },
+  discovery: { google: none, birdeye: none, restoEnLigne: none },
   legacy: {
-    yelpMontrealNord: "https://www.yelp.ca/biz/ppp-mtl-montr%C3%A9al",
-    trustindexMontrealNord: "https://www.trustindex.io/reviews/pppmtl.com",
-    tripadvisorLegacy:
-      "https://www.tripadvisor.com/Restaurant_Review-g155032-d27418420-Reviews-PPP_PIZZERIA_Montreal-Montreal_Quebec.html",
-    tooGoodToGoMontrealNord:
-      "https://www.toogoodtogo.com/fr-ca/find/montreal/ppppizzeriamontrealnord/other/75sacsurprise-143507182468351041",
-    orderOnlineHochelaga: "https://order.online/store/ppp-pizzeria-hochelaga-33598081",
-    setmoreMontrealNord: "https://pppmtl.setmore.com/",
+    yelpMontrealNord: none,
+    trustindexMontrealNord: none,
+    tripadvisorLegacy: none,
+    tooGoodToGoMontrealNord: none,
+    orderOnlineHochelaga: none,
+    setmoreMontrealNord: none,
   },
-} as const;
+};
 
 /** Brand social profiles safe to publish in NDG structured data. */
-export const currentBrandSameAs = [
+export const currentBrandSameAs: string[] = [
   externalPresence.social.facebook,
   externalPresence.social.facebookNdg,
   externalPresence.social.instagram,
   externalPresence.social.tiktok,
   externalPresence.social.x,
-];
+].filter((u): u is string => !!u);

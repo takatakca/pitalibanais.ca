@@ -63,8 +63,8 @@ export async function announceInteracOrder(order: InternalOrder): Promise<void> 
       ? sendSms(
           alert,
           (viaBmo?.ok
-            ? `PPP — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
-            : `PPP — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
+            ? `Pita Libanais — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
+            : `Pita Libanais — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
               `${order.orderNumber} · ${money(amount)} · ${who}. `) +
             `${order.orderType === "DELIVERY" ? "LIVRAISON. " : ""}Tablette : ${site}/admin/interac`,
         )
@@ -72,7 +72,7 @@ export async function announceInteracOrder(order: InternalOrder): Promise<void> 
     order.customer.phone
       ? sendSms(
           order.customer.phone,
-          `PPP Pizzeria : commande ${order.orderNumber} reçue. Vous recevrez une demande de virement Interac de ` +
+          `Pita Libanais : commande ${order.orderNumber} reçue. Vous recevrez une demande de virement Interac de ` +
             `${money(amount)}${order.customer.email ? ` à ${order.customer.email}` : ""}. Acceptez-la dans votre ` +
             `application bancaire : nous préparons la commande dès le paiement reçu. / You will get an Interac ` +
             `e-Transfer request for ${money(amount)}; we start your order once it is paid.`,

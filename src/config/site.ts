@@ -1,7 +1,7 @@
 import { currentOrigin } from "@/lib/brand/current";
 
 /** PPP's own address (the default brand). Other brands: `src/config/brands.ts`. */
-export const SITE_URL = "https://pppmtl.com";
+export const SITE_URL = "https://pitalibanais.ca";
 
 /**
  * Absolute URL on the site the visitor is on: the brand picked by the domain (`src/config/brands.ts`), e.g.

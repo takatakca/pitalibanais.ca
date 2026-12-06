@@ -16,7 +16,7 @@ import {
 const t0 = new Date("2026-10-31T22:00:00Z");
 const quote: StoredQuote = {
   provider: "doordash",
-  quoteId: "PPP-AB12C-abc",
+  quoteId: "PL-AB12C-abc",
   feeCents: 975,
   currency: "CAD",
   pickupEta: "2026-10-31T22:12:00Z",
@@ -28,7 +28,7 @@ const quote: StoredQuote = {
 
 function update(partial: Partial<CourierDeliveryUpdate>): CourierDeliveryUpdate {
   return {
-    externalId: "PPP-AB12C-abc",
+    externalId: "PL-AB12C-abc",
     status: "requested",
     providerStatus: "created",
     trackingUrl: null,
@@ -89,7 +89,7 @@ describe("dispatch record on the order", () => {
       feeCents: 975,
       tipCents: 300,
       trackingUrl: "https://t",
-      externalId: "PPP-AB12C-abc",
+      externalId: "PL-AB12C-abc",
     });
     const second = startDispatch(state, {
       id: "dsp_2",

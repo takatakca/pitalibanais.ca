@@ -46,9 +46,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "menu-source",
     topic: "menu",
-    en: `The PPP menu covers pizza, rotisserie chicken, pitas, burgers, poutine, sides, combos and desserts. Prices shown on this site are the ${pppBusiness.shortLocationName} menu prices.`,
-    fr: `Le menu PPP comprend pizza, poulet rôti, pitas, burgers, poutine, accompagnements, combos et desserts. Les prix affichés ici sont ceux du menu ${pppBusiness.shortLocationName}.`,
-    es: `El menú de PPP incluye pizza, pollo rostizado, pitas, hamburguesas, poutine, acompañamientos, combos y postres. Los precios mostrados son los del menú de ${pppBusiness.shortLocationName}.`,
+    en: `The Pita Libanais menu covers plates and pitas to share, shish taouk and shawarma, subs, poutines and pizzas. Prices shown on this site are the ${pppBusiness.shortLocationName} menu prices.`,
+    fr: `Le menu Pita Libanais comprend des assiettes et pitas à partager, du shish taouk et du shawarma, des sous-marins, des poutines et des pizzas. Les prix affichés ici sont ceux du menu ${pppBusiness.shortLocationName}.`,
+    es: `El menú de Pita Libanais incluye platos y pitas para compartir, shish taouk y shawarma, submarinos, poutines y pizzas. Los precios mostrados son los del menú de ${pppBusiness.shortLocationName}.`,
     href: "/menu",
     keywords: ["menu", "food", "carte", "comida", "precios", "prices", "prix"],
     confidence: "confirmed",
@@ -67,9 +67,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "locations-open",
     topic: "locations",
-    en: `PPP is open in ${openNames}. The ${pppBusiness.shortLocationName} kitchen is at ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
-    fr: `PPP est ouvert à ${openNames}. La cuisine ${pppBusiness.shortLocationName} est au ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
-    es: `PPP está abierto en ${openNames}. La cocina de ${pppBusiness.shortLocationName} está en ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    en: `Pita Libanais is open in ${openNames}. The ${pppBusiness.shortLocationName} kitchen is at ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    fr: `Pita Libanais est ouvert à ${openNames}. La cuisine ${pppBusiness.shortLocationName} est au ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    es: `Pita Libanais está abierto en ${openNames}. La cocina de ${pppBusiness.shortLocationName} está en ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
     href: "/locations",
     keywords: ["location", "address", "adresse", "sucursal", "direccion", "ndg", "somerled"],
     confidence: "confirmed",
@@ -78,14 +78,14 @@ export const knowledgeFacts: KnowledgeFact[] = [
     id: "locations-soon",
     topic: "locations",
     en: soonNames
-      ? `More PPP kitchens are on the way: ${soonNames}. They are not taking orders yet.`
-      : "New PPP kitchens are announced on the locations page as they open.",
+      ? `More Pita Libanais kitchens are on the way: ${soonNames}. They are not taking orders yet.`
+      : "New Pita Libanais kitchens are announced on the locations page as they open.",
     fr: soonNames
-      ? `D'autres cuisines PPP arrivent : ${soonNames}. Elles ne prennent pas encore de commandes.`
-      : "Les nouvelles cuisines PPP sont annoncées sur la page des emplacements.",
+      ? `D'autres cuisines Pita Libanais arrivent : ${soonNames}. Elles ne prennent pas encore de commandes.`
+      : "Les nouvelles cuisines Pita Libanais sont annoncées sur la page des emplacements.",
     es: soonNames
-      ? `Vienen más cocinas PPP: ${soonNames}. Todavía no reciben pedidos.`
-      : "Las nuevas cocinas PPP se anuncian en la página de sucursales.",
+      ? `Vienen más cocinas Pita Libanais: ${soonNames}. Todavía no reciben pedidos.`
+      : "Las nuevas cocinas Pita Libanais se anuncian en la página de sucursales.",
     href: "/locations",
     keywords: ["coming soon", "bientot", "proximamente", "new location"],
     confidence: "confirmed",
@@ -93,9 +93,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "locations-count",
     topic: "locations",
-    en: `${restaurantLocations.length} PPP locations are listed on this site, including kitchens that are not open yet.`,
-    fr: `${restaurantLocations.length} emplacements PPP sont listés sur ce site, y compris ceux qui ne sont pas encore ouverts.`,
-    es: `${restaurantLocations.length} sucursales PPP aparecen en este sitio, incluidas las que aún no abren.`,
+    en: `${restaurantLocations.length} Pita Libanais locations are listed on this site, including kitchens that are not open yet.`,
+    fr: `${restaurantLocations.length} emplacements Pita Libanais sont listés sur ce site, y compris ceux qui ne sont pas encore ouverts.`,
+    es: `${restaurantLocations.length} sucursales Pita Libanais aparecen en este sitio, incluidas las que aún no abren.`,
     href: "/locations",
     keywords: ["how many", "combien", "cuantas", "franchise locations"],
     confidence: "confirmed",
@@ -148,9 +148,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "support-routing",
     topic: "support",
-    en: `For a problem with an order, contact the place you ordered from. For anything about the restaurant itself, call PPP at ${pppBusiness.phone.display}.`,
-    fr: `Pour un problème de commande, contactez l'endroit où vous avez commandé. Pour le restaurant lui-même, appelez PPP au ${pppBusiness.phone.display}.`,
-    es: `Para un problema con un pedido, contacta el lugar donde pediste. Para el restaurante en sí, llama a PPP al ${pppBusiness.phone.display}.`,
+    en: `For a problem with an order, contact the place you ordered from. For anything about the restaurant itself, call Pita Libanais at ${pppBusiness.phone.display}.`,
+    fr: `Pour un problème de commande, contactez l'endroit où vous avez commandé. Pour le restaurant lui-même, appelez Pita Libanais au ${pppBusiness.phone.display}.`,
+    es: `Para un problema con un pedido, contacta el lugar donde pediste. Para el restaurante en sí, llama a Pita Libanais al ${pppBusiness.phone.display}.`,
     href: "/help",
     keywords: ["help", "support", "aide", "ayuda", "problem", "probleme", "problema"],
     confidence: "confirmed",
@@ -160,9 +160,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "account-purpose",
     topic: "account",
-    en: "A PPP account keeps your preferred name, your saved addresses, your favourites and your communication choices in one place.",
-    fr: "Un compte PPP conserve votre nom d'usage, vos adresses, vos favoris et vos choix de communication au même endroit.",
-    es: "Una cuenta PPP guarda tu nombre preferido, tus direcciones, tus favoritos y tus preferencias de comunicación en un solo lugar.",
+    en: "A Pita Libanais account keeps your preferred name, your saved addresses, your favourites and your communication choices in one place.",
+    fr: "Un compte Pita Libanais conserve votre nom d'usage, vos adresses, vos favoris et vos choix de communication au même endroit.",
+    es: "Una cuenta Pita Libanais guarda tu nombre preferido, tus direcciones, tus favoritos y tus preferencias de comunicación en un solo lugar.",
     href: "/account",
     keywords: ["account", "compte", "cuenta", "profile", "profil", "perfil", "password"],
     confidence: "confirmed",
@@ -170,9 +170,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "account-marketplace-history",
     topic: "account",
-    en: "Orders placed on Uber Eats, DoorDash or Skip cannot appear in a PPP account — that history belongs to those apps.",
-    fr: "Les commandes passées sur Uber Eats, DoorDash ou Skip ne peuvent pas apparaître dans un compte PPP — cet historique appartient à ces applications.",
-    es: "Los pedidos hechos en Uber Eats, DoorDash o Skip no pueden aparecer en una cuenta PPP — ese historial es de esas aplicaciones.",
+    en: "Orders placed on Uber Eats, DoorDash or Skip cannot appear in a Pita Libanais account — that history belongs to those apps.",
+    fr: "Les commandes passées sur Uber Eats, DoorDash ou Skip ne peuvent pas apparaître dans un compte Pita Libanais — cet historique appartient à ces applications.",
+    es: "Los pedidos hechos en Uber Eats, DoorDash o Skip no pueden aparecer en una cuenta Pita Libanais — ese historial es de esas aplicaciones.",
     href: "/account",
     keywords: ["history", "historique", "historial", "past orders"],
     confidence: "confirmed",
@@ -182,9 +182,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "loyalty-status",
     topic: "loyalty",
-    en: "PPP rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
-    fr: "Les récompenses PPP sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
-    es: "Las recompensas PPP están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
+    en: "Pita Libanais rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
+    fr: "Les récompenses Pita Libanais sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
+    es: "Las recompensas Pita Libanais están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
     href: "/account",
     keywords: ["rewards", "points", "recompenses", "recompensas", "loyalty", "fidelite"],
     confidence: "confirmed",
@@ -194,9 +194,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "franchise-contact",
     topic: "franchise",
-    en: "PPP reviews franchise and partnership enquiries through the franchise page.",
-    fr: "PPP étudie les demandes de franchise et de partenariat via la page franchise.",
-    es: "PPP revisa las solicitudes de franquicia y asociación a través de la página de franquicia.",
+    en: "Pita Libanais reviews franchise and partnership enquiries through the franchise page.",
+    fr: "Pita Libanais étudie les demandes de franchise et de partenariat via la page franchise.",
+    es: "Pita Libanais revisa las solicitudes de franquicia y asociación a través de la página de franquicia.",
     href: "/franchise",
     keywords: ["franchise", "franquicia", "partner", "investir", "invest"],
     confidence: "confirmed",

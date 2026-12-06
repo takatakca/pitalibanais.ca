@@ -131,7 +131,10 @@ function LocationDetailPage() {
               to="/locations"
               className="mt-4 inline-block bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Find another PPP location", "Trouver un autre emplacement PPP")}
+              {t(
+                "Find another Pita Libanais location",
+                "Trouver un autre emplacement Pita Libanais",
+              )}
             </Link>
           </div>
         )}
@@ -202,7 +205,7 @@ function LocationDetailPage() {
 
             {!isClosed && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("PPP Direct only", "PPP Direct seulement")}
+                {t("Pita Libanais Direct only", "Pita Libanais Direct seulement")}
               </p>
             )}
 

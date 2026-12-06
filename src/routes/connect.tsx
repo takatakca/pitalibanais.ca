@@ -18,16 +18,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find PPP Pizzeria Online | NDG Montréal" },
+      { title: "Find Pita Libanais Online | NDG Montréal" },
       {
         name: "description",
         content:
-          "Order PPP Pizzeria in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Order Pita Libanais in NDG direct, or on Uber Eats, DoorDash and Skip. Follow Pita Libanais on Instagram, TikTok, Facebook and X, and find us on Google.",
       },
-      { property: "og:title", content: "Find PPP Pizzeria Online" },
+      { property: "og:title", content: "Find Pita Libanais Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach PPP Pizzeria at 6280 Av. Somerled, NDG.",
+        content: "Every way to order, follow and reach Pita Libanais at 6280 Av. Somerled, NDG.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -47,13 +47,13 @@ function ConnectPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Find PPP", "Trouver PPP")}{" "}
+          {t("Find Pita Libanais", "Trouver Pita Libanais")}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order PPP Pizzeria in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
-            "Commandez PPP Pizzeria à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
+            "Order Pita Libanais in Notre-Dame-de-Grâce for pickup or delivery — direct with Pita Libanais, or on Uber Eats, DoorDash and Skip.",
+            "Commandez Pita Libanais à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec Pita Libanais, ou sur Uber Eats, DoorDash et Skip.",
           )}
         </p>
 
@@ -66,7 +66,7 @@ function ConnectPage() {
               to="/order"
               className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("PPP Direct", "PPP Direct")}
+              {t("Pita Libanais Direct", "Pita Libanais Direct")}
               <ArrowUpRight className="h-5 w-5" />
             </Link>
             {orderingChannels.map((c) => (
@@ -103,7 +103,7 @@ function ConnectPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
+                  aria-label={`Visit Pita Libanais on ${s.name}`}
                   className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
                 >
                   <s.Icon className="h-5 w-5 text-primary" />
@@ -135,19 +135,21 @@ function ConnectPage() {
                 { name: "Google", href: externalPresence.discovery.google },
                 { name: "Birdeye", href: externalPresence.discovery.birdeye },
                 { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
-              ].map((d) => (
-                <li key={d.name}>
-                  <a
-                    href={d.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
-                  >
-                    {d.name}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </li>
-              ))}
+              ]
+                .filter((d): d is { name: string; href: string } => !!d.href)
+                .map((d) => (
+                  <li key={d.name}>
+                    <a
+                      href={d.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
+                    >
+                      {d.name}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
 
@@ -170,16 +172,18 @@ function ConnectPage() {
               </a>
             </address>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              <a
-                href={externalPresence.discovery.google}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackSocialLink("google")}
-                className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
-              >
-                <GoogleGlyph className="h-4 w-4 text-primary" />
-                {t("View on Google", "Voir sur Google")}
-              </a>
+              {externalPresence.discovery.google && (
+                <a
+                  href={externalPresence.discovery.google}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackSocialLink("google")}
+                  className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
+                >
+                  <GoogleGlyph className="h-4 w-4 text-primary" />
+                  {t("View on Google", "Voir sur Google")}
+                </a>
+              )}
               <a
                 href={pppBusiness.google.directionsUrl}
                 target="_blank"

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/healthz")({
         const commit =
           __PPP_BUILD_COMMIT__ ?? (runtime && /^[a-f0-9]{40}$/i.test(runtime) ? runtime : null);
         return Response.json(
-          { status: "ok", service: "pppmtl", commit },
+          { status: "ok", service: "pitalibanais", commit },
           {
             headers: {
               "Cache-Control": "no-store",

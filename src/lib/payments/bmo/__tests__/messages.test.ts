@@ -21,7 +21,7 @@ describe("BMO payload encryption", () => {
   const pair = keys();
 
   it("round-trips a message: AES-256-GCM body, RSA-OAEP wrapped key, SHA-256 key hash", () => {
-    const message = { hello: "PPP", amount: 19.49 };
+    const message = { hello: "Pita Libanais", amount: 19.49 };
     const { cryptoKey, body } = encryptForBmo(message, {
       publicKeyPem: pair.publicKey,
       keyId: "ppp-key-1",
@@ -31,7 +31,7 @@ describe("BMO payload encryption", () => {
     expect(Buffer.from(parts[0]!, "base64").toString()).toBe("ppp-key-1");
     expect(Buffer.from(parts[3]!, "base64")).toHaveLength(12);
     expect(body.SECURE.encrypted).toBe(true);
-    expect(String(body.SECURE.data)).not.toContain("PPP");
+    expect(String(body.SECURE.data)).not.toContain("Pita Libanais");
     expect(decryptFromBmo(body, cryptoKey, pair.privateKey)).toEqual({ ok: true, message });
   });
 
@@ -80,10 +80,10 @@ describe("BMO request-money messages (pain.013 / camt.005 / pain.014 / pain.002)
     createdAt: new Date("2026-11-02T15:00:00Z"),
     expiresAt: new Date("2026-11-02T16:00:00Z"),
     amountCents: 1949,
-    creditor: { name: "PPP Pizzeria", accountId: "00012-1234567" },
+    creditor: { name: "Pita Libanais", accountId: "00012-1234567" },
     debtor: { name: "Marie Tremblay", email: "marie@example.com", phone: "(514) 555-0100" },
-    description: "PPP Pizzeria — commande PPP-96F70",
-    returnUrl: "https://pppmtl.com/orders/ord_x",
+    description: "Pita Libanais — commande PL-96F70",
+    returnUrl: "https://pitalibanais.ca/orders/ord_x",
   };
 
   it("builds one CAD request with the exact amount, our reference, the customer's contacts and no amount change", () => {
@@ -109,10 +109,10 @@ describe("BMO request-money messages (pain.013 / camt.005 / pain.014 / pain.002)
       t.creditorAgent.financialInstitutionIdentification.clearingSystemMemberIdentification
         .memberIdentification,
     ).toBe("001");
-    expect(t.remittanceInformation.unstructured[0]).toContain("PPP-96F70");
+    expect(t.remittanceInformation.unstructured[0]).toContain("PL-96F70");
     expect(m.supplementaryData[0]!.envelope.document).toEqual({
       suppressResponderNotifications: false,
-      returnURL: "https://pppmtl.com/orders/ord_x",
+      returnURL: "https://pitalibanais.ca/orders/ord_x",
     });
   });
 
