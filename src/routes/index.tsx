@@ -121,7 +121,7 @@ function PPPIndex() {
         <LocationsSection />
         <LocationStrip />
         <WhatPeopleSay />
-        <FreshFromPPP />
+        {DEFAULT_BRAND_ID === "ppp" && <FreshFromPPP />}
         <NeedHelp />
         <FranchiseCareers />
       </main>

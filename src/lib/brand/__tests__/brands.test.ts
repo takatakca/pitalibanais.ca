@@ -34,11 +34,11 @@ describe("brand registry", () => {
     expect(new Set(BRANDS.map((b) => b.domain)).size).toBe(BRANDS.length);
   });
 
-  it("gives every franchise brand 10 to 12 real dishes, each with a Clover slot and a photo", () => {
+  it("gives every franchise brand 10 to 12 real dishes (18 for the default brand), each with a Clover slot and a photo", () => {
     for (const b of franchise) {
       const ids = brandDishIds(b);
       expect(ids.length, b.id).toBeGreaterThanOrEqual(10);
-      expect(ids.length, b.id).toBeLessThanOrEqual(12);
+      expect(ids.length, b.id).toBeLessThanOrEqual(b.id === "pitalibanais" ? 18 : 12);
       for (const id of [...ids, ...b.heroItems]) {
         expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
         expect(cloverPhotoIds.includes(id), `${b.id} ${id} photo`).toBe(true);

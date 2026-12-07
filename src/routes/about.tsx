@@ -151,7 +151,7 @@ function AboutPage() {
                 <img
                   src={storefront}
                   alt={t(
-                    "A Pita Libanais storefront lit up at night in Montréal",
+                    "A Pita Libanais plate",
                     "Une devanture Pita Libanais éclairée le soir à Montréal",
                   )}
                   loading="eager"

@@ -690,6 +690,19 @@ export const BRANDS: Brand[] = [
           "3KEZ2GZT59MC2",
         ],
       },
+      {
+        title: { fr: "Pitas, assiettes et salades", en: "Pitas, plates and salads" },
+        items: [
+          "597X8A3860936",
+          "WVP2PV58R83VT",
+          "MKHYNCFYDQXQY",
+          "4MY54W143VJKA",
+          "KAHRY3GB43ZR8",
+          "727Z9F3YVT1HW",
+          "9WJ119FVZ9CZG",
+          "4BZ1WR4YF7QDT",
+        ],
+      },
     ],
     heroItems: ["G52E2A8PG9WZC", "PJE3BX3HBY6XM", "TFF125JTRPYZ6"],
     kitchens: both(

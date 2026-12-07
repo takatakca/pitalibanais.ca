@@ -63,7 +63,7 @@ export function AroundHero() {
           <img
             src={storefrontNight}
             alt={t(
-              "The Pita Libanais storefront in Notre-Dame-de-Grâce at night",
+              "A Pita Libanais plate from our Notre-Dame-de-Grâce kitchen",
               "La devanture de Pita Libanais à Notre-Dame-de-Grâce, le soir",
             )}
             loading="eager"
