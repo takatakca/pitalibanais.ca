@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { PITA_CONTACT_EMAIL } from "@/config/brands";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ChefHat, Truck, Users, Wrench } from "lucide-react";
+import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -9,23 +9,22 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
-import { pppBusiness } from "@/config/business";
 import crew from "@/assets/team-crew.jpg";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers at Pita Libanais | Work With Pita Libanais" },
+      { title: "Carrières chez Pita Libanais | Montréal" },
       {
         name: "description",
         content:
-          "Kitchen, counter and delivery roles at Pita Libanais Montréal. See what it's like to work with Pita Libanais and how to apply.",
+          "Renseignez-vous sur les postes en cuisine, au comptoir et en livraison chez Pita Libanais à Montréal. Retrouvez le courriel pour proposer votre candidature.",
       },
-      { property: "og:title", content: "Careers at Pita Libanais" },
+      { property: "og:title", content: "Carrières chez Pita Libanais" },
       {
         property: "og:description",
-        content: "Work with Pita Libanais — kitchen, counter and delivery roles.",
+        content: "Cuisine, comptoir et livraison chez Pita Libanais à Montréal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -76,13 +75,6 @@ const roles = [
 
 function CareersPage() {
   const { t, lang } = usePPP();
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState(roles[0]!.en.t);
-
-  const applyHref = pppBusiness.legacyExternalMenuUrl ? null : null;
-
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -166,65 +158,19 @@ function CareersPage() {
               {t("Send us your application", "Envoyez-nous votre candidature")}
             </h2>
           </Reveal>
-          {submitted ? (
-            <Reveal delay={80} className="mt-6 border border-border bg-card p-6">
-              <p className="font-display text-2xl uppercase">
-                {t("Thanks — we'll be in touch.", "Merci — nous vous contacterons.")}
-              </p>
-            </Reveal>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-6 grid gap-3"
-            >
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t("Full name", "Nom complet")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t("Email", "Courriel")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              >
-                {roles.map((r) => (
-                  <option key={r.en.t} value={r.en.t}>
-                    {lang === "fr" ? r.fr.t : r.en.t}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="submit"
-                className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {t("Submit application", "Envoyer la candidature")}
-              </button>
-              {applyHref && (
-                <a
-                  href={applyHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 flex items-center justify-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-                >
-                  {t("Or apply externally", "Ou postuler ailleurs")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </form>
-          )}
+          <p className="mt-4 text-sm text-muted-foreground">
+            {t(
+              "In your email, include the role and location that interest you.",
+              "Dans votre courriel, indiquez le poste et la succursale qui vous intéressent.",
+              "Indica en tu correo el puesto y la sucursal que te interesan.",
+            )}
+          </p>
+          <a
+            href={`mailto:${PITA_CONTACT_EMAIL}?subject=Candidature`}
+            className="mt-4 inline-flex break-all border border-border bg-card px-4 py-3 text-sm font-semibold focus-ppp"
+          >
+            {PITA_CONTACT_EMAIL}
+          </a>
         </section>
       </main>
       <PPPFooter />

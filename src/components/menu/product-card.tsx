@@ -49,6 +49,11 @@ export function ProductCard({
             src={item.image}
             alt={name}
             variant="hero"
+            sizes={
+              fluid
+                ? "(min-width: 110rem) 21rem, (min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                : "(min-width: 640px) 15rem, 13.5rem"
+            }
             className="h-32 w-full transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.10] sm:h-36"
           />
           {(discount ?? badge) && (

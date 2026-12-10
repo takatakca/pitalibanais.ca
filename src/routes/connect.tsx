@@ -6,7 +6,6 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
-import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
 import { usePPP } from "@/context/ppp-store";
@@ -202,10 +201,6 @@ function ConnectPage() {
               </a>
             </div>
           </div>
-        </section>
-
-        <section className="mt-8">
-          <StayInTheLoop />
         </section>
       </main>
       <PPPFooter />

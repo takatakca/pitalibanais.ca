@@ -1,3 +1,4 @@
+import { PITA_CONTACT_EMAIL } from "@/config/brands";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
@@ -36,9 +37,6 @@ export const Route = createFileRoute("/contact")({
 
 type Topic = "location" | "general";
 type GeneralTopic = "brand" | "franchise" | "careers" | "press";
-
-/** Owner-supplied legacy support inbox — kept as a labeled fallback only. */
-const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
 
 function ContactPage() {
   const { t } = usePPP();
@@ -273,18 +271,12 @@ function ContactPage() {
                 </p>
 
                 <a
-                  href={`mailto:${LEGACY_OWNER_EMAIL}`}
+                  href={`mailto:${PITA_CONTACT_EMAIL}`}
                   className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
                   <Mail className="h-4 w-4" />
-                  {LEGACY_OWNER_EMAIL}
+                  {PITA_CONTACT_EMAIL}
                 </a>
-                <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  {t(
-                    "Temporary inbox on file for Pita Libanais — a dedicated Pita Libanais email will replace it once confirmed.",
-                    "Boîte courriel temporaire au dossier pour Pita Libanais — un courriel dédié Pita Libanais la remplacera une fois confirmé.",
-                  )}
-                </p>
               </div>
             </div>
           )}

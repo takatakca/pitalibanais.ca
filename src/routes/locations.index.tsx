@@ -13,16 +13,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/locations/")({
   head: () => ({
     meta: [
-      { title: "Pita Libanais Locations | Montréal & Area" },
+      { title: "Succursales Pita Libanais | NDG et Saint-Léonard" },
       {
         name: "description",
         content:
-          "Every Pita Libanais location: our kitchens in Notre-Dame-de-Grâce (6280 Somerled) and Saint-Léonard (5839 Jean-Talon E), Montréal.",
+          "Adresses, téléphone et heures de Pita Libanais au 6280, avenue Somerled à NDG et au 5839, rue Jean-Talon Est à Saint-Léonard.",
       },
-      { property: "og:title", content: "Pita Libanais Locations" },
+      { property: "og:title", content: "Succursales Pita Libanais" },
       {
         property: "og:description",
-        content: "Find a Pita Libanais kitchen in NDG or Saint-Léonard.",
+        content: "Trouvez nos succursales à Notre-Dame-de-Grâce et à Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
@@ -45,15 +45,15 @@ function LocationsPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            `Find the address and hours for each Pita Libanais restaurant in Montréal.`,
+            `Retrouvez l’adresse et les heures de chaque succursale de Pita Libanais à Montréal.`,
           )}
         </p>
 
         <Section
           title={t("Open now", "Ouverts")}
           locations={openLocations}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-accent"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}

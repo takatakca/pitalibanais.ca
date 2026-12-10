@@ -20,16 +20,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Full Menu — Pita Libanais NDG | Shish Taouk, Shawarma, Plates to Share" },
+      { title: "Menu de Pita Libanais | Pitas, shish taouk et shawarma à Montréal" },
       {
         name: "description",
         content:
-          "Browse every Pita Libanais NDG category in one clean grid: plates and pitas to share, trios, subs, poutines and pizzas with shish taouk or shawarma.",
+          "Consultez les pitas, assiettes, salades et trios de Pita Libanais, ainsi que les repas à partager au shish taouk ou au shawarma.",
       },
-      { property: "og:title", content: "Full Menu — Pita Libanais NDG" },
+      { property: "og:title", content: "Menu de Pita Libanais à Montréal" },
       {
         property: "og:description",
-        content: "One grid per category. Every product, every option, ready to order.",
+        content: "Pitas, assiettes, salades et repas à partager. Retrouvez chaque plat au menu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

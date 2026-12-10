@@ -15,6 +15,8 @@
  * - `phone: null` = the group's contact number (GROUP_PHONE) until each brand has its own number.
  */
 
+export const PITA_CONTACT_EMAIL = "pitalibanais.ca@gmail.com";
+
 export type BrandId =
   | "ppp"
   | "ooeuf"
@@ -719,7 +721,7 @@ export const BRANDS: Brand[] = [
       [],
     ),
     phone: null,
-    email: null,
+    email: PITA_CONTACT_EMAIL,
   },
   {
     id: "mythos",

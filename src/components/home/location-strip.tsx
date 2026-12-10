@@ -90,7 +90,7 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
         <span
           className={`shrink-0 border px-2 py-1 text-[0.55rem] font-bold uppercase tracking-widest ${
             isOpen
-              ? "border-primary text-primary"
+              ? "border-primary text-accent"
               : isComingSoon
                 ? "border-accent text-accent"
                 : "border-border text-muted-foreground"

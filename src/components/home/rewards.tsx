@@ -63,7 +63,7 @@ export function Rewards() {
           <div className="flex flex-wrap items-center gap-6">
             <TierDial />
             <div>
-              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground/80">
+              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground">
                 Pita Libanais Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
@@ -75,7 +75,7 @@ export function Rewards() {
               </h2>
             </div>
           </div>
-          <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
+          <p className="mt-4 max-w-md text-sm text-primary-foreground">
             {t(
               "Pita Libanais Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
               "Les récompenses Pita Libanais sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",

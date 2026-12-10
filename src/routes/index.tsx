@@ -14,7 +14,6 @@ import { Rewards } from "@/components/home/rewards";
 import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
-import { AppPreview } from "@/components/home/app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -64,22 +63,24 @@ export const Route = createFileRoute("/")({
 });
 
 function pppHomeHead() {
+  const image = itemForClover(currentBrand().heroItems[0] ?? "")?.image;
   return {
     meta: [
-      { title: "Pita Libanais Montreal | Lebanese Shish Taouk & Shawarma in NDG" },
+      ...(image ? [{ property: "og:image", content: new URL(image, currentOrigin()).href }] : []),
+      { title: "Pita Libanais Montréal | Shish taouk et shawarma à NDG et Saint-Léonard" },
       {
         name: "description",
         content:
-          "Order pickup or delivery from Pita Libanais Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Lebanese plates and pitas to share, shish taouk and shawarma.",
+          "Découvrez les pitas, les assiettes de shish taouk et de shawarma et les repas à partager de Pita Libanais. Retrouvez nos deux adresses à Montréal.",
       },
       {
         property: "og:title",
-        content: "Pita Libanais NDG | Shish taouk · Shawarma · Repas à partager",
+        content: "Pita Libanais | Notre-Dame-de-Grâce et Saint-Léonard",
       },
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and Pita Libanais Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Consultez le menu et trouvez nos cuisines du 6280, avenue Somerled et du 5839, rue Jean-Talon Est.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -116,7 +117,6 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <AppPreview />
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />

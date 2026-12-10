@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
-import { trackCallbackRequested } from "@/lib/analytics";
+import { PITA_CONTACT_EMAIL } from "@/config/brands";
 
 type Reason = "order_issue" | "phone_order" | "general" | "franchise" | "other";
 
@@ -90,10 +90,23 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    const location = restaurantLocations.find((l) => l.slug === form.locationSlug) ?? null;
-    trackCallbackRequested({ locationId: location?.id ?? null, reason: form.reason });
+
     setSubmitted(true);
   }
+
+  const location = restaurantLocations.find((loc) => loc.slug === form.locationSlug);
+  const reason = reasonLabels[form.reason];
+  const subject = t("Callback request", "Demande de rappel", "Solicitud de llamada");
+  const body = [
+    form.name,
+    form.phone,
+    location?.displayName,
+    t(reason.en, reason.fr),
+    form.preferredTime,
+  ]
+    .filter(Boolean)
+    .join("\r\n");
+  const mailHref = `mailto:${PITA_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <Sheet
@@ -121,8 +134,8 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
           </SheetTitle>
           <SheetDescription>
             {t(
-              "Callback requests aren't sent automatically yet. For anything urgent, please call the location directly.",
-              "Les demandes de rappel ne sont pas encore envoyées automatiquement. Pour toute urgence, veuillez appeler l'établissement directement.",
+              "Prepare an email with your callback number. For an urgent question, call the restaurant directly.",
+              "Préparez un courriel avec votre numéro de rappel. Pour une question urgente, téléphonez au restaurant.",
             )}
           </SheetDescription>
         </SheetHeader>
@@ -131,14 +144,17 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
           <div className="mt-6 space-y-4">
             <div className="border border-primary/40 bg-primary/5 p-4 text-sm text-foreground">
               <p className="font-display text-base uppercase leading-none text-primary">
-                {t("Callback requests coming soon", "Demandes de rappel bientôt disponibles")}
+                {t("Review your email", "Vérifiez votre courriel", "Revisa tu correo")}
               </p>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-2 whitespace-pre-line text-muted-foreground">{body}</p>
+              <a href={mailHref} className="mt-4 inline-block underline focus-ppp">
                 {t(
-                  "This request wasn't sent to the restaurant yet — we're still setting up callback requests. For anything urgent, please call the location directly.",
-                  "Cette demande n'a pas encore été envoyée au restaurant — nous mettons en place les demandes de rappel. Pour toute urgence, veuillez appeler l'établissement directement.",
+                  "Open email draft",
+                  "Ouvrir le brouillon de courriel",
+                  "Abrir el borrador de correo",
                 )}
-              </p>
+              </a>
+              <p className="mt-2 break-all text-sm">{PITA_CONTACT_EMAIL}</p>
             </div>
             <button
               type="button"
@@ -220,8 +236,8 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
 
             <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">
               {t(
-                "To prevent spam, only one request can be prepared at a time.",
-                "Pour éviter les abus, une seule demande peut être préparée à la fois.",
+                "You can review the draft and send it from your email app.",
+                "Vous pourrez relire le brouillon et l’envoyer depuis votre messagerie.",
               )}
             </p>
 

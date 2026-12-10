@@ -21,10 +21,10 @@ export const Route = createFileRoute("/locations/$slug")({
     const loc = loaderData ?? restaurantLocations[0]!;
     return {
       meta: [
-        { title: loc.seo.titleEn },
-        { name: "description", content: loc.seo.descriptionEn },
-        { property: "og:title", content: loc.seo.titleEn },
-        { property: "og:description", content: loc.seo.descriptionEn },
+        { title: loc.seo.titleFr },
+        { name: "description", content: loc.seo.descriptionFr },
+        { property: "og:title", content: loc.seo.titleFr },
+        { property: "og:description", content: loc.seo.descriptionFr },
         { property: "og:type", content: "restaurant.restaurant" },
         { property: "og:url", content: canonicalUrl(`/locations/${loc.slug}`) },
         { name: "twitter:card", content: "summary" },
@@ -99,7 +99,7 @@ function LocationDetailPage() {
                 ? "border-border text-muted-foreground"
                 : isComingSoon
                   ? "border-accent text-accent"
-                  : "border-primary text-primary"
+                  : "border-primary text-accent"
             }`}
           >
             {isClosed

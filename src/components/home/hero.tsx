@@ -14,8 +14,8 @@ const cravings = [
   { en: "Shish taouk", fr: "Shish taouk" },
   { en: "Shawarma", fr: "Shawarma" },
   { en: "Poutine", fr: "Poutine" },
-  { en: "Shawarma", fr: "Shawarma" },
-  { en: "Burger", fr: "Burger" },
+  { en: "Pizza", fr: "Pizza" },
+  { en: "Salad", fr: "Salade" },
   { en: "Combos", fr: "Combos" },
 ];
 
