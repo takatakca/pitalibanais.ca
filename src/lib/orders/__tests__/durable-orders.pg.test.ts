@@ -202,7 +202,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       duplicate: false,
       kitchen: { done: 2, retry: 0, manualReview: 0 },
     });
-    expect(title.startsWith("🌐 Site web · Pita Libanais-")).toBe(true);
+    expect(title.startsWith("🌐 Site web · PL-")).toBe(true);
     expect(printed).toBe(1);
     expect(await getOrderById(created.id)).toMatchObject({
       paymentStatus: "PAID",

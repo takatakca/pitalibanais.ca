@@ -5,7 +5,7 @@
  *
  * 1. `Clover-Signature: t=…,v1=…` is checked with CLOVER_WEBHOOK_SECRET (5-minute window, replays ignored).
  * 2. APPROVED: the PPP order (when this server holds it) becomes paid + confirmed.
- * 3. With a REST token: the payment's Clover order gets the title "🌐 Site web · PPP-… · <first name>" and a
+ * 3. With a REST token: the payment's Clover order gets the title "🌐 Site web · PL-… · <first name>" and a
  *    pickup / paid note, then ONE print on the order printer (and the KDS set as order printer). An order that
  *    already carries the title is left alone, so a repeated webhook never prints a second ticket. The Food Hub
  *    kitchen tablet recognises website orders by that title.
