@@ -1,7 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { KitchenView } from "@/components/franchise/brand-store";
-import { KITCHENS, defaultKitchen, listKitchens, type KitchenId } from "@/config/brands";
+import {
+  KITCHENS,
+  DEFAULT_BRAND_ID,
+  defaultKitchen,
+  listKitchens,
+  type KitchenId,
+} from "@/config/brands";
 import { useBrand } from "@/context/brand";
 import { currentBrand } from "@/lib/brand/current";
 import { brandsInKitchen } from "@/lib/brand/facts";
@@ -11,6 +17,10 @@ import { currentOrigin } from "@/lib/brand/current";
 
 /** Every restaurant of a kitchen in one list (?cuisine=ndg | st-leonard | hochelaga). */
 export const Route = createFileRoute("/marques/")({
+  // One brand per site: the group-wide list is only served by the PPP site.
+  beforeLoad: () => {
+    if (DEFAULT_BRAND_ID !== "ppp") throw redirect({ href: "/locations", statusCode: 301 });
+  },
   validateSearch: (search: Record<string, unknown>): { cuisine?: KitchenId | undefined } => ({
     cuisine:
       search["cuisine"] === "st-leonard" ||

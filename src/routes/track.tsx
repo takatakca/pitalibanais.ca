@@ -62,17 +62,17 @@ const marketplaceMeta: Record<
   uber_eats: {
     labelEn: "Uber Eats",
     labelFr: "Uber Eats",
-    appUrl: orderingChannels.find((c) => c.id === "uber_eats")!.trackingUrl,
+    appUrl: orderingChannels.find((c) => c.id === "uber_eats")?.trackingUrl ?? "",
   },
   doordash: {
     labelEn: "DoorDash",
     labelFr: "DoorDash",
-    appUrl: orderingChannels.find((c) => c.id === "doordash")!.trackingUrl,
+    appUrl: orderingChannels.find((c) => c.id === "doordash")?.trackingUrl ?? "",
   },
   skip: {
     labelEn: "Skip the Dishes",
     labelFr: "Skip the Dishes",
-    appUrl: orderingChannels.find((c) => c.id === "skip")!.trackingUrl,
+    appUrl: orderingChannels.find((c) => c.id === "skip")?.trackingUrl ?? "",
   },
 };
 
@@ -159,20 +159,26 @@ function TrackPage() {
                 { key: "doordash", en: "DoorDash", fr: "DoorDash" },
                 { key: "skip", en: "Skip", fr: "Skip" },
               ] as const
-            ).map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                onClick={() => choose(p.key)}
-                className={`press-tap border px-3 py-3 text-center font-display text-sm uppercase leading-none focus-ppp ${
-                  provider === p.key
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t(p.en, p.fr)}
-              </button>
-            ))}
+            )
+              .filter(
+                (p) =>
+                  (p.key !== "uber_eats" && p.key !== "doordash" && p.key !== "skip") ||
+                  marketplaceMeta[p.key].appUrl !== "",
+              )
+              .map((p) => (
+                <button
+                  key={p.key}
+                  type="button"
+                  onClick={() => choose(p.key)}
+                  className={`press-tap border px-3 py-3 text-center font-display text-sm uppercase leading-none focus-ppp ${
+                    provider === p.key
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t(p.en, p.fr)}
+                </button>
+              ))}
           </div>
 
           {provider === "ppp_direct" && (

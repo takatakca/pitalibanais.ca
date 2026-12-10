@@ -54,9 +54,9 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
 
-const uberEats = orderingChannels.find((c) => c.id === "uber_eats")!;
-const doorDash = orderingChannels.find((c) => c.id === "doordash")!;
-const skip = orderingChannels.find((c) => c.id === "skip")!;
+const uberEats = orderingChannels.find((c) => c.id === "uber_eats");
+const doorDash = orderingChannels.find((c) => c.id === "doordash");
+const skip = orderingChannels.find((c) => c.id === "skip");
 
 const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
 const comingSoonNamesFr = comingSoonNamesEn;
@@ -95,50 +95,6 @@ export const faqEntries: FaqEntry[] = [
     answerFr:
       "Utilisez le sélecteur d'emplacement dans l'en-tête ou sur la page de commande pour choisir la cuisine Pita Libanais voulue. Seuls les emplacements ouverts peuvent traiter une commande.",
     tags: ["location", "switch store", "change store"],
-  },
-  {
-    id: "which-apps",
-    category: "delivery",
-    questionEn: "Which delivery apps can I use?",
-    questionFr: "Quelles applications de livraison puis-je utiliser?",
-    answerEn:
-      "Pita Libanais is listed on Uber Eats, DoorDash and SkipTheDishes where a store has an active listing. Availability varies by location — check the order page for the location you want.",
-    answerFr:
-      "Pita Libanais est présent sur Uber Eats, DoorDash et SkipTheDishes lorsqu'un restaurant y est inscrit. La disponibilité varie selon l'emplacement — vérifiez la page de commande pour l'emplacement voulu.",
-    tags: ["uber eats", "doordash", "skip", "delivery app", "third party"],
-  },
-  {
-    id: "third-party-uber",
-    category: "delivery",
-    questionEn: "How do I get help with an Uber Eats order?",
-    questionFr: "Comment obtenir de l'aide pour une commande Uber Eats?",
-    answerEn:
-      "If you placed your order on Uber Eats, Uber Eats owns that order — including refunds, courier issues and order status. Open Uber Eats support from your Uber Eats order history for the fastest help.",
-    answerFr:
-      "Si votre commande a été passée sur Uber Eats, c'est Uber Eats qui gère cette commande — remboursements, problèmes de livreur et statut inclus. Ouvrez le support Uber Eats depuis l'historique de vos commandes pour une aide rapide.",
-    tags: ["uber eats support", "uber refund", "where is my order", "uber"],
-  },
-  {
-    id: "third-party-doordash",
-    category: "delivery",
-    questionEn: "How do I get help with a DoorDash order?",
-    questionFr: "Comment obtenir de l'aide pour une commande DoorDash?",
-    answerEn:
-      "Orders placed on DoorDash are handled by DoorDash, including refunds and delivery issues. Open DoorDash support from your DoorDash order history.",
-    answerFr:
-      "Les commandes passées sur DoorDash sont gérées par DoorDash, y compris les remboursements et les problèmes de livraison. Ouvrez le support DoorDash depuis votre historique de commandes.",
-    tags: ["doordash support", "doordash refund", "where is my order", "doordash"],
-  },
-  {
-    id: "third-party-skip",
-    category: "delivery",
-    questionEn: "How do I get help with a Skip order?",
-    questionFr: "Comment obtenir de l'aide pour une commande Skip?",
-    answerEn:
-      "Orders placed on SkipTheDishes are handled by Skip, including refunds and delivery issues. Open Skip support from your Skip order history.",
-    answerFr:
-      "Les commandes passées sur SkipTheDishes sont gérées par Skip, y compris les remboursements et les problèmes de livraison. Ouvrez le support Skip depuis votre historique de commandes.",
-    tags: ["skip support", "skip refund", "where is my order", "skipthedishes"],
   },
   {
     id: "direct-order-support",
@@ -209,26 +165,6 @@ export const faqEntries: FaqEntry[] = [
       .map((l) => l.neighborhood)
       .join(" et ")}. Consultez la section Emplacements pour les adresses, numéros et itinéraires.`,
     tags: ["locations", "where", "address"],
-  },
-  {
-    id: "coming-soon",
-    category: "locations",
-    questionEn: "Which locations are coming soon?",
-    questionFr: "Quels emplacements ouvriront bientôt?",
-    answerEn: `New Pita Libanais kitchens are planned for ${comingSoonNamesEn}. No opening dates are confirmed yet — check back on the Locations page for updates.`,
-    answerFr: `De nouvelles cuisines Pita Libanais sont prévues à ${comingSoonNamesFr}. Aucune date d'ouverture n'est confirmée pour le moment — revenez consulter la page Emplacements pour les mises à jour.`,
-    tags: ["coming soon", "new location", "opening"],
-  },
-  {
-    id: "montreal-nord-closed",
-    category: "locations",
-    questionEn: "Is the Montréal-Nord location still open?",
-    questionFr: "L'emplacement de Montréal-Nord est-il toujours ouvert?",
-    answerEn:
-      "No, the original Montréal-Nord location is closed. Please order from an open Pita Libanais kitchen instead — see the Locations page for current addresses and phone numbers.",
-    answerFr:
-      "Non, l'emplacement d'origine à Montréal-Nord est fermé. Veuillez commander auprès d'une cuisine Pita Libanais ouverte — consultez la page Emplacements pour les adresses et numéros actuels.",
-    tags: ["montreal-nord", "montréal-nord", "closed", "old location"],
   },
   {
     id: "account-why",
@@ -350,19 +286,6 @@ export const faqEntries: FaqEntry[] = [
     ctaHref: "/contact",
   },
   {
-    id: "marketplace-vs-direct",
-    category: "ordering",
-    questionEn:
-      "What's the difference between Pita Libanais Direct and ordering through a delivery app?",
-    questionFr:
-      "Quelle est la différence entre Pita Libanais Direct et une application de livraison?",
-    answerEn:
-      "Pita Libanais Direct means you're ordering straight from this website or by phone — Pita Libanais handles the whole order. Uber Eats, DoorDash and SkipTheDishes are separate marketplaces: they own the order, the courier and the refund process for anything placed through them.",
-    answerFr:
-      "Pita Libanais Direct signifie que vous commandez directement sur ce site ou par téléphone — Pita Libanais gère toute la commande. Uber Eats, DoorDash et SkipTheDishes sont des plateformes distinctes : elles gèrent la commande, le livreur et le remboursement pour tout ce qui y est commandé.",
-    tags: ["marketplace", "ppp direct", "difference", "third party"],
-  },
-  {
     id: "refund-ppp-direct",
     category: "payment",
     questionEn: "How do I get a refund for a Pita Libanais Direct order?",
@@ -375,9 +298,9 @@ export const faqEntries: FaqEntry[] = [
   },
 ];
 
-export const uberEatsHelpUrl = uberEats.supportUrl;
-export const doorDashHelpUrl = doorDash.supportUrl;
-export const skipHelpUrl = skip.supportUrl;
+export const uberEatsHelpUrl = uberEats?.supportUrl ?? "";
+export const doorDashHelpUrl = doorDash?.supportUrl ?? "";
+export const skipHelpUrl = skip?.supportUrl ?? "";
 
 export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);

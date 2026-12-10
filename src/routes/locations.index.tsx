@@ -17,13 +17,12 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every Pita Libanais location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Every Pita Libanais location: our kitchens in Notre-Dame-de-Grâce (6280 Somerled) and Saint-Léonard (5839 Jean-Talon E), Montréal.",
       },
       { property: "og:title", content: "Pita Libanais Locations" },
       {
         property: "og:description",
-        content:
-          "Find an open Pita Libanais, see what's coming soon, and read our location history.",
+        content: "Find a Pita Libanais kitchen in NDG or Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },

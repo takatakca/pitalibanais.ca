@@ -182,8 +182,13 @@ function pppHead() {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
+      // PPP artwork only for PPP: Pita Libanais has no logo file yet (blocker noted in docs).
+      ...(DEFAULT_BRAND_ID === "ppp"
+        ? [
+            { rel: "icon", type: "image/png", href: "/favicon.png" },
+            { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
+          ]
+        : []),
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   };

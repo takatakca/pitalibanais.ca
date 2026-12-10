@@ -140,7 +140,7 @@ export function PPPHeader() {
               {tr("navigation.giftCards")}
             </Link>
             <Link
-              to="/marques"
+              to="/locations"
               className="font-display text-sm uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-ppp"
             >
               {t("Our restaurants", "Nos restaurants", "Restaurantes")}
@@ -243,7 +243,7 @@ export function PPPHeader() {
               </Link>
             ))}
             <Link
-              to="/marques"
+              to="/locations"
               onClick={() => setOpen(false)}
               className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
             >

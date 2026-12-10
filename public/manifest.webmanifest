@@ -1,43 +1,26 @@
 {
-  "name": "PPP Pizzeria Montreal",
-  "short_name": "PPP Pizzeria",
-  "description": "Order chicken, pizza and poutine from PPP Pizzeria Montreal, Notre-Dame-de-Grâce.",
+  "name": "Pita Libanais Montréal",
+  "short_name": "Pita Libanais",
+  "description": "Commandez des repas libanais à partager, du shish taouk et du shawarma chez Pita Libanais, Montréal.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
-  "lang": "en-CA",
-  "categories": [
-    "food",
-    "shopping"
-  ],
-  "icons": [
-    {
-      "src": "/icons/ppp-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/ppp-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
+  "lang": "fr-CA",
+  "categories": ["food", "shopping"],
   "shortcuts": [
     {
-      "name": "Order now",
+      "name": "Commander",
       "url": "/order"
     },
     {
-      "name": "Full menu",
+      "name": "Menu complet",
       "url": "/menu"
     },
     {
-      "name": "Deals",
+      "name": "Offres",
       "url": "/offers"
     }
   ]

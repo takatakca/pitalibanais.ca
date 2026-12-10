@@ -27,7 +27,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           currentBrand().id !== DEFAULT_BRAND_ID
             ? franchise
             : [
-                { path: "/marques", changefreq: "weekly", priority: "0.8" },
+                { path: "/locations", changefreq: "weekly", priority: "0.8" },
                 { path: "/", changefreq: "weekly", priority: "1.0" },
                 { path: "/order", changefreq: "daily", priority: "0.9" },
                 { path: "/menu", changefreq: "daily", priority: "0.9" },
