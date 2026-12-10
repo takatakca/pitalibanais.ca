@@ -137,7 +137,7 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
     const structured = JSON.stringify(brandJsonLd(pita));
 
     expect(llms).toContain("Tous les jours, de 11 h à 23 h");
-    expect(llms).not.toMatch(/3 h|ouvert tard/i);
+    expect(llms).not.toMatch(/jusqu’à 3 h|jusqu'à 3 h|ouvert tard|open late/i);
     expect(structured).toContain('"opens":"11:00"');
     expect(structured).toContain('"closes":"23:00"');
     expect(structured).not.toContain('"closes":"03:00"');
