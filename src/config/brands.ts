@@ -108,6 +108,8 @@ export interface Brand {
   id: BrandId;
   /** Main host, without www (the canonical address). */
   domain: string;
+  /** Whether this brand may use the group’s NDG ordering destination. */
+  sharedOrdering?: false;
   name: string;
   /** Other names the same restaurant is known by (schema.org alternateName). */
   alternateNames?: string[];
@@ -629,6 +631,7 @@ export const BRANDS: Brand[] = [
   },
   {
     id: "pitalibanais",
+    sharedOrdering: false,
     domain: "pitalibanais.ca",
     name: "Pita Libanais",
     icon: "pita",
@@ -709,7 +712,12 @@ export const BRANDS: Brand[] = [
     heroItems: ["G52E2A8PG9WZC", "PJE3BX3HBY6XM", "TFF125JTRPYZ6"],
     kitchens: both(
       [
-        { platform: "doordash", store: "28719391", live: false, note: "inactive (POS outage)" },
+        {
+          platform: "doordash",
+          store: "28719391",
+          live: false,
+          note: "NDG listing verified 2026-12-10; order acceptance unconfirmed",
+        },
         {
           platform: "ubereats",
           uuid: "ad89eb6f-9244-53fc-b6a7-cd0086e70b43",

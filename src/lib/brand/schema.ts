@@ -60,7 +60,7 @@ export function brandJsonLd(brand: Brand) {
     .map(itemForClover)
     .filter((i): i is MenuItem => i !== null && Boolean(i.image))
     .map((i) => abs(origin, i.image));
-  const order = primaryOrderUrl(origin);
+  const order = primaryOrderUrl(brand, origin);
 
   const restaurants = brand.kitchens.map(({ kitchen: id, googleCid }) => {
     const k = KITCHENS[id];
@@ -104,7 +104,7 @@ export function brandJsonLd(brand: Brand) {
       ...(googleCid ? { hasMap: googleMapsUrl(googleCid) } : {}),
       sameAs: [...(googleCid ? [googleMapsUrl(googleCid)] : []), ...links],
       // Clover online ordering is pickup at NDG only.
-      potentialAction: [...(id === "ndg" ? [order.url] : []), ...links].map((target) => ({
+      potentialAction: [...(id === "ndg" && order ? [order.url] : []), ...links].map((target) => ({
         "@type": "OrderAction",
         target: { "@type": "EntryPoint", urlTemplate: target },
         deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModePickUp"],

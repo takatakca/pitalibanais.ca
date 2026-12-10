@@ -12,6 +12,7 @@ import {
   listKitchens,
   defaultKitchen,
 } from "@/config/brands";
+import { cloverItemMap } from "@/config/clover-item-map";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
   brandExtras,
@@ -40,7 +41,13 @@ describe("brand registry", () => {
       expect(ids.length, b.id).toBeGreaterThanOrEqual(10);
       expect(ids.length, b.id).toBeLessThanOrEqual(b.id === "pitalibanais" ? 18 : 12);
       for (const id of [...ids, ...b.heroItems]) {
-        expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
+        expect(
+          cloverItemMap.some((entry) => entry.clover === id),
+          `${b.id} ${id}`,
+        ).toBe(true);
+        if (DEFAULT_BRAND_ID === "ppp" || DEFAULT_BRAND_ID === b.id) {
+          expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
+        }
         expect(cloverPhotoIds.includes(id), `${b.id} ${id} photo`).toBe(true);
       }
     }
@@ -203,6 +210,16 @@ describe("links and facts", () => {
     expect(llms.indexOf("clover.com")).toBeLessThan(llms.indexOf("ubereats.com"));
     expect(llmsTxt(popoulet)).not.toContain("clover.com");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
+  });
+
+  it("keeps the unconfirmed group checkout off Pita Libanais listings", () => {
+    const pita = BRANDS.find((brand) => brand.id === "pitalibanais")!;
+    expect(llmsTxt(pita)).not.toContain("clover.com/online-ordering");
+    const restaurants = brandJsonLd(pita)["@graph"].filter(
+      (node) => node["@type"] === "Restaurant",
+    );
+    expect(restaurants).toHaveLength(2);
+    for (const restaurant of restaurants) expect(restaurant).toMatchObject({ potentialAction: [] });
   });
 
   it("lists every franchise brand in Pita Libanais's llms.txt", () => {

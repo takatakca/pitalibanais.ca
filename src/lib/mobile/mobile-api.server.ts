@@ -16,6 +16,8 @@
 import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
+  DEFAULT_BRAND_ID,
+  getBrand,
   GROUP_PHONE,
   KITCHENS,
   PLATFORM_NAMES,
@@ -147,6 +149,9 @@ export function mobileCatalog(
     .filter((i) => i.isAvailable)
     .map((i) => toMobileItem(i, origin));
   const known = new Set(items.map((i) => i.id));
+  const siteBrand = getBrand(DEFAULT_BRAND_ID);
+  const brands = DEFAULT_BRAND_ID === "ppp" ? [...BRANDS] : [siteBrand];
+  const kitchens = DEFAULT_BRAND_ID === "ppp" ? Object.values(KITCHENS) : siteBrand.kitchens.map(({ kitchen }) => KITCHENS[kitchen]);
   const categories = menuRepository
     .getCategories(null)
     .map((c) => ({
@@ -201,14 +206,14 @@ export function mobileCatalog(
       compareAtPrice: o.compareAtPrice ?? null,
     })),
     locations,
-    kitchens: Object.values(KITCHENS).map((k) => ({
+    kitchens: kitchens.map((k) => ({
       id: k.id,
       label: { en: k.labelEn, fr: k.labelFr },
       area: k.area,
       address: kitchenAddress(k),
       hours: k.hours,
     })),
-    brands: [...BRANDS]
+    brands: brands
       .sort((a, b) =>
         a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
       )

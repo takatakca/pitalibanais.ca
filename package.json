@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "VITE_SITE_BRAND=ppp vitest run",
+    "test": "VITE_SITE_BRAND=ppp vitest run && VITE_SITE_BRAND=pitalibanais vitest run",
     "typecheck": "tsc --noEmit",
     "clover:snapshot": "node --experimental-strip-types scripts/clover/snapshot.ts",
     "clover:photos": "node --experimental-strip-types scripts/clover/photos.ts"

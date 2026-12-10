@@ -148,8 +148,7 @@ function OrderButtons({
 }) {
   const { t, lang } = usePPP();
   const phone = brandPhone(brand);
-  const primary = primaryOrderUrl(origin);
-  const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
+  const primary = primaryOrderUrl(brand, origin);
   const apps = useMemo(() => {
     const seen = new Set<string>();
     return brandKitchens(brand, lang)
@@ -161,7 +160,7 @@ function OrderButtons({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Clover online ordering first: pickup at the NDG kitchen only. */}
-      {hasNdg && (
+      {primary && (
         <a
           href={primary.external ? primary.url : "/order"}
           {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -207,7 +206,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const banner = bannerItem(brand);
   const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
   const phone = brandPhone(brand);
-  const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
+  const primary = primaryOrderUrl(brand, origin);
   const rails = brand.menu.map((rail, i) => ({
     rail,
     id: `section-${i + 1}`,
@@ -423,13 +422,13 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        {...(hasNdg
+        {...(primary
           ? {}
           : {
               orderAlternative: {
                 note: t(
-                  "Online ordering for this kitchen is coming soon. Call us to order.",
-                  "La commande en ligne arrive bientôt pour cette cuisine. Appelez-nous pour commander.",
+                  "Call the restaurant to order this item.",
+                  "Appelez le restaurant pour commander cet article.",
                 ),
                 href: `tel:${phone.e164}`,
                 label: phone.display,

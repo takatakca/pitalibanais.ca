@@ -162,16 +162,32 @@ describe("malformed browser checkout payloads", () => {
 describe("pre-launch checkout catalog isolation and bounded input", () => {
   const availableProduct = () => {
     const product = menuItems.find(
-      (candidate) =>
-        candidate.isAvailable && !candidate.modifierGroups?.some((group) => groupMin(group) > 0),
+      (candidate) => candidate.isAvailable && candidate.price !== null,
     );
-    if (!product) throw new Error("Expected an available no-required-options menu item");
+    if (!product) throw new Error("Expected at least one available menu item");
     return product;
   };
   const requestFor = (product = availableProduct()) => ({
     locationId: product.locationIds[0]!,
     orderType: "PICKUP" as const,
-    lines: [{ itemId: product.id, quantity: 1, notes: "", selections: {} }],
+    lines: [
+      {
+        itemId: product.id,
+        quantity: 1,
+        notes: "",
+        selections: Object.fromEntries(
+          (product.modifierGroups ?? [])
+            .filter((group) => groupMin(group) > 0)
+            .map((group) => [
+              group.id,
+              group.choices
+                .slice(0, groupMin(group))
+                .map((choice) => choice.id)
+                .join(","),
+            ]),
+        ),
+      },
+    ],
     customer: {
       customerId: null,
       takatakCustomerId: null,

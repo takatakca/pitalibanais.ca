@@ -55,7 +55,12 @@ export function brandsInKitchen(kitchen: KitchenId): Brand[] {
  * Where "Commander" goes first: Clover Online Ordering (pickup at the NDG kitchen) when its page is known, else the
  * site's own order page (also paid on Clover). Only for brands that cook at NDG.
  */
-export function primaryOrderUrl(origin: string): { url: string; external: boolean } {
+export function primaryOrderUrl(
+  brand: Brand,
+  origin: string,
+): { url: string; external: boolean } | null {
+  if (brand.sharedOrdering === false || !brand.kitchens.some((entry) => entry.kitchen === "ndg"))
+    return null;
   return CLOVER_ONLINE_ORDERING_URL
     ? { url: CLOVER_ONLINE_ORDERING_URL, external: true }
     : { url: `${origin}/order`, external: false };
@@ -273,8 +278,8 @@ export function llmsTxt(brand: Brand): string {
     );
   }
   lines.push("", "## Commander");
-  if (brand.kitchens.some((k) => k.kitchen === "ndg")) {
-    const primary = primaryOrderUrl(origin);
+  const primary = primaryOrderUrl(brand, origin);
+  if (primary) {
     lines.push(`- Commande en ligne directe (Clover, cueillette à NDG) : ${primary.url}`);
   }
   for (const { kitchen: id } of brand.kitchens) {
