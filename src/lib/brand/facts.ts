@@ -19,6 +19,7 @@ import {
   type Kitchen,
   type KitchenId,
 } from "@/config/brands";
+import { pppBusiness } from "@/config/business";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { menuRepository } from "@/lib/menu-repository";
 import type { MenuItem } from "@/data/menu";
@@ -38,6 +39,14 @@ export function brandItems(brand: Brand): MenuItem[] {
 
 export function kitchenAddress(k: Kitchen): string {
   return `${k.street}, ${k.city}, ${k.region} ${k.postalCode}`;
+}
+
+/** Resolve opening hours from this brand's approved record, not another restaurant's kitchen default. */
+export function kitchenFactsForBrand(brand: Brand, kitchenId: KitchenId): Kitchen {
+  const kitchen = KITCHENS[kitchenId];
+  if (brand.id !== "pitalibanais") return kitchen;
+  const hours = pppBusiness.hours.weekly.monday[0] ?? null;
+  return { ...kitchen, hours };
 }
 
 export function googleMapsUrl(cid: string): string {
@@ -102,7 +111,7 @@ function listJoin(items: string[], lang: "fr" | "en"): string {
 
 /** NDG's hours when approved and past midnight: the only case where "ouvert tard" is true. */
 function lateAtNdg(brand: Brand): string | null {
-  const h = KITCHENS.ndg.hours;
+  const h = kitchenFactsForBrand(brand, "ndg").hours;
   if (!h || !brand.kitchens.some((k) => k.kitchen === "ndg")) return null;
   return h.closes < h.opens ? h.closes : null;
 }
@@ -117,7 +126,7 @@ export function lateText(brand: Brand, lang: "fr" | "en"): string {
     const at = formatTime(late, lang);
     return lang === "fr" ? `ouvert tard (jusqu’à ${at} à NDG)` : `open late (until ${at} in NDG)`;
   }
-  const k = brand.kitchens.map((b) => KITCHENS[b.kitchen]).find((x) => x.hours);
+  const k = brand.kitchens.map((b) => kitchenFactsForBrand(brand, b.kitchen)).find((x) => x.hours);
   if (!k?.hours) return lang === "fr" ? "heures : appelez-nous" : "hours: please call us";
   const at = formatTime(k.hours.closes, lang);
   return lang === "fr"
@@ -156,7 +165,7 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
   const place = mainPlace(brand);
   const ndg = place === "NDG";
   const lateAt = lateAtNdg(brand);
-  const sl = KITCHENS["st-leonard"].hours;
+  const sl = kitchenFactsForBrand(brand, "st-leonard").hours;
   // Only approved hours appear in titles: NDG hours are null until the owner confirms them.
   const late = lateAt
     ? "ouvert tard"
@@ -220,7 +229,7 @@ export const AREA_SERVED: Record<KitchenId, string[]> = {
 
 /** One factual paragraph: real restaurant, addresses, hours, phone, dishes. */
 export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
-  const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
+  const kitchens = brand.kitchens.map((k) => kitchenFactsForBrand(brand, k.kitchen));
   const phone = brandPhone(brand).display;
   const dishes = brandItems(brand)
     .slice(0, 6)
@@ -271,7 +280,7 @@ export function llmsTxt(brand: Brand): string {
     lines.push(`Aussi connu sous le nom : ${brand.alternateNames.join(", ")}.`, "");
   lines.push("## Adresses, heures et téléphone");
   for (const { kitchen: id, googleCid } of brand.kitchens) {
-    const k = KITCHENS[id];
+    const k = kitchenFactsForBrand(brand, id);
     lines.push(
       `- ${brand.name} (${k.labelFr}) : ${kitchenAddress(k)}, Canada · ${hoursText(k, "fr")} · ${phone.display}` +
         (googleCid ? ` · Google : ${googleMapsUrl(googleCid)}` : ""),
