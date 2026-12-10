@@ -1,23 +1,24 @@
-name: Deploy PPPMTL to Coolify
+name: Deploy Pita Libanais to Coolify
 
-# Coolify's native GitHub App already deploys on push when enabled.
-# Only enable this fallback when using Coolify's deploy webhook, NOT both.
-# This workflow runs only after the main-branch CI typecheck/lint/test/build job succeeds.
+# Coolify's native GitHub App may deploy on push when explicitly enabled.
+# This workflow is a fallback for the dedicated Pita Libanais resource only.
+# It requests deployment only after this repository's main-branch CI succeeds.
+
 on:
   workflow_run:
-    workflows: ["PPPMTL CI"]
+    workflows: ["Pita Libanais CI"]
     types: [completed]
 
 permissions:
   contents: read
 
 concurrency:
-  group: pppmtl-production-deploy
+  group: pitalibanais-production-deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
-    if: ${{ vars.PPPMTL_DEPLOY_VIA_ACTIONS == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' }}
+    if: ${{ vars.PITALIBANAIS_DEPLOY_VIA_ACTIONS == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,19 +34,19 @@ jobs:
             --header "Authorization: Bearer ${GH_TOKEN}" \
             --header "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${REPO}/branches/main" \
-            | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
+            | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')
           if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
             echo "::error::The successful CI result was for an outdated commit; refusing deployment."
             exit 1
           fi
       - name: Check deployment credentials
         env:
-          DEPLOY_WEBHOOK: ${{ secrets.PPPMTL_COOLIFY_DEPLOY_WEBHOOK }}
-          API_TOKEN: ${{ secrets.PPPMTL_COOLIFY_API_TOKEN }}
+          DEPLOY_WEBHOOK: ${{ secrets.PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK }}
+          API_TOKEN: ${{ secrets.PITALIBANAIS_COOLIFY_API_TOKEN }}
         shell: bash
         run: |
           if [ -z "$DEPLOY_WEBHOOK" ] || [ -z "$API_TOKEN" ]; then
-            echo "::error::Missing PPPMTL_COOLIFY_DEPLOY_WEBHOOK or PPPMTL_COOLIFY_API_TOKEN repository secret."
+            echo "::error::Missing PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK or PITALIBANAIS_COOLIFY_API_TOKEN repository secret."
             exit 1
           fi
           # Never send a bearer token to an HTTP endpoint or to an unexpected URL.
@@ -58,8 +59,8 @@ jobs:
           esac
       - name: Request a Coolify deployment for main
         env:
-          DEPLOY_WEBHOOK: ${{ secrets.PPPMTL_COOLIFY_DEPLOY_WEBHOOK }}
-          API_TOKEN: ${{ secrets.PPPMTL_COOLIFY_API_TOKEN }}
+          DEPLOY_WEBHOOK: ${{ secrets.PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK }}
+          API_TOKEN: ${{ secrets.PITALIBANAIS_COOLIFY_API_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -69,14 +70,14 @@ jobs:
             --request POST \
             --header "Authorization: Bearer ${API_TOKEN}" \
             --header "Accept: application/json" \
-            --output "$RUNNER_TEMP/pppmtl-coolify-response.json" \
+            --output "$RUNNER_TEMP/pitalibanais-coolify-response.json" \
             "$DEPLOY_WEBHOOK"
           python3 - <<'PY'
           import json
           import os
           from pathlib import Path
 
-          path = Path(os.environ["RUNNER_TEMP"]) / "pppmtl-coolify-response.json"
+          path = Path(os.environ["RUNNER_TEMP"]) / "pitalibanais-coolify-response.json"
           response = json.loads(path.read_text())
           deployments = response.get("deployments") if isinstance(response, dict) else None
           if not isinstance(deployments, list) or not deployments:
@@ -88,10 +89,10 @@ jobs:
 
       - name: Verify actual Coolify deployment, revision and public health
         env:
-          DEPLOY_WEBHOOK: ${{ secrets.PPPMTL_COOLIFY_DEPLOY_WEBHOOK }}
-          API_TOKEN: ${{ secrets.PPPMTL_COOLIFY_API_TOKEN }}
+          DEPLOY_WEBHOOK: ${{ secrets.PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK }}
+          API_TOKEN: ${{ secrets.PITALIBANAIS_COOLIFY_API_TOKEN }}
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
-          HEALTH_URL: ${{ vars.PPPMTL_HEALTHCHECK_URL || 'https://pppmtl.com/healthz' }}
+          HEALTH_URL: ${{ vars.PITALIBANAIS_HEALTHCHECK_URL || 'https://pitalibanais.ca/healthz' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -116,7 +117,7 @@ jobs:
           origin = f"{url.scheme}://{url.netloc}"
           expected_sha = os.environ["VERIFIED_SHA"]
           records = json.loads(
-              (Path(os.environ["RUNNER_TEMP"]) / "pppmtl-coolify-response.json").read_text()
+              (Path(os.environ["RUNNER_TEMP"]) / "pitalibanais-coolify-response.json").read_text()
           )["deployments"]
           if not records:
               raise SystemExit("No deployment UUID returned by Coolify.")
@@ -159,7 +160,7 @@ jobs:
               if urlsplit(res.geturl()).scheme != "https":
                   raise SystemExit("Health check changed to an insecure URL.")
               health = json.load(res)
-          if health.get("status") != "ok" or health.get("service") != "pppmtl":
-              raise SystemExit("Public health response does not identify a healthy PPPMTL application.")
-          print("Coolify deployment and PPPMTL HTTPS health verified.")
+          if health.get("status") != "ok" or health.get("service") != "pitalibanais":
+              raise SystemExit("Public health response does not identify a healthy Pita Libanais application.")
+          print("Coolify deployment and Pita Libanais HTTPS health verified.")
           PY
