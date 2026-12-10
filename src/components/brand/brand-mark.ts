@@ -1,10 +1,14 @@
 import type { Brand, BrandIcon } from "@/config/brands";
 
-/**
- * Text-logo mark of a franchise brand (no artwork exists yet for these brands): a rounded square in the brand
- * colour with a simple food glyph. One SVG string, used for the header/footer logo and as the favicon.
- * PPP keeps its own artwork (public/brand/ppp-pizzeria-logo.png).
- */
+/** Existing brand art. The Pita file is the unmodified 512 px ON2GO asset. */
+export const PITA_LOGO = "/brand/pita-libanais.webp";
+
+export function brandLogo(brand: Brand): string | null {
+  if (brand.id === "pitalibanais") return PITA_LOGO;
+  return brand.id === "ppp" ? "/brand/ppp-pizzeria-logo.png" : null;
+}
+
+/** Vector fallback for brands without artwork. */
 const GLYPHS: Record<BrandIcon, (accent: string, primary: string) => string> = {
   egg: (a) =>
     `<path d="M7 5.5c3-3.2 9.4-2.2 11.2 1.8 1.8 3.4.7 7.3-2.4 9.3-3.2 2.6-9 2.6-11-.4-2.4-3-1.6-7.8 2.2-10.7z" fill="#fff"/><circle cx="12" cy="11.2" r="3.5" fill="${a}"/>`,

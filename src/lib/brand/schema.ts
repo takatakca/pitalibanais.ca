@@ -1,3 +1,4 @@
+import { PITA_LOGO } from "@/components/brand/brand-mark";
 /**
  * schema.org for a franchise brand: one Restaurant per kitchen (same NAP as the Google profiles), the brand's Menu
  * with every dish and its price, opening hours, and sameAs links to its Google profile and live delivery-app pages.
@@ -69,6 +70,7 @@ export function brandJsonLd(brand: Brand) {
       "@type": "Restaurant",
       "@id": `${origin}/#${id}`,
       name: brand.name,
+      ...(brand.id === "pitalibanais" ? { logo: abs(origin, PITA_LOGO) } : {}),
       ...(brand.alternateNames?.length ? { alternateName: brand.alternateNames } : {}),
       description: brandSeo(brand).description,
       keywords: brandKeywords(brand).join(", "),

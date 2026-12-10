@@ -35,7 +35,7 @@ import {
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
+import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
@@ -47,12 +47,13 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  if (brand.id === "ppp") {
+  const logo = brandLogo(brand);
+  if (logo) {
     return (
       <img
-        src="/brand/ppp-pizzeria-logo.png"
-        alt="Pita Libanais"
-        className={`bg-black object-contain p-1 ${className}`}
+        src={logo}
+        alt={brand.name}
+        className={`object-contain ${brand.id === "pitalibanais" ? "rounded-full" : "bg-black p-1"} ${className}`}
         loading="lazy"
       />
     );

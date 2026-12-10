@@ -39,6 +39,11 @@ describe("MontrealHub app catalog", () => {
     }
   });
 
+  it("uses the Pita artwork without assigning it to another brand", () => {
+    const logo = "https://pitalibanais.ca/brand/pita-libanais.webp";
+    expect(catalog.brands.filter((b) => b.logo === logo).map((b) => b.id)).toEqual(["pitalibanais"]);
+  });
+
   it("returns the approved kitchen hours in the Pita Libanais app", () => {
     if (DEFAULT_BRAND_ID === "pitalibanais") {
       expect(catalog.kitchens.map((k) => k.hours)).toEqual([
@@ -57,6 +62,9 @@ describe("MontrealHub app catalog", () => {
     const off = mobileCatalog("https://pitalibanais.ca", { onlineOrdering: false, interac: true });
     expect(off.checkout.interac).toBe(false);
     expect(off.checkout.card).toBe(false);
+    expect(off.items.length).toBe(catalog.items.length);
+    expect(off.items.every((i) => !i.orderable)).toBe(true);
+    expect(catalog.items.some((i) => i.orderable)).toBe(true);
   });
 });
 

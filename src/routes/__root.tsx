@@ -18,7 +18,7 @@ import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import { brandMarkDataUrl } from "../components/brand/brand-mark";
+import { brandMarkDataUrl, PITA_LOGO } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
@@ -121,7 +121,9 @@ function franchiseHead(brand: Brand, preview: boolean) {
         href: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) },
+      brand.id === "pitalibanais"
+        ? { rel: "icon", type: "image/webp", href: PITA_LOGO }
+        : { rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) },
     ],
     styles: [{ children: brandCss(brand) }],
   };
@@ -182,7 +184,12 @@ function pppHead() {
         rel: "stylesheet",
         href: appCss,
       },
-      // PPP artwork only for PPP: Pita Libanais has no logo file yet (blocker noted in docs).
+      ...(DEFAULT_BRAND_ID === "pitalibanais"
+        ? [
+            { rel: "icon", type: "image/webp", href: PITA_LOGO },
+            { rel: "apple-touch-icon", href: PITA_LOGO },
+          ]
+        : []),
       ...(DEFAULT_BRAND_ID === "ppp"
         ? [
             { rel: "icon", type: "image/png", href: "/favicon.png" },

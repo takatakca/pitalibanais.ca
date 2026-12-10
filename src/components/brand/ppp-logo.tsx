@@ -1,11 +1,5 @@
 import { useBrand } from "@/context/brand";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
-
-/**
- * The brand mark of the site being visited. PPP Pizzeria keeps its artwork (ONE constant below); the franchise
- * brands picked by the domain (src/config/brands.ts) show their text-logo mark (brand-mark.ts).
- */
-const LOGO_SRC = "/brand/ppp-pizzeria-logo.png";
+import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";
 
@@ -35,16 +29,16 @@ export function PPPLogo({
   withWordmark?: boolean;
 }) {
   const brand = useBrand();
-  const isPPP = brand.id === "ppp";
+  const logo = brandLogo(brand);
   return (
     <span className="flex items-center gap-2">
-      {isPPP ? (
+      {logo ? (
         <img
-          src={LOGO_SRC}
-          alt="Pita Libanais"
+          src={logo}
+          alt={withWordmark ? "" : brand.name}
           loading={variant === "header" ? "eager" : "lazy"}
           decoding="async"
-          className={`${BOX[variant]} object-contain ${className}`}
+          className={`${brand.id === "pitalibanais" ? MARK_BOX[variant] + " rounded-full" : BOX[variant]} object-contain ${className}`}
         />
       ) : (
         <span

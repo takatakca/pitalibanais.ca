@@ -1,3 +1,4 @@
+import { PITA_LOGO } from "@/components/brand/brand-mark";
 /**
  * Canonical customer-facing business record for this PPP website.
  *
@@ -142,6 +143,7 @@ export function businessJsonLd() {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: pppBusiness.displayName,
+    logo: new URL(PITA_LOGO, pppBusiness.website).href,
     url: pppBusiness.website,
     telephone: pppBusiness.phone.e164,
     priceRange: pppBusiness.googleProfile.priceRange ?? undefined,

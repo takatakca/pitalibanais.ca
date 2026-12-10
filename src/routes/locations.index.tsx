@@ -7,7 +7,13 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, comingSoonLocations, openLocations, pastLocations } from "@/config/locations";
+import {
+  canOrder,
+  locationHoursText,
+  comingSoonLocations,
+  openLocations,
+  pastLocations,
+} from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/")({
@@ -41,17 +47,18 @@ function LocationsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+          {t("Our locations", "Nos emplacements", "Nuestras sucursales")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
             `Find the address and hours for each Pita Libanais restaurant in Montréal.`,
             `Retrouvez l’adresse et les heures de chaque succursale de Pita Libanais à Montréal.`,
+            "Consulta la dirección y el horario de cada sucursal de Pita Libanais en Montreal.",
           )}
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Restaurants", "Succursales", "Sucursales")}
           locations={openLocations}
           badgeClass="border-primary text-accent"
         />
@@ -84,7 +91,7 @@ function Section({
   locations: typeof openLocations;
   badgeClass: string;
 }) {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   if (locations.length === 0) return null;
 
   return (
@@ -99,7 +106,9 @@ function Section({
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
                 {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
+                  ? canOrder(l)
+                    ? t("Menu", "Menu", "Menú")
+                    : t("By phone", "Par téléphone", "Por teléfono")
                   : l.lifecycleStatus === "coming_soon"
                     ? t("Coming soon", "Bientôt")
                     : t("Closed", "Fermé")}
@@ -111,14 +120,17 @@ function Section({
                 {l.address}, {l.city} ({l.province})
               </span>
             </p>
+            {l.lifecycleStatus === "open" && (
+              <p className="mt-2 text-sm">{locationHoursText(l, lang)}</p>
+            )}
             <Link
               to="/locations/$slug"
               params={{ slug: l.slug }}
               className="mt-3 inline-block border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
             >
               {canOrder(l)
-                ? t("Order / details", "Commander / détails")
-                : t("View details", "Voir les détails")}
+                ? t("Order / details", "Commander / détails", "Pedir / detalles")
+                : t("View details", "Voir les détails", "Ver detalles")}
             </Link>
           </li>
         ))}

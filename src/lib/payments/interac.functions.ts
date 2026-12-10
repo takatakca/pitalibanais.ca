@@ -7,13 +7,11 @@ import type { InteracBoardRow, InteracResult } from "./interac.server";
 
 export type { InteracBoardRow } from "./interac.server";
 
-/** Offered at checkout only when switched on (INTERAC_REQUESTS_ENABLED). */
-export const getInteracOption = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ available: boolean }> => {
-    const { interacRequestsEnabled } = await import("./interac-config.server");
-    return { available: interacRequestsEnabled() };
-  },
-);
+/** Only public capabilities leave the server. The order service revalidates each request. */
+export const getCheckoutOptions = createServerFn({ method: "GET" }).handler(async () => {
+  const { checkoutOptions } = await import("@/lib/orders/checkout-options.server");
+  return checkoutOptions();
+});
 
 const ORDER_ID = /^ord_[A-Za-z0-9_-]{5,80}$/;
 type Action = "requested" | "paid" | "retry" | "cancel" | "bmo";

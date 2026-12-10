@@ -8,7 +8,12 @@ import {
   type ReactNode,
 } from "react";
 import { locations, type Lang, type OrderMode } from "@/data/menu";
-import { NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
+import {
+  NDG_LOCATION_ID,
+  locationById,
+  restaurantLocations,
+  resolveStoreSelection,
+} from "@/config/locations";
 import { track } from "@/lib/analytics";
 import {
   canAddCartLine,
@@ -153,16 +158,10 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         if (stored.preferredLanguage && !isLang(stored.preferredLanguage)) {
           delete stored.preferredLanguage;
         }
-        // Drop stale location ids from earlier location records.
-        if (stored.locationId && !locations.some((l) => l.id === stored.locationId)) {
-          stored.locationId = defaults.locationId;
-        }
-        if (
-          stored.selectedLocationId &&
-          !restaurantLocations.some((l) => l.id === stored.selectedLocationId)
-        ) {
-          stored.selectedLocationId = defaults.selectedLocationId;
-        }
+        Object.assign(
+          stored,
+          resolveStoreSelection(stored.selectedLocationId, stored.locationId, locations),
+        );
         // Always reconcile historical localStorage against today's Clover-backed catalog.
         // Tell the guest when obsolete items/options/prices changed instead of hiding it.
         if (stored.cart !== undefined) {
@@ -170,7 +169,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
           const recovery = reconcileSavedCart(
             savedCart,
             menuRepository.getItem,
-            stored.locationId ?? defaults.locationId,
+            stored.locationId ?? null,
           );
           stored.cart = recovery.lines;
           const removed = recovery.removed + (Array.isArray(savedCart) ? 0 : 1);
@@ -208,11 +207,16 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       tr: (key) => translate(state.lang, key),
       setLocationId: (locationId) => {
         track("location_selected", { locationId });
-        persist({ ...state, locationId });
+        persist({
+          ...state,
+          ...(locationId === null
+            ? { locationId: null }
+            : resolveStoreSelection(locationId, null, locations)),
+        });
       },
       setSelectedLocationId: (selectedLocationId) => {
         track("location_selected", { locationId: selectedLocationId });
-        persist({ ...state, selectedLocationId });
+        persist({ ...state, ...resolveStoreSelection(selectedLocationId, null, locations) });
       },
       setMode: (mode) => {
         track("order_mode_selected", { mode });
@@ -236,6 +240,10 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       clearRecentSearches: () => persist({ ...state, recentSearches: [] }),
       addToCart: (itemId, quantity, instructions, selections) => {
+        if (!state.locationId) {
+          setLocationSheetOpen(true);
+          return;
+        }
         const item = menuRepository.getItem(itemId);
         if (!item || !canAddCartLine(item, quantity, selections ?? {}, state.locationId)) return;
         track("cart_item_added", { itemId, quantity });
@@ -273,7 +281,10 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       closeSearch: () => setSearchOpen(false),
       locationSheetOpen,
-      openLocationSheet: () => setLocationSheetOpen(true),
+      openLocationSheet: () => {
+        setOrderSheetOpen(false);
+        setLocationSheetOpen(true);
+      },
       closeLocationSheet: () => setLocationSheetOpen(false),
       orderSheetOpen,
       openOrderSheet: () => setOrderSheetOpen(true),
@@ -306,6 +317,10 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         });
       },
       reorderToCart: (lines) => {
+        if (!state.locationId) {
+          setLocationSheetOpen(true);
+          return;
+        }
         const added: string[] = [];
         const cart = [...state.cart];
         for (const line of lines) {

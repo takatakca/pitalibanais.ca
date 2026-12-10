@@ -10,6 +10,7 @@
  *   Never invent a phone, hour, price or storefront link.
  */
 
+import { formatTime } from "@/config/brands";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 
@@ -184,7 +185,7 @@ export const restaurantLocations: RestaurantLocation[] = [
       lastSyncedAt: null,
     },
     social: emptySocial,
-    ordering: { ...emptyOrdering, direct: true },
+    ordering: { ...emptyOrdering },
     discovery: { birdeye: null, restoEnLigne: null },
     legacy: {},
     support: {
@@ -223,9 +224,9 @@ export function locationById(id: string) {
   return restaurantLocations.find((l) => l.id === id);
 }
 
-/** Only OPEN stores with PPP Direct enabled can start an in-app order. */
+/** A storefront can be open for visitors without a published ordering menu. */
 export function canOrder(loc: RestaurantLocation) {
-  return loc.lifecycleStatus === "open" && loc.ordering.direct;
+  return loc.lifecycleStatus === "open" && loc.ordering.direct && loc.menuScope === "verified";
 }
 
 export function locationSocial(loc: RestaurantLocation) {
@@ -238,3 +239,52 @@ export function locationSocial(loc: RestaurantLocation) {
 }
 
 export const defaultLocation = restaurantLocations[0]!;
+
+/** The display choice takes precedence over the previous cart location on session restore. */
+export function resolveStoreSelection(
+  selectedId: string | undefined,
+  cartId: string | null | undefined,
+  menus: ReadonlyArray<{ id: string }>,
+) {
+  const requested = selectedId ?? cartId ?? NDG_LOCATION_ID;
+  const loc = locationById(requested);
+  return {
+    selectedLocationId: loc?.id ?? NDG_LOCATION_ID,
+    locationId: loc && canOrder(loc) && menus.some((menu) => menu.id === loc.id) ? loc.id : null,
+  };
+}
+
+/** Only describe a schedule as daily when the same interval covers all seven days. */
+export function dailyHours(loc: RestaurantLocation) {
+  const week = loc.openingHours;
+  const slot = week?.["monday"]?.[0];
+  const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  if (
+    !week ||
+    !slot ||
+    !days.every((key) => {
+      const day = week[key];
+      return day?.length === 1 && day[0]?.opens === slot.opens && day[0]?.closes === slot.closes;
+    })
+  )
+    return null;
+  return slot;
+}
+
+export function locationHoursText(loc: RestaurantLocation, lang: "en" | "fr" | "es") {
+  const slot = dailyHours(loc);
+  if (!slot)
+    return (
+      loc.statusNote ??
+      (lang === "fr"
+        ? "Appelez pour connaître les heures."
+        : lang === "es"
+          ? "Llama para consultar el horario."
+          : "Call for hours.")
+    );
+  const { opens, closes } = slot;
+  if (lang === "es") return `Todos los días de ${opens} a ${closes}`;
+  if (lang === "fr")
+    return `Tous les jours de ${formatTime(opens, lang)} à ${formatTime(closes, lang)}`;
+  return `Daily from ${formatTime(opens, lang)} to ${formatTime(closes, lang)}`;
+}

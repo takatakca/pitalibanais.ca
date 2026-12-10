@@ -11,7 +11,7 @@ import { CartPanel } from "@/components/order/cart-panel";
 import { AllCategoriesSheet } from "@/components/order/all-categories-sheet";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
@@ -55,6 +55,7 @@ function OrderPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/order" });
   const location = useSelectedLocation();
+  const restaurant = useSelectedRestaurantLocation();
   const categories = menuRepository.getCategories(locationId);
   const [activeCategory, setActiveCategory] = useState(search.category || categories[0]?.id || "");
   const [query, setQuery] = useState(search.q ?? "");
@@ -102,6 +103,39 @@ function OrderPage() {
 
   const activeName = categories.find((c) => c.id === activeCategory);
   const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
+
+  if (!location || location.id !== restaurant.id) {
+    return (
+      <div className="min-h-dvh bg-background">
+        <PPPHeader />
+        <main className="mx-auto max-w-xl px-5 pt-32">
+          <h1 className="font-display text-3xl">{restaurant.neighborhood}</h1>
+          <p>{restaurant.address}</p>
+          <p className="mt-4">
+            {t(
+              "To order online, select a restaurant with an online menu.",
+              "Pour commander en ligne, choisissez une succursale avec un menu en ligne.",
+              "Para pedir en línea, elige una sucursal con menú en línea.",
+            )}
+          </p>
+          {restaurant.phone && (
+            <a
+              className="my-4 block bg-primary p-3 text-center font-bold text-primary-foreground focus-ppp"
+              href={`tel:${restaurant.phone.e164}`}
+            >
+              {t("Call", "Appeler", "Llamar")} · {restaurant.phone.display}
+            </a>
+          )}
+          <button className="w-full border p-3 focus-ppp" onClick={openLocationSheet}>
+            {t("Choose a restaurant", "Choisir une succursale", "Elegir una sucursal")}
+          </button>
+        </main>
+        <LocationSheet />
+        <OrderSheet />
+        <SearchOverlay />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-background pb-28 lg:pb-0">

@@ -32,7 +32,8 @@ import {
   getCustomerSession,
   type CustomerSessionView,
 } from "@/lib/security/takatak-auth.functions";
-import { getInteracOption } from "@/lib/payments/interac.functions";
+import { pppBusiness } from "@/config/business";
+import { getCheckoutOptions } from "@/lib/payments/interac.functions";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
 import {
@@ -86,6 +87,7 @@ type Problem =
 function CheckoutPage() {
   const {
     cart,
+    selectedLocationId,
     mode,
     setMode,
     lang,
@@ -99,9 +101,17 @@ function CheckoutPage() {
   const { accountsAvailable, customer } = useCustomerSession();
   const submitOrderFn = useServerFn(placeOrder);
   const sessionFn = useServerFn(getCustomerSession);
-  const interacFn = useServerFn(getInteracOption);
-  // Interac e-Transfer is offered only when the restaurant switched it on.
-  const [interacAvailable, setInteracAvailable] = useState(false);
+  const optionsFn = useServerFn(getCheckoutOptions);
+  const [options, setOptions] = useState<Awaited<ReturnType<typeof getCheckoutOptions>> | null>(
+    null,
+  );
+  const canSubmit = Boolean(
+    options?.onlineOrdering &&
+    location &&
+    location.id === selectedLocationId &&
+    location.id === options.locationId,
+  );
+  const interacAvailable = canSubmit && options?.interac;
   const [payWith, setPayWith] = useState<"card" | "interac">("card");
   // "Sign in with TAKATAK" (Google, e-mail or phone on takatak.ca); null until the server answered.
   const [takatak, setTakatak] = useState<CustomerSessionView | null>(null);
@@ -148,9 +158,9 @@ function CheckoutPage() {
     switch (p) {
       case "delivery_closed":
         return t(
-          "This restaurant delivers through Uber Eats, DoorDash and Skip. Choose pickup to order here.",
-          "Ce restaurant livre par Uber Eats, DoorDash et Skip. Choisissez la cueillette pour commander ici.",
-          "Este restaurante entrega por Uber Eats, DoorDash y Skip. Elige recoger para pedir aquí.",
+          "Delivery is unavailable here. Choose pickup or call us.",
+          "La livraison est indisponible ici. Choisissez la cueillette ou appelez-nous.",
+          "La entrega no está disponible aquí. Elige recoger o llámanos.",
         );
       case "address":
         return errorText(orderError("missing_address"));
@@ -187,10 +197,18 @@ function CheckoutPage() {
     (showMissing && problems[0] ? problemText(problems[0]) : null) ?? orderMessage;
 
   useEffect(() => {
-    void interacFn()
-      .then((r) => setInteracAvailable(r.available))
-      .catch(() => setInteracAvailable(false));
-  }, [interacFn]);
+    let active = true;
+    void optionsFn()
+      .then((result) => {
+        if (active) setOptions(result);
+      })
+      .catch(() => {
+        if (active) setOptions({ locationId: null, onlineOrdering: false, interac: false });
+      });
+    return () => {
+      active = false;
+    };
+  }, [optionsFn]);
 
   // Signed in with TAKATAK: fill the details the customer has not typed yet.
   useEffect(() => {
@@ -245,6 +263,7 @@ function CheckoutPage() {
    * delivery fee and the delivery area are decided again on the server.
    */
   const finishOrder = async () => {
+    if (!canSubmit || submitting) return;
     const first = problems[0];
     if (first) {
       setShowMissing(true);
@@ -372,7 +391,7 @@ function CheckoutPage() {
     <button
       type="button"
       onClick={() => void finishOrder()}
-      disabled={submitting}
+      disabled={submitting || !canSubmit}
       className={cn(
         "cta-motion w-full bg-primary px-5 py-4 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp disabled:opacity-60",
         extra,
@@ -416,6 +435,47 @@ function CheckoutPage() {
               {t("Browse the menu", "Voir le menu", "Ver el menú")}
             </Link>
           </div>
+        ) : !canSubmit ? (
+          <section className={cn(cardClass, "mt-6 max-w-xl")}>
+            <p role="status" className="font-semibold">
+              {!options
+                ? t(
+                    "Checking online ordering…",
+                    "Vérification de la commande en ligne…",
+                    "Comprobando pedidos en línea…",
+                  )
+                : t(
+                    "Online ordering is unavailable for this location. Your cart is saved. Call us to order.",
+                    "La commande en ligne est indisponible pour cette succursale. Votre panier est conservé. Appelez-nous pour commander.",
+                    "Los pedidos en línea no están disponibles en esta sucursal. Guardamos tu carrito. Llámanos para pedir.",
+                  )}
+            </p>
+            <ul className="my-4 space-y-2">
+              {lines.map((line) => (
+                <li key={line.id}>
+                  {line.quantity} × {line.name}
+                  {line.options.length > 0 && <p className="text-sm">{line.options.join(", ")}</p>}
+                  {line.instructions && <p className="text-sm">{line.instructions}</p>}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={pppBusiness.phone.href}
+                className="inline-flex items-center gap-2 bg-primary px-4 py-3 font-bold text-primary-foreground focus-ppp"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                {pppBusiness.phone.display}
+              </a>
+              <button
+                type="button"
+                onClick={openLocationSheet}
+                className="border border-border px-4 py-3 focus-ppp"
+              >
+                {t("Choose location", "Choisir une succursale", "Elegir sucursal")}
+              </button>
+            </div>
+          </section>
         ) : (
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
             <div className="space-y-6">
@@ -751,7 +811,7 @@ function CheckoutPage() {
         )}
       </main>
 
-      {cart.length > 0 && (
+      {cart.length > 0 && canSubmit && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
           {statusMessage && (
             <p role="status" className="mb-2 text-center text-xs">

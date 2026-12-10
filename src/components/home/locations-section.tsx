@@ -13,7 +13,7 @@ import storefront from "@/assets/storefront-night.jpg";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
-import { canOrder } from "@/config/locations";
+import { canOrder, locationHoursText } from "@/config/locations";
 import { Reveal } from "@/components/motion/reveal";
 
 const serviceIcons: Record<string, typeof Wifi> = {
@@ -65,7 +65,11 @@ export function LocationsSection() {
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to Pita Libanais NDG", "Carte vers Pita Libanais NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -141,9 +145,7 @@ export function LocationsSection() {
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 16 h")
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
+            {locationHoursText(store, lang)}
           </p>
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
@@ -174,13 +176,19 @@ export function LocationsSection() {
                 className="cta-motion bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 style={{ boxShadow: "var(--shadow-glow)" }}
               >
-                {t("Order", "Commander")}
+                {t("Order", "Commander", "Pedir")}
               </button>
             ) : (
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {store.lifecycleStatus === "coming_soon"
                   ? t("Opening soon", "Ouverture bientôt")
-                  : t("This location is closed", "Cet emplacement est fermé")}
+                  : store.lifecycleStatus === "open"
+                    ? t("Call to order", "Appelez pour commander", "Llama para pedir")
+                    : t(
+                        "This location is closed",
+                        "Cet emplacement est fermé",
+                        "Esta sucursal está cerrada",
+                      )}
               </p>
             )}
             <a
@@ -189,7 +197,7 @@ export function LocationsSection() {
               rel="noreferrer"
               className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
             >
-              {t("Directions", "Itinéraire")}
+              {t("Directions", "Itinéraire", "Cómo llegar")}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             {store.phone && (
@@ -198,7 +206,7 @@ export function LocationsSection() {
                 className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
               >
                 <Phone className="h-4 w-4 text-primary" />
-                {t("Call", "Appeler")}
+                {t("Call", "Appeler", "Llamar")}
               </a>
             )}
           </div>
@@ -210,7 +218,11 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to Pita Libanais NDG", "Carte vers Pita Libanais NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

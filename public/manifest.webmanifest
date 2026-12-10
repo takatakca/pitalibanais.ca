@@ -10,6 +10,9 @@
   "theme_color": "#0a0a0a",
   "lang": "fr-CA",
   "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "/brand/pita-libanais.webp", "sizes": "512x512", "type": "image/webp" }
+  ],
   "shortcuts": [
     {
       "name": "Commander",

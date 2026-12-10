@@ -27,7 +27,7 @@ import {
   type Brand,
 } from "@/config/brands";
 import { itemForClover, kitchenAddress, kitchenFactsForBrand } from "@/lib/brand/facts";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
+import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
 import {
   DELIVERY_FEE_CENTS,
   DELIVERY_FSAS,
@@ -73,7 +73,7 @@ export interface MobileItem {
   search: string;
 }
 
-function toMobileItem(item: MenuItem, origin: string): MobileItem {
+function toMobileItem(item: MenuItem, origin: string, onlineOrdering: boolean): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
@@ -84,7 +84,7 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
     image: abs(origin, item.image),
     thumb: abs(origin, thumbOf(item.image)),
     badges: item.badges,
-    orderable: item.isAvailable && item.price !== null && item.cloverItemId !== null,
+    orderable: onlineOrdering && item.isAvailable && item.price !== null && item.cloverItemId !== null,
     modifierGroups: item.modifierGroups ?? [],
     search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
@@ -94,14 +94,15 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
 
 function brandView(brand: Brand, origin: string) {
   const phone = brandPhone(brand);
+  const logo = brandLogo(brand);
   return {
     id: brand.id,
     name: brand.name,
     domain: brand.domain,
     url: `https://${brand.domain}`,
     icon: brand.icon,
-    // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
-    logo: brand.id === "ppp" ? abs(origin, "/brand/ppp-pizzeria-logo.png") : null,
+    // Keep the SVG fallback for older mobile clients.
+    logo: logo ? abs(origin, logo) : null,
     markSvg: brand.id === "ppp" ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
@@ -147,7 +148,7 @@ export function mobileCatalog(
   const items = menuRepository
     .getItems(null)
     .filter((i) => i.isAvailable)
-    .map((i) => toMobileItem(i, origin));
+    .map((i) => toMobileItem(i, origin, flags.onlineOrdering));
   const known = new Set(items.map((i) => i.id));
   const siteBrand = getBrand(DEFAULT_BRAND_ID);
   const brands = DEFAULT_BRAND_ID === "ppp" ? [...BRANDS] : [siteBrand];
