@@ -131,6 +131,18 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
     }
   });
 
+  it("uses Pita Libanais-approved hours instead of PPP NDG hours in SEO, llms.txt and schema.org", () => {
+    const pita = BRANDS.find((brand) => brand.id === "pitalibanais")!;
+    const llms = llmsTxt(pita);
+    const structured = JSON.stringify(brandJsonLd(pita));
+
+    expect(llms).toContain("Tous les jours, de 11 h à 23 h");
+    expect(llms).not.toMatch(/3 h|ouvert tard/i);
+    expect(structured).toContain('"opens":"11:00"');
+    expect(structured).toContain('"closes":"23:00"');
+    expect(structured).not.toContain('"closes":"03:00"');
+  });
+
   it("shows OOEUF's breakfast and Nutrition Shake's drinks with real prices, in llms.txt and schema.org", () => {
     for (const id of ["ooeuf", "nutrishake"]) {
       const b = BRANDS.find((x) => x.id === id)!;
