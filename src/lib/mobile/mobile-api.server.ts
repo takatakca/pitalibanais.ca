@@ -26,7 +26,7 @@ import {
   orderLinkUrl,
   type Brand,
 } from "@/config/brands";
-import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
+import { itemForClover, kitchenAddress, kitchenFactsForBrand } from "@/lib/brand/facts";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
   DELIVERY_FEE_CENTS,
@@ -151,7 +151,7 @@ export function mobileCatalog(
   const known = new Set(items.map((i) => i.id));
   const siteBrand = getBrand(DEFAULT_BRAND_ID);
   const brands = DEFAULT_BRAND_ID === "ppp" ? [...BRANDS] : [siteBrand];
-  const kitchens = DEFAULT_BRAND_ID === "ppp" ? Object.values(KITCHENS) : siteBrand.kitchens.map(({ kitchen }) => KITCHENS[kitchen]);
+  const kitchens = DEFAULT_BRAND_ID === "ppp" ? Object.values(KITCHENS) : siteBrand.kitchens.map(({ kitchen }) => kitchenFactsForBrand(siteBrand, kitchen));
   const categories = menuRepository
     .getCategories(null)
     .map((c) => ({

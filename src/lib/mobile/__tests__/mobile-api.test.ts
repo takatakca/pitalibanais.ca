@@ -39,6 +39,15 @@ describe("MontrealHub app catalog", () => {
     }
   });
 
+  it("returns the approved kitchen hours in the Pita Libanais app", () => {
+    if (DEFAULT_BRAND_ID === "pitalibanais") {
+      expect(catalog.kitchens.map((k) => k.hours)).toEqual([
+        { opens: "11:00", closes: "23:00" },
+        { opens: "11:00", closes: "23:00" },
+      ]);
+    }
+  });
+
   it("never exposes a credential or a Clover merchant id", () => {
     const text = JSON.stringify(catalog);
     expect(text).not.toMatch(/token|secret|merchant/i);

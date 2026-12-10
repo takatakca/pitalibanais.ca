@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
-import { KITCHENS, brandPhone, hoursText } from "@/config/brands";
+import { kitchenFactsForBrand } from "@/lib/brand/facts";
+import { brandPhone, hoursText } from "@/config/brands";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
@@ -28,7 +29,7 @@ export function BrandFooter() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {brand.kitchens.map(({ kitchen: id }) => {
-            const k = KITCHENS[id];
+            const k = kitchenFactsForBrand(brand, id);
             return (
               <address key={id} className="not-italic text-sm text-muted-foreground">
                 <p className="font-display text-xl uppercase leading-none text-foreground">

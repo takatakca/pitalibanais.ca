@@ -29,6 +29,7 @@ import {
   brandsInKitchen,
   extraPrice,
   factualAbout,
+  kitchenFactsForBrand,
   itemForClover,
   h1Line,
   kitchenNames,
@@ -204,7 +205,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const [active, setActive] = useState<MenuItem | null>(null);
   const l = lang === "fr" ? "fr" : "en";
   const banner = bannerItem(brand);
-  const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
+  const kitchens = brand.kitchens.map((k) => kitchenFactsForBrand(brand, k.kitchen));
   const phone = brandPhone(brand);
   const primary = primaryOrderUrl(brand, origin);
   const rails = brand.menu.map((rail, i) => ({
@@ -610,6 +611,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
         {brands.map((b, index) => {
           const banner = bannerItem(b);
           const dishes = b.id === "ppp" ? null : brandItems(b).length;
+          const brandKitchen = kitchenFactsForBrand(b, kitchen);
           return (
             <li key={b.id}>
               <BrandLink brand={b} className="group block h-full focus-ppp">
@@ -646,8 +648,11 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                         ? t("Full menu", "Menu complet")
                         : t(`${dishes} dishes`, `${dishes} plats`)}
                       {" · "}
-                      {k.hours
-                        ? t(hoursRange(k, "en") ?? "", hoursRange(k, "fr") ?? "")
+                      {brandKitchen.hours
+                        ? t(
+                            hoursRange(brandKitchen, "en") ?? "",
+                            hoursRange(brandKitchen, "fr") ?? "",
+                          )
                         : t("Call for hours", "Appelez pour les heures")}
                     </p>
                   </div>

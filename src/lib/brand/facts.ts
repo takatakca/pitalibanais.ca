@@ -162,6 +162,13 @@ export function h1Line(brand: Brand, lang: "fr" | "en"): string {
  * Saint-Léonard alone closes at 23 h: never "ouvert tard" there.
  */
 export function brandSeo(brand: Brand): { title: string; description: string } {
+  if (brand.id === "pitalibanais") {
+    const hours = hoursText(kitchenFactsForBrand(brand, "ndg"), "fr");
+    return {
+      title: "Pita Libanais | Shish taouk et shawarma à Montréal",
+      description: `Pitas, assiettes et repas à partager à NDG et à Saint-Léonard. Ouvert ${hours.toLocaleLowerCase("fr-CA").replace("jours, de", "jours de")}.`,
+    };
+  }
   const place = mainPlace(brand);
   const ndg = place === "NDG";
   const lateAt = lateAtNdg(brand);
