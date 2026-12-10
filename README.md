@@ -16,3 +16,5 @@
 > Information légale : Quadro Holdings Ltée, NEQ 1176760537.
 
 État vérifié et blocages : [docs/ETAT-2026-12-05.md](docs/ETAT-2026-12-05.md).
+
+État de finalisation et preuves du 2026-12-10 : [docs/ETAT-2026-12-10.md](docs/ETAT-2026-12-10.md).
