@@ -70,7 +70,7 @@ def check(browser, origin, width):
         stats = page.evaluate("""() => {
           const all = sel => Array.from(document.querySelectorAll(sel));
           const photos = all('#menu li img');
-          const text = document.querySelector('#a-propos').innerText;
+          const text = document.querySelector('#a-propos').textContent; // Includes closed <details> addresses
           const hero = document.querySelector('section[aria-labelledby="brand-name"]').innerText;
           const links = all('#menu a, #location-options a');
           return {
