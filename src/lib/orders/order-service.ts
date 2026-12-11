@@ -232,7 +232,7 @@ export function validateOrder(request: CheckoutRequest): ValidationReport {
     locationKnown: Boolean(location),
     // Apply the same location gate as the storefront to direct API callers.
     locationMapped: Boolean(route.providerLocationId && location && canOrder(location)),
-    locationOpen: location ? location.lifecycleStatus === "open" : undefined,
+    ...(location ? { locationOpen: location.lifecycleStatus === "open" } : {}),
   });
   const errors = [...report.errors];
   if (unavailable > 0 && !errors.some((e) => e.code === "item_unavailable")) {
