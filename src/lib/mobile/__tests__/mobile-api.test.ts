@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { NDG_LOCATION_ID } from "@/config/locations";
 import { DEFAULT_BRAND_ID, brandDishIds, getBrand } from "@/config/brands";
 import {
   deviceScope,
@@ -13,7 +14,11 @@ const KEY = "k".repeat(40);
 const OTHER = "o".repeat(40);
 
 describe("MontrealHub app catalog", () => {
-  const catalog = mobileCatalog("https://pitalibanais.ca", { onlineOrdering: true, interac: false });
+  const catalog = mobileCatalog("https://pitalibanais.ca", {
+    locationId: NDG_LOCATION_ID,
+    onlineOrdering: true,
+    interac: false,
+  });
 
   it("lists the real menu with absolute photo links", () => {
     if (DEFAULT_BRAND_ID === "ppp") expect(catalog.items.length).toBeGreaterThan(100);
@@ -58,8 +63,42 @@ describe("MontrealHub app catalog", () => {
     expect(text).not.toMatch(/token|secret|merchant/i);
   });
 
+  it("ties every advertised delivery location to the active checkout store", () => {
+    expect(catalog.checkout.locationId).toBe(NDG_LOCATION_ID);
+    expect(catalog.checkout.deliveryLocationSlugs).toEqual(["ndg"]);
+    expect(catalog.locations.filter((l) => l.delivery)).toMatchObject([
+      { id: NDG_LOCATION_ID, slug: "ndg" },
+    ]);
+  });
+
+  it.each([null, "loc-saint-leonard", "unknown"])(
+    "keeps the menu readable but disables checkout for %s despite stale flags",
+    (locationId) => {
+      const view = mobileCatalog("https://pitalibanais.ca", {
+        locationId,
+        onlineOrdering: true,
+        interac: true,
+      });
+      expect(view.checkout).toMatchObject({
+        locationId: null,
+        onlineOrdering: false,
+        card: false,
+        interac: false,
+        deliveryLocationSlugs: [],
+        deliveryAreas: [],
+      });
+      expect(view.locations.every((l) => !l.delivery)).toBe(true);
+      expect(view.items.length).toBe(catalog.items.length);
+      expect(view.items.every((i) => !i.orderable)).toBe(true);
+    },
+  );
+
   it("turns Interac off when online ordering is off", () => {
-    const off = mobileCatalog("https://pitalibanais.ca", { onlineOrdering: false, interac: true });
+    const off = mobileCatalog("https://pitalibanais.ca", {
+      locationId: NDG_LOCATION_ID,
+      onlineOrdering: false,
+      interac: true,
+    });
     expect(off.checkout.interac).toBe(false);
     expect(off.checkout.card).toBe(false);
     expect(off.items.length).toBe(catalog.items.length);

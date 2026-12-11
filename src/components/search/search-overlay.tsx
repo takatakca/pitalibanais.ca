@@ -3,7 +3,8 @@ import { Mic, MicOff, Search, X, Loader2, ArrowRight } from "lucide-react";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { usePPP } from "@/context/ppp-store";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { categories } from "@/data/menu";
+import { useNavigate } from "@tanstack/react-router";
+import { menuRepository } from "@/lib/menu-repository";
 import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
 import { track } from "@/lib/analytics";
 
@@ -11,9 +12,9 @@ const CRAVINGS: Array<{ en: string; fr: string }> = [
   { en: "shish taouk", fr: "shish taouk" },
   { en: "shawarma", fr: "shawarma" },
   { en: "poutine", fr: "poutine" },
-  { en: "burger", fr: "burger" },
-  { en: "shawarma", fr: "shawarma" },
-  { en: "combo under $16", fr: "combo à moins de 16 $" },
+  { en: "pita", fr: "pita" },
+  { en: "trio", fr: "trio" },
+  { en: "salad", fr: "salade" },
 ];
 
 function Highlighted({ label, terms }: { label: string; terms: string[] }) {
@@ -44,6 +45,7 @@ export function SearchOverlay() {
     clearRecentSearches,
     t,
   } = usePPP();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -82,6 +84,11 @@ export function SearchOverlay() {
   const hasQuery = query.trim().length > 0;
 
   if (!searchOpen) return null;
+  const categories = menuRepository.getCategories(locationId);
+  const showMenu = (search: { item: string } | { category: string } | { q: string }) => {
+    closeSearch();
+    void navigate({ to: "/order", search });
+  };
 
   const voiceLabel =
     voice.status === "listening"
@@ -95,7 +102,12 @@ export function SearchOverlay() {
             : t("Tap the mic and say what you're craving", "Touchez le micro et dites votre envie");
 
   return (
-    <div className="dim-in fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur-xl">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
+      className="dim-in fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur-xl"
+    >
       <span aria-hidden className="night-grain pointer-events-none absolute inset-0 opacity-60" />
       <span
         aria-hidden
@@ -110,12 +122,13 @@ export function SearchOverlay() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && hasQuery) {
+                if (e.key === "Enter" && hasQuery && !e.nativeEvent.isComposing) {
                   addRecentSearch(query);
                   track("food_search_submitted", { query });
+                  if (!results.isEmpty) showMenu({ q: query.trim() });
                 }
               }}
-              aria-label={t("Search the menu", "Rechercher au menu")}
+              aria-label={t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
               placeholder={t("What are you craving?", "Quelle est votre envie ?")}
               className="w-full bg-transparent text-lg outline-none placeholder:text-muted-foreground"
             />
@@ -237,7 +250,7 @@ export function SearchOverlay() {
                 {categories.map((c) => (
                   <button
                     key={c.id}
-                    onClick={() => setQuery(localizedName(c, lang))}
+                    onClick={() => showMenu({ category: c.id })}
                     className="press-tap flex items-center gap-3 border border-border bg-card p-2 text-left transition-colors hover:border-primary focus-ppp"
                   >
                     <MenuImage src={c.image} alt="" variant="thumbnail" />
@@ -280,9 +293,11 @@ export function SearchOverlay() {
                     {results.categories.map((c) => (
                       <button
                         key={c.id}
-                        onClick={() =>
-                          track("search_category_selected", { categoryId: c.id, query })
-                        }
+                        onClick={() => {
+                          addRecentSearch(query);
+                          track("search_category_selected", { categoryId: c.id, query });
+                          showMenu({ category: c.id });
+                        }}
                         className="border border border-primary/60 bg-card px-4 py-2 text-sm font-semibold focus-ppp"
                       >
                         <Highlighted label={localizedName(c, lang)} terms={results.terms} />
@@ -308,6 +323,7 @@ export function SearchOverlay() {
                           onClick={() => {
                             addRecentSearch(query);
                             track("search_product_selected", { itemId: item.id, query });
+                            showMenu({ item: item.id });
                           }}
                           className="press-tap card-lift group flex w-full items-center gap-3 border border-border bg-card p-2 text-left transition-colors hover:border-primary focus-ppp"
                         >

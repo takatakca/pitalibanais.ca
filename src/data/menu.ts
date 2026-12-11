@@ -223,13 +223,9 @@ export const locations: Location[] = [
     postalCode: pppBusiness.address.postalCode,
     phone: pppBusiness.phone.display,
     hours: null,
-    services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
+    services: ["Pickup", "Delivery"],
     channels: [
       { id: "direct", label: "Pita Libanais Direct", kind: "direct" },
-      { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
-      { id: "doordash", label: "DoorDash", kind: "marketplace" },
-      { id: "skip", label: "SkipTheDishes", kind: "marketplace" },
-      { id: "tgtg", label: "Too Good To Go", kind: "surplus" },
     ],
     status: "open",
     links: {

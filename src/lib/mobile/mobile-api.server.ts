@@ -31,12 +31,11 @@ import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
 import {
   DELIVERY_FEE_CENTS,
   DELIVERY_FSAS,
-  DELIVERY_LOCATION_SLUGS,
   RESTAURANT_COORDS,
   websiteDeliveryAt,
 } from "@/config/delivery";
 import { DEFAULT_TIP_PERCENT, MAX_TIP_CENTS, QUEBEC_TAX_RATES, TIP_PERCENTS } from "@/lib/pricing";
-import { restaurantLocations } from "@/config/locations";
+import { canOrder, NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import type { MenuItem } from "@/data/menu";
 import type { OrderError } from "@/lib/orders/errors";
 import type { InternalOrder } from "@/lib/orders/types";
@@ -84,7 +83,7 @@ function toMobileItem(item: MenuItem, origin: string, onlineOrdering: boolean): 
     image: abs(origin, item.image),
     thumb: abs(origin, thumbOf(item.image)),
     badges: item.badges,
-    orderable: onlineOrdering && item.isAvailable && item.price !== null && item.cloverItemId !== null,
+    orderable: onlineOrdering && item.isAvailable && item.price !== null && Boolean(item.cloverItemId),
     modifierGroups: item.modifierGroups ?? [],
     search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
@@ -143,12 +142,22 @@ function brandView(brand: Brand, origin: string) {
 /** Everything the app shows: menu, restaurants, kitchens and checkout rules. Public data only. */
 export function mobileCatalog(
   origin: string,
-  flags: { onlineOrdering: boolean; interac: boolean },
+  flags: { locationId: string | null; onlineOrdering: boolean; interac: boolean },
 ) {
+  // A catalog may be browsed without checkout. Never infer a store from a payment flag.
+  const store = restaurantLocations.find((r) => r.id === flags.locationId);
+  const locationId =
+    flags.onlineOrdering &&
+    store?.id === NDG_LOCATION_ID &&
+    canOrder(store) &&
+    menuRepository.getLocation(store.id)
+      ? store.id
+      : null;
+  const onlineOrdering = locationId !== null;
   const items = menuRepository
     .getItems(null)
     .filter((i) => i.isAvailable)
-    .map((i) => toMobileItem(i, origin, flags.onlineOrdering));
+    .map((i) => toMobileItem(i, origin, locationId !== null && i.locationIds.includes(locationId)));
   const known = new Set(items.map((i) => i.id));
   const siteBrand = getBrand(DEFAULT_BRAND_ID);
   const brands = DEFAULT_BRAND_ID === "ppp" ? [...BRANDS] : [siteBrand];
@@ -170,12 +179,12 @@ export function mobileCatalog(
     const config = restaurantLocations.find((r) => r.id === l.id);
     return {
       id: l.id,
-      slug: l.slug,
+      slug: config?.slug ?? l.slug,
       kitchen: "ndg" as const,
       name: l.name,
       address: `${l.address}, ${l.city}, ${l.province} ${l.postalCode ?? ""}`.trim(),
       phone: l.phone,
-      delivery: websiteDeliveryAt(l.id),
+      delivery: l.id === locationId && websiteDeliveryAt(l.id),
       // The kitchen's map point (only NDG is mapped today); null elsewhere.
       coords: websiteDeliveryAt(l.id) ? RESTAURANT_COORDS : null,
       mapsUrl: config?.google?.directionsUrl ?? config?.google?.listingUrl ?? null,
@@ -226,12 +235,13 @@ export function mobileCatalog(
         rails: b.rails.map((r) => ({ ...r, itemIds: r.itemIds.filter((id) => known.has(id)) })),
       })),
     checkout: {
-      onlineOrdering: flags.onlineOrdering,
-      card: flags.onlineOrdering,
-      interac: flags.onlineOrdering && flags.interac,
+      locationId,
+      onlineOrdering,
+      card: onlineOrdering,
+      interac: onlineOrdering && flags.interac,
       deliveryFeeCents: DELIVERY_FEE_CENTS,
-      deliveryLocationSlugs: DELIVERY_LOCATION_SLUGS,
-      deliveryAreas: DELIVERY_FSAS,
+      deliveryLocationSlugs: locations.filter((l) => l.delivery).map((l) => l.slug),
+      deliveryAreas: locations.some((l) => l.delivery) ? DELIVERY_FSAS : [],
       taxRates: QUEBEC_TAX_RATES,
       tipPercents: [...TIP_PERCENTS],
       defaultTipPercent: DEFAULT_TIP_PERCENT,

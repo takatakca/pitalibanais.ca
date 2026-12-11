@@ -11,7 +11,7 @@ import { isSupportedOrderType, type OrderDraft } from "./types";
 export interface ValidationContext {
   /** True when the store exists in the canonical registry. */
   locationKnown: boolean;
-  /** True when a real provider store id exists for this location. */
+  /** The location accepts direct orders on a published menu with a configured provider. */
   locationMapped: boolean;
   /** Optional availability map from the menu layer: productId -> available. */
   availability?: Record<string, boolean>;
@@ -35,9 +35,8 @@ export function validateOrderDraft(
   const codes: OrderErrorCode[] = [];
 
   if (!draft.locationId || !context.locationKnown) push(codes, "no_location");
+  else if (context.locationOpen === false) push(codes, "location_closed");
   else if (!context.locationMapped) push(codes, "location_not_mapped");
-
-  if (context.locationOpen === false) push(codes, "location_closed");
 
   if (draft.items.length === 0) push(codes, "empty_cart");
   if (

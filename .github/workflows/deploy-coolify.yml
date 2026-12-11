@@ -66,7 +66,7 @@ jobs:
           set -euo pipefail
           # The webhook is intentionally not echoed, since it contains the target UUID.
           curl --fail-with-body --silent --show-error \
-            --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60 \
+            --connect-timeout 10 --max-time 60 \
             --request POST \
             --header "Authorization: Bearer ${API_TOKEN}" \
             --header "Accept: application/json" \
@@ -156,11 +156,13 @@ jobs:
           health_url = os.environ["HEALTH_URL"]
           if urlsplit(health_url).scheme != "https":
               raise SystemExit("The public health-check URL must use HTTPS.")
-          with opener.open(Request(health_url, headers={"Accept": "application/json"}), timeout=15) as res:
+          with opener.open(Request(health_url, headers={"Accept": "application/json", "Cache-Control": "no-cache"}), timeout=15) as res:
               if urlsplit(res.geturl()).scheme != "https":
                   raise SystemExit("Health check changed to an insecure URL.")
               health = json.load(res)
           if health.get("status") != "ok" or health.get("service") != "pitalibanais":
               raise SystemExit("Public health response does not identify a healthy Pita Libanais application.")
-          print("Coolify deployment and Pita Libanais HTTPS health verified.")
+          if health.get("commit") != expected_sha:
+              raise SystemExit("Public Pita Libanais revision differs from the verified main commit.")
+          print(f"Coolify and public Pita Libanais HTTPS confirmed revision {expected_sha}.")
           PY

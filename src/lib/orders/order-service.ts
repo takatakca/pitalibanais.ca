@@ -13,7 +13,7 @@
  */
 
 import { randomUUID } from "node:crypto";
-import { restaurantLocations } from "@/config/locations";
+import { canOrder, restaurantLocations } from "@/config/locations";
 import { mappingForLocation } from "@/config/integration-locations";
 import { menuRepository } from "@/lib/menu-repository";
 import { checkSelections, chosenOptions } from "@/lib/modifiers";
@@ -230,7 +230,9 @@ export function validateOrder(request: CheckoutRequest): ValidationReport {
   const route = routeFor(request.locationId);
   const report = validateOrderDraft(draft, {
     locationKnown: Boolean(location),
-    locationMapped: Boolean(route.providerLocationId),
+    // Apply the same location gate as the storefront to direct API callers.
+    locationMapped: Boolean(route.providerLocationId && location && canOrder(location)),
+    locationOpen: location ? location.lifecycleStatus === "open" : undefined,
   });
   const errors = [...report.errors];
   if (unavailable > 0 && !errors.some((e) => e.code === "item_unavailable")) {

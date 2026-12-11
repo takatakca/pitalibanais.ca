@@ -69,16 +69,25 @@ function OrderPage() {
 
   /* Deep links: /order?item=… opens the item, /order?category=… jumps to it. */
   useEffect(() => {
-    if (search.category) setActiveCategory(search.category);
-    if (search.q) setQuery(search.q);
-    if (search.item) {
+    if (search.category || search.item || search.q) {
+      setFilter("all");
+      setQuery(search.q ?? "");
+      setSelected(null);
+    }
+    if (
+      search.category &&
+      menuRepository.getCategories(locationId).some((c) => c.id === search.category)
+    ) {
+      setActiveCategory(search.category);
+    }
+    if (search.item && locationId) {
       const item = menuRepository.getItem(search.item);
-      if (item) {
+      if (item?.isAvailable && item.locationIds.includes(locationId)) {
         setSelected(item);
         setActiveCategory(item.categoryId);
       }
     }
-  }, [search.category, search.item, search.q]);
+  }, [search.category, search.item, search.q, locationId]);
 
   const clearDeepLink = () => {
     if (search.item || search.category || search.q) {

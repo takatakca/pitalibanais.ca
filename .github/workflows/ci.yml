@@ -40,6 +40,16 @@ jobs:
         run: bun run lint
       - name: Test security, order, brand and integration behavior
         run: bun run test
+      - name: Check the built Pita storefront on mobile and desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet playwright==1.51.0
+          HOST=127.0.0.1 PORT=3434 node .output/server/index.mjs &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:3434/healthz
+          python3 -u scripts/check-pita-navigation.py
 
   database-isolation:
     name: PostgreSQL schema and tenant isolation

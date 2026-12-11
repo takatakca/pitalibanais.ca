@@ -14,7 +14,7 @@ export const Route = createFileRoute("/api/mobile/v1/catalog")({
         return new Response(JSON.stringify(body), {
           headers: {
             "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=120",
+            "Cache-Control": "no-store",
             "X-Robots-Tag": "noindex, nofollow",
           },
         });

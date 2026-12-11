@@ -9,6 +9,7 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { CallbackSheet } from "@/components/support/callback-sheet";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
+import { canOrder, locationHoursText } from "@/config/locations";
 
 export const Route = createFileRoute("/phone-order")({
   head: () => ({
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/phone-order")({
 });
 
 function PhoneOrderPage() {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   const location = useSelectedRestaurantLocation();
   const hasPhone = Boolean(location.phone);
 
@@ -67,6 +68,7 @@ function PhoneOrderPage() {
               <h2 className="mt-1 font-display text-2xl uppercase leading-none">
                 {location.displayName}
               </h2>
+              <p className="mt-2">{location.address}</p>
 
               {hasPhone ? (
                 <a
@@ -99,11 +101,7 @@ function PhoneOrderPage() {
               )}
 
               <p className="mt-4 text-sm text-muted-foreground">
-                {location.statusNote ??
-                  t(
-                    "Live open/closed status for this location isn't confirmed yet — please call to check.",
-                    "L'état ouvert/fermé en direct de cet emplacement n'est pas encore confirmé — veuillez appeler pour vérifier.",
-                  )}
+                {locationHoursText(location, lang)}
               </p>
 
               <div className="mt-6">
@@ -153,20 +151,22 @@ function PhoneOrderPage() {
               <div className="mt-4">
                 <CallbackSheet defaultReason="phone_order" defaultLocationSlug={location.slug} />
               </div>
-              <div className="mt-6 border-t border-border pt-4">
-                <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-                  {t("Prefer to order online instead?", "Préférez commander en ligne?")}
-                </p>
-                <Link
-                  to="/order"
-                  className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
-                >
-                  {t(
-                    "Go to Pita Libanais Direct ordering",
-                    "Aller à la commande Pita Libanais Direct",
-                  )}
-                </Link>
-              </div>
+              {canOrder(location) && (
+                <div className="mt-6 border-t border-border pt-4">
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                    {t("Prefer to order online instead?", "Préférez commander en ligne?")}
+                  </p>
+                  <Link
+                    to="/order"
+                    className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
+                  >
+                    {t(
+                      "Go to Pita Libanais Direct ordering",
+                      "Aller à la commande Pita Libanais Direct",
+                    )}
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
