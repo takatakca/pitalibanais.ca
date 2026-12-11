@@ -53,7 +53,9 @@ export function OrderYourWay() {
               className="press-tap cta-glow inline-flex items-center gap-2 bg-primary px-7 py-4 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
               <Sparkles className="h-5 w-5" />
-              {direct ? t("View menu", "Voir le menu", "Ver el menú") : t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
+              {direct
+                ? t("View menu", "Voir le menu", "Ver el menú")
+                : t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
             </Link>
             <button
               onClick={openOrderSheet}

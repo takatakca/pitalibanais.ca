@@ -224,9 +224,7 @@ export const locations: Location[] = [
     phone: pppBusiness.phone.display,
     hours: null,
     services: ["Pickup", "Delivery"],
-    channels: [
-      { id: "direct", label: "Pita Libanais Direct", kind: "direct" },
-    ],
+    channels: [{ id: "direct", label: "Pita Libanais Direct", kind: "direct" }],
     status: "open",
     links: {
       directPickupUrl: null,
