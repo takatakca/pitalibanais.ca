@@ -11,10 +11,12 @@ permissions:
 jobs:
   public-get-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Read public Pita ON2GO alias without forms or redirects
+      - name: Install browser driver for the runner Chrome
+        run: python3 -m pip install --quiet playwright==1.51.0
+      - name: Read Pita ON2GO alias without forms, redirects, payments or external hosts
         run: python3 -u scripts/check-pita-alias.py

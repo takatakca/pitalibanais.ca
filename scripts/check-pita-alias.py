@@ -88,3 +88,77 @@ except OSError as exc:
 for path in PATHS:
     print("Pita ON2GO alias GET:", json.dumps(check_path(path), sort_keys=True))
 print("CERTIFICATION: alias diagnostic only; dedicated pitalibanais.ca LIVE NOT PROVEN.")
+
+
+def check_rendered_browser() -> None:
+    """Inspect hydrated DOM only. Never click, submit, pay or follow external URLs."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("Rendered audit unavailable: Playwright not installed")
+        return
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        try:
+            for width in (390, 1440):
+                ctx = browser.new_context(
+                    viewport={"width": width, "height": 850},
+                    service_workers="block",
+                    extra_http_headers={"Cache-Control": "no-cache"},
+                )
+
+                def allow_get_on_origin(route):
+                    request = route.request
+                    if request.method == "GET" and urlparse(request.url).hostname == HOST:
+                        route.continue_()
+                    else:
+                        route.abort()
+
+                ctx.route("**/*", allow_get_on_origin)
+                try:
+                    page = ctx.new_page()
+                    errors = []
+                    page.on("pageerror", lambda exc: errors.append(type(exc).__name__))
+                    for path in ("/", "/menu", "/order"):
+                        try:
+                            response = page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_timeout(1100)
+                            state = page.evaluate("""() => {
+                              const txt = document.body?.innerText || '';
+                              const title = document.title || '';
+                              const links = [...document.querySelectorAll('a[href]')];
+                              const ordering = links.filter(a => /commander|order|uber|clover|livraison|delivery/i.test(a.textContent || ''))
+                                .slice(0, 8)
+                                .map(a => {
+                                  const u = new URL(a.href);
+                                  return {host: u.hostname, path: u.pathname};
+                                });
+                              return {
+                                titlePita: /Pita Libanais/i.test(title),
+                                titleBMBD: /BMBD|Bin Molle/i.test(title),
+                                bodyPita: /Pita Libanais/i.test(txt),
+                                bodyBMBD: /BMBD|Bin Molle & Bin Dure|COMMANDEZ BMBD/i.test(txt),
+                                orderingLinkDestinations: ordering,
+                              };
+                            }""")
+                            state.update({
+                                "path": path,
+                                "viewport": width,
+                                "http": response.status if response else None,
+                                "page_error_count": len(errors),
+                                "navigation_and_forms": "none",
+                            })
+                            print("Pita alias hydrated DOM:", json.dumps(state, sort_keys=True))
+                        except Exception as exc:
+                            print("Pita alias hydrated DOM:", json.dumps({
+                                "path": path, "viewport": width, "error_type": type(exc).__name__
+                            }))
+                finally:
+                    ctx.close()
+        finally:
+            browser.close()
+
+
+check_rendered_browser()
+print("CERTIFICATION: rendered alias audit only; no checkout, payment or dedicated store proven.")
