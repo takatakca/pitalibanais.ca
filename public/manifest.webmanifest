@@ -1,0 +1,30 @@
+{
+  "name": "Pita Libanais Montréal",
+  "short_name": "Pita Libanais",
+  "description": "Commandez des repas libanais à partager, du shish taouk et du shawarma chez Pita Libanais, Montréal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "fr-CA",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "/brand/pita-libanais.webp", "sizes": "512x512", "type": "image/webp" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Commander",
+      "url": "/order"
+    },
+    {
+      "name": "Menu complet",
+      "url": "/menu"
+    },
+    {
+      "name": "Offres",
+      "url": "/offers"
+    }
+  ]
+}
