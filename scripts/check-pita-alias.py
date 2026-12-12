@@ -162,3 +162,37 @@ def check_rendered_browser() -> None:
 
 check_rendered_browser()
 print("CERTIFICATION: rendered alias audit only; no checkout, payment or dedicated store proven.")
+
+
+def check_public_ca_registration() -> None:
+    """One unauthenticated RDAP GET. No personal/registrant details are printed."""
+    url = "https://rdap.ca.fury.ca/rdap/domain/pitalibanais.ca"
+    request = Request(
+        url, method="GET", headers={"Accept": "application/rdap+json", "Cache-Control": "no-cache"}
+    )
+    try:
+        with opener.open(request, timeout=TIMEOUT) as response:
+            payload = json.loads(response.read(150_000))
+            print("CIRA RDAP domain lookup:", json.dumps({
+                "http": response.status,
+                "domain": payload.get("ldhName"),
+                "registered_record_returned": response.status == 200,
+                "status_flags": payload.get("status", []),
+                "registrant_details": "not collected",
+            }, sort_keys=True))
+    except HTTPError as exc:
+        print("CIRA RDAP domain lookup:", json.dumps({
+            "http": exc.code,
+            "finding": "not_found" if exc.code == 404 else "inconclusive",
+            "registrant_details": "not collected",
+        }, sort_keys=True))
+    except (URLError, TimeoutError, OSError, ValueError) as exc:
+        print("CIRA RDAP domain lookup:", json.dumps({
+            "finding": "inconclusive",
+            "error_type": type(exc).__name__,
+            "registrant_details": "not collected",
+        }, sort_keys=True))
+
+
+check_public_ca_registration()
+print("REGISTRY: RDAP availability is informational, not reservation or purchase.")
