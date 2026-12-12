@@ -196,3 +196,56 @@ def check_public_ca_registration() -> None:
 
 check_public_ca_registration()
 print("REGISTRY: RDAP availability is informational, not reservation or purchase.")
+
+
+def audit_public_readiness_paths() -> None:
+    """GET-only observations. Never submit a checkout, order or payment."""
+    paths = ("/api/mobile/v1/catalog", "/api/public/clover-menu", "/terms")
+    for path in paths:
+        request = Request(
+            ORIGIN + path, method="GET",
+            headers={"Accept": "application/json, text/html", "Cache-Control": "no-cache"}
+        )
+        try:
+            with opener.open(request, timeout=TIMEOUT) as response:
+                if response.geturl() != ORIGIN + path:
+                    raise ValueError("Unexpected redirect; refusing follow-up request")
+                result = {
+                    "path": path, "http": response.status,
+                    "tls_certificate_verified": True,
+                    "content_type": response.headers.get("Content-Type", "").split(";")[0],
+                }
+                if path == "/api/mobile/v1/catalog":
+                    payload = json.loads(response.read(MAX_BYTES))
+                    if isinstance(payload, dict):
+                        for key in ("items", "products", "categories", "locations"):
+                            if isinstance(payload.get(key), list):
+                                result[key + "_count"] = len(payload[key])
+                        menu = payload.get("menu")
+                        if isinstance(menu, dict):
+                            for key in ("items", "products", "categories"):
+                                if isinstance(menu.get(key), list):
+                                    result["menu_" + key + "_count"] = len(menu[key])
+                        checkout = payload.get("checkout")
+                        if isinstance(checkout, dict):
+                            result["checkout_flags"] = {
+                                key: value for key, value in checkout.items()
+                                if key in ("onlineOrdering", "card", "interac") and isinstance(value, bool)
+                            }
+                        # Expose only schema keys, not merchant, tenant or other IDs.
+                        result["top_level_keys"] = sorted(payload.keys())[:25]
+                print("Pita alias public readiness:", json.dumps(result, sort_keys=True))
+        except HTTPError as exc:
+            print("Pita alias public readiness:", json.dumps({
+                "path": path, "http": exc.code,
+                "finding": "http_error", "no_credentials_used": True
+            }, sort_keys=True))
+        except (URLError, TimeoutError, OSError, ValueError, TypeError) as exc:
+            print("Pita alias public readiness:", json.dumps({
+                "path": path, "finding": "inconclusive",
+                "error_type": type(exc).__name__, "no_credentials_used": True
+            }, sort_keys=True))
+
+
+audit_public_readiness_paths()
+print("READINESS: only GET checks; no cart, checkout, customer data, mail or payment.")
