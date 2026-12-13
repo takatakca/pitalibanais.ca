@@ -30,8 +30,9 @@ def read(url):
 def revision(origin):
     data = json.loads(read(origin + "/healthz"))
     sha = data.get("commit", "")
-    if data.get("status") != "ok" or not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
-        raise ValueError("Invalid health or revision")
+    if (data.get("status") != "ok" or data.get("service") != "pppmtl"
+            or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)):
+        raise ValueError("Invalid PPP health, service identity or revision")
     print(origin, "health", data["status"], data.get("service"), sha)
     return sha
 
@@ -100,12 +101,35 @@ def check(browser, origin, width):
 
 
 print(datetime.now(timezone.utc).isoformat())
+# The dedicated hostname is a separate release target. Report public GET evidence,
+# never allow PPP listing success to imply a dedicated or transactional release.
 for host in ("pitalibanais.ca", "www.pitalibanais.ca", "pitalibanais.pppmtl.com"):
+    resolved = False
+    for record_type, answer_type in (("A", 1), ("AAAA", 28)):
+        try:
+            dns = json.loads(read("https://dns.google/resolve?name=" + host + "&type=" + record_type))
+            addresses = sum(a.get("type") == answer_type for a in dns.get("Answer", []))
+            resolved |= dns.get("Status") == 0 and addresses > 0
+            print(datetime.now(timezone.utc).isoformat(), host, "DNS", record_type,
+                  "rcode", dns.get("Status"), "address_answers", addresses)
+        except Exception as exc:
+            print(host, "DNS", record_type, "unknown", type(exc).__name__)
+    if host not in ("pitalibanais.ca", "www.pitalibanais.ca"):
+        continue
+    if not resolved:
+        print(host, "DEDICATED_HTTPS_IDENTITY=UNVERIFIED", "reason=no_address_proven")
+        continue
     try:
-        dns = json.loads(read("https://dns.google/resolve?name=" + host + "&type=A"))
-        print(host, "DNS rcode", dns["Status"], "answers", len(dns.get("Answer", [])))
+        health = json.loads(read("https://" + host + "/healthz"))
+        sha = health.get("commit")
+        valid = (health.get("status") == "ok" and health.get("service") == "pitalibanais"
+                 and isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha) is not None)
+        print(host, "DEDICATED_HTTPS_IDENTITY=" + ("OBSERVED" if valid else "UNVERIFIED"),
+              "commit", sha if valid else None)
     except Exception as exc:
-        print(host, "DNS unknown", type(exc).__name__)
+        print(host, "DEDICATED_HTTPS_IDENTITY=UNVERIFIED", "reason", type(exc).__name__)
+print("CERTIFICATION: dedicated SHA convergence, catalogue, legal terms and transaction readiness "
+      "require separate evidence; PPP listing success alone proves none of them.")
 checks = []
 versions = []
 with sync_playwright() as driver:
