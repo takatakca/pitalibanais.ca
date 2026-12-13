@@ -1,0 +1,28 @@
+name: Pita Libanais production credential presence (read-only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/pita-deploy-preflight-readonly.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  presence-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report boolean presence only (never read or print secret values)
+        shell: bash
+        env:
+          HAS_PITA_API_TOKEN: ${{ secrets.PITALIBANAIS_COOLIFY_API_TOKEN != '' }}
+          HAS_PITA_DEPLOY_WEBHOOK: ${{ secrets.PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK != '' }}
+          ACTIONS_DEPLOY_ENABLED: ${{ vars.PITALIBANAIS_DEPLOY_VIA_ACTIONS == 'true' }}
+        run: |
+          set -euo pipefail
+          printf 'PITALIBANAIS_COOLIFY_API_TOKEN_PRESENT=%s\n' "$HAS_PITA_API_TOKEN"
+          printf 'PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK_PRESENT=%s\n' "$HAS_PITA_DEPLOY_WEBHOOK"
+          printf 'PITALIBANAIS_DEPLOY_VIA_ACTIONS_ENABLED=%s\n' "$ACTIONS_DEPLOY_ENABLED"
+          echo "Scope: boolean GitHub Actions expression in this pull-request context."
+          echo "No checkout, tokens, URLs, deploy API calls, secrets, reset, purchase or email."
