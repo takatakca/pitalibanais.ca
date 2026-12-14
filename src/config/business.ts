@@ -1,4 +1,3 @@
-import { PITA_LOGO } from "@/components/brand/brand-mark";
 /**
  * Canonical customer-facing business record for this PPP website.
  *
@@ -34,10 +33,10 @@ export interface HoursConfig {
 const e164 = "+14509994999";
 
 export const pppBusiness = {
-  brandName: "Pita Libanais",
+  brandName: "PPP Pizzeria Montreal",
   locationName: "Notre Dame de Grace",
   shortLocationName: "NDG",
-  displayName: "Pita Libanais (Notre-Dame-de-Grâce)",
+  displayName: "PPP Pizzeria Montreal (Notre Dame de Grace)",
   neighbourhood: "Notre-Dame-de-Grâce",
 
   address: {
@@ -52,7 +51,7 @@ export const pppBusiness = {
   },
 
   phone: {
-    display: "450-999-4999",
+    display: "(450) 999-4999",
     e164,
     href: `tel:${e164}`,
   },
@@ -60,50 +59,33 @@ export const pppBusiness = {
   /** Dedicated AI ordering line — null until provisioned. */
   aiOrderPhone: null as { display: string; e164: string; href: string } | null,
 
-  website: "https://pitalibanais.ca/",
+  website: "https://pppmtl.com/",
 
-  /**
-   * Pita Libanais has no confirmed Google listing id in this repository. Links are built from the address only
-   * (a map search), never from another brand's listing. Replace with the real listing once read live.
-   */
   google: {
-    fid: "",
-    ludocid: "",
-    listingUrl:
-      "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent("Pita Libanais, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
-    reviewsUrl:
-      "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent("Pita Libanais, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
+    fid: "0x4cc917b87ac80faf:0x548f0d6034204d6b",
+    ludocid: "6093103527698124139",
+    /** Canonical Google entity for this restaurant. */
+    listingUrl: "https://www.google.com/maps?cid=6093103527698124139",
+    reviewsUrl: "https://www.google.com/maps?cid=6093103527698124139",
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=" +
-      encodeURIComponent("Pita Libanais, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
+      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
     embedUrl:
       "https://www.google.com/maps?q=" +
-      encodeURIComponent("Pita Libanais, 6280 Av. Somerled, Montréal, QC H3X 2B6") +
+      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6") +
       "&output=embed",
   },
 
   /** Owner-supplied listing snapshot. Sync from Google Business Profile later. */
   googleProfile: {
-    // Not confirmed for Pita Libanais: never reuse another brand's rating.
-    rating: null as number | null,
-    reviewCount: null as number | null,
-    priceRange: null as string | null,
-    lastSyncedAt: null as string | null,
+    rating: 4.0,
+    reviewCount: 21,
+    priceRange: "$10–20",
+    lastSyncedAt: "2026-08-09",
   } satisfies GoogleProfileSnapshot,
 
   hours: {
-    // 11:00–23:00 every day (canonical TAKATAK data; the 16:00–3:00 exception is PPP NDG only).
-    weekly: {
-      monday: [{ opens: "11:00", closes: "23:00" }],
-      tuesday: [{ opens: "11:00", closes: "23:00" }],
-      wednesday: [{ opens: "11:00", closes: "23:00" }],
-      thursday: [{ opens: "11:00", closes: "23:00" }],
-      friday: [{ opens: "11:00", closes: "23:00" }],
-      saturday: [{ opens: "11:00", closes: "23:00" }],
-      sunday: [{ opens: "11:00", closes: "23:00" }],
-    },
+    weekly: null,
     specialHours: null,
     holidayHours: null,
     temporaryClosure: null,
@@ -114,21 +96,23 @@ export const pppBusiness = {
   serviceOptions: [
     { id: "pickup", en: "Pickup", fr: "Cueillette" },
     { id: "delivery", en: "Delivery", fr: "Livraison" },
+    { id: "live-music", en: "Live music", fr: "Musique live" },
+    { id: "sports", en: "Sports", fr: "Sports" },
+    { id: "wifi", en: "Wi-Fi", fr: "Wi-Fi" },
   ],
 
-  // No Pita Libanais social profile is confirmed here; PPP's handles are not reused.
   social: {
-    instagram: null as string | null,
-    facebook: null as string | null,
-    x: null as string | null,
-    pinterest: null as string | null,
+    instagram: "https://www.instagram.com/ppp_pizzeria/",
+    facebook: "https://www.facebook.com/pppmtl.com1",
+    x: "https://x.com/pppmtlnord",
+    pinterest: "https://ca.pinterest.com/pppmtl",
   },
 
   /**
    * Listed on Google but named for Montréal-Nord — kept as a legacy external
    * link only. NOT the canonical NDG ordering menu.
    */
-  legacyExternalMenuUrl: null as string | null,
+  legacyExternalMenuUrl: "https://linktr.ee/pppmontrealnord",
 } as const;
 
 /**
@@ -143,11 +127,10 @@ export function businessJsonLd() {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: pppBusiness.displayName,
-    logo: new URL(PITA_LOGO, pppBusiness.website).href,
     url: pppBusiness.website,
     telephone: pppBusiness.phone.e164,
     priceRange: pppBusiness.googleProfile.priceRange ?? undefined,
-    servesCuisine: ["Lebanese", "Shawarma", "Shish taouk"],
+    servesCuisine: ["Pizza", "Rotisserie Chicken", "Poutine"],
     address: {
       "@type": "PostalAddress",
       streetAddress: pppBusiness.address.line1,

@@ -427,4 +427,9 @@ export const cloverItemMap: CloverSlot[] = [
   { site: "salade-de-choux", clover: "YR956YC5NHQQG", cloverName: "SALADE DE CHOUX" },
   { site: "clean-water", clover: "6W5G1JHJB5P8P", cloverName: "CLEAN WATER" },
   { site: "2-fromage-feta", clover: "SH6288Z189A7W", cloverName: "(2) FROMAGE FETA" },
+  {
+    site: "service-traiteur-noel",
+    clover: "7X4NWSHNHSJTM",
+    cloverName: "service traiteur NOEL",
+  },
 ];

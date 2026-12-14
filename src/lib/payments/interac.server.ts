@@ -20,6 +20,7 @@ import { logIntegrationEvent } from "@/lib/integration/core/logging";
 import { sendSms, smsConfigured } from "@/lib/notifications/sms.server";
 import { durableOrderStoreConfigured } from "@/lib/orders/database.server";
 import type { InteracChange, InteracMutation } from "@/lib/orders/durable-orders.server";
+import { releaseOrderKey } from "@/lib/orders/idempotency";
 import { listRecentOrders } from "@/lib/orders/order-service";
 import { getOrder, updateOrder } from "@/lib/orders/order-store.server";
 import type { InteracPayment, InternalOrder } from "@/lib/orders/types";
@@ -63,8 +64,8 @@ export async function announceInteracOrder(order: InternalOrder): Promise<void> 
       ? sendSms(
           alert,
           (viaBmo?.ok
-            ? `Pita Libanais — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
-            : `Pita Libanais — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
+            ? `PPP — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
+            : `PPP — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
               `${order.orderNumber} · ${money(amount)} · ${who}. `) +
             `${order.orderType === "DELIVERY" ? "LIVRAISON. " : ""}Tablette : ${site}/admin/interac`,
         )
@@ -72,7 +73,7 @@ export async function announceInteracOrder(order: InternalOrder): Promise<void> 
     order.customer.phone
       ? sendSms(
           order.customer.phone,
-          `Pita Libanais : commande ${order.orderNumber} reçue. Vous recevrez une demande de virement Interac de ` +
+          `PPP Pizzeria : commande ${order.orderNumber} reçue. Vous recevrez une demande de virement Interac de ` +
             `${money(amount)}${order.customer.email ? ` à ${order.customer.email}` : ""}. Acceptez-la dans votre ` +
             `application bancaire : nous préparons la commande dès le paiement reçu. / You will get an Interac ` +
             `e-Transfer request for ${money(amount)}; we start your order once it is paid.`,
@@ -173,7 +174,7 @@ export async function retryInteracKitchen(orderId: string, by: string): Promise<
 }
 
 export async function cancelInterac(orderId: string, by: string): Promise<InteracResult> {
-  return mutate(orderId, (o) => {
+  const result = await mutate(orderId, (o) => {
     const i = interacOf(o);
     if (!i) return { ok: false, error: "Not an Interac order." };
     if (i.status !== "awaiting_request" && i.status !== "requested") {
@@ -182,8 +183,14 @@ export async function cancelInterac(orderId: string, by: string): Promise<Intera
         error: "A paid order is refunded from the bank, then cancelled in Clover.",
       };
     }
+    // Under the same lock as the bank request. A timeout is not a refusal.
+    if (i.bmo && !["RJCT", "CANC", "error"].includes(i.bmo.status)) {
+      return { ok: false, error: "Check the active BMO request before cancelling this order." };
+    }
     return { ok: true, interac: step(i, { status: "cancelled" }, by), outcome: "cancelled" };
   });
+  if (result.ok) releaseOrderKey(result.order.idempotencyKey, result.order.id);
+  return result;
 }
 
 /** Clover order (title, note, ticket lines), then one print. Each finished part is recorded before the next. */

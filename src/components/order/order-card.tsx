@@ -1,7 +1,8 @@
+import { ReceiptAmounts } from "./receipt-amounts";
 import { Link } from "@tanstack/react-router";
 import { RefreshCw, Receipt } from "lucide-react";
 import type { OrderView } from "@/lib/orders/orders.functions";
-import { statusLabel } from "@/lib/orders/status-mapping";
+import { receiptStatus } from "@/lib/orders/receipt-status";
 import { usePPP } from "@/context/ppp-store";
 import { OrderTimeline } from "./order-timeline";
 
@@ -12,7 +13,7 @@ export function OrderCard({
   order: OrderView;
   onReorder?: (order: OrderView) => void;
 }) {
-  const { lang, t, tr } = usePPP();
+  const { lang, tr } = usePPP();
 
   const date = new Date(order.createdAt).toLocaleDateString(
     lang === "fr" ? "fr-CA" : lang === "es" ? "es" : "en-CA",
@@ -27,7 +28,7 @@ export function OrderCard({
         <div>
           <p className="font-display text-2xl uppercase leading-none">#{displayNumber}</p>
           <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-            {statusLabel(order.status, lang)} · {date}
+            {receiptStatus(order, lang)} · {date}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -53,7 +54,7 @@ export function OrderCard({
       </div>
 
       <div className="p-4">
-        <OrderTimeline status={order.status} compact />
+        <OrderTimeline order={order} compact />
         <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
           {order.items.map((line, i) => (
             <li key={`${order.id}-${i}`}>
@@ -66,9 +67,7 @@ export function OrderCard({
             </li>
           ))}
         </ul>
-        <p className="mt-3 font-display text-base leading-none text-accent">
-          ${(order.subtotal / 100).toFixed(2)}
-        </p>
+        <ReceiptAmounts order={order} lang={lang} compact />
       </div>
     </article>
   );

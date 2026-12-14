@@ -54,9 +54,9 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
 
-const uberEats = orderingChannels.find((c) => c.id === "uber_eats");
-const doorDash = orderingChannels.find((c) => c.id === "doordash");
-const skip = orderingChannels.find((c) => c.id === "skip");
+const uberEats = orderingChannels.find((c) => c.id === "uber_eats")!;
+const doorDash = orderingChannels.find((c) => c.id === "doordash")!;
+const skip = orderingChannels.find((c) => c.id === "skip")!;
 
 const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
 const comingSoonNamesFr = comingSoonNamesEn;
@@ -66,12 +66,12 @@ export const faqEntries: FaqEntry[] = [
   {
     id: "how-to-order",
     category: "ordering",
-    questionEn: "How do I order from Pita Libanais?",
-    questionFr: "Comment commander chez Pita Libanais?",
+    questionEn: "How do I order from PPP?",
+    questionFr: "Comment commander chez PPP?",
     answerEn:
-      "Order directly on this site for pickup or delivery from a Pita Libanais kitchen, or order through Uber Eats, DoorDash or SkipTheDishes where available. You can also call or walk in to order in person.",
+      "Order directly on this site for pickup or delivery from a PPP kitchen, or order through Uber Eats, DoorDash or SkipTheDishes where available. You can also call or walk in to order in person.",
     answerFr:
-      "Commandez directement sur ce site pour la cueillette ou la livraison depuis une cuisine Pita Libanais, ou commandez via Uber Eats, DoorDash ou SkipTheDishes là où c'est offert. Vous pouvez aussi appeler ou vous présenter sur place.",
+      "Commandez directement sur ce site pour la cueillette ou la livraison depuis une cuisine PPP, ou commandez via Uber Eats, DoorDash ou SkipTheDishes là où c'est offert. Vous pouvez aussi appeler ou vous présenter sur place.",
     tags: ["order", "how to order", "start order"],
   },
   {
@@ -80,9 +80,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Can I order as a guest?",
     questionFr: "Puis-je commander comme invité?",
     answerEn:
-      "Yes. You can order without an account. Creating a free account lets you save favourites, reorder faster and keep track of any rewards.",
+      "Yes. Choose your restaurant and check the available ordering options. No PPP account is required.",
     answerFr:
-      "Oui. Vous pouvez commander sans compte. Créer un compte gratuit permet d'enregistrer vos favoris, de recommander plus vite et de suivre vos récompenses.",
+      "Oui. Choisissez votre restaurant et consultez ses options de commande. Aucun compte PPP n’est requis.",
     tags: ["guest", "account required"],
   },
   {
@@ -91,20 +91,64 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do I change my location?",
     questionFr: "Comment changer d'emplacement?",
     answerEn:
-      "Use the location selector in the header or on the order page to pick the Pita Libanais kitchen you want to order from. Only open locations can take an order.",
+      "Use the location selector in the header or on the order page to pick the PPP kitchen you want to order from. Only open locations can take an order.",
     answerFr:
-      "Utilisez le sélecteur d'emplacement dans l'en-tête ou sur la page de commande pour choisir la cuisine Pita Libanais voulue. Seuls les emplacements ouverts peuvent traiter une commande.",
+      "Utilisez le sélecteur d'emplacement dans l'en-tête ou sur la page de commande pour choisir la cuisine PPP voulue. Seuls les emplacements ouverts peuvent traiter une commande.",
     tags: ["location", "switch store", "change store"],
+  },
+  {
+    id: "which-apps",
+    category: "delivery",
+    questionEn: "Which delivery apps can I use?",
+    questionFr: "Quelles applications de livraison puis-je utiliser?",
+    answerEn:
+      "PPP is listed on Uber Eats, DoorDash and SkipTheDishes where a store has an active listing. Availability varies by location — check the order page for the location you want.",
+    answerFr:
+      "PPP est présent sur Uber Eats, DoorDash et SkipTheDishes lorsqu'un restaurant y est inscrit. La disponibilité varie selon l'emplacement — vérifiez la page de commande pour l'emplacement voulu.",
+    tags: ["uber eats", "doordash", "skip", "delivery app", "third party"],
+  },
+  {
+    id: "third-party-uber",
+    category: "delivery",
+    questionEn: "How do I get help with an Uber Eats order?",
+    questionFr: "Comment obtenir de l'aide pour une commande Uber Eats?",
+    answerEn:
+      "If you placed your order on Uber Eats, Uber Eats owns that order — including refunds, courier issues and order status. Open Uber Eats support from your Uber Eats order history for the fastest help.",
+    answerFr:
+      "Si votre commande a été passée sur Uber Eats, c'est Uber Eats qui gère cette commande — remboursements, problèmes de livreur et statut inclus. Ouvrez le support Uber Eats depuis l'historique de vos commandes pour une aide rapide.",
+    tags: ["uber eats support", "uber refund", "where is my order", "uber"],
+  },
+  {
+    id: "third-party-doordash",
+    category: "delivery",
+    questionEn: "How do I get help with a DoorDash order?",
+    questionFr: "Comment obtenir de l'aide pour une commande DoorDash?",
+    answerEn:
+      "Orders placed on DoorDash are handled by DoorDash, including refunds and delivery issues. Open DoorDash support from your DoorDash order history.",
+    answerFr:
+      "Les commandes passées sur DoorDash sont gérées par DoorDash, y compris les remboursements et les problèmes de livraison. Ouvrez le support DoorDash depuis votre historique de commandes.",
+    tags: ["doordash support", "doordash refund", "where is my order", "doordash"],
+  },
+  {
+    id: "third-party-skip",
+    category: "delivery",
+    questionEn: "How do I get help with a Skip order?",
+    questionFr: "Comment obtenir de l'aide pour une commande Skip?",
+    answerEn:
+      "Orders placed on SkipTheDishes are handled by Skip, including refunds and delivery issues. Open Skip support from your Skip order history.",
+    answerFr:
+      "Les commandes passées sur SkipTheDishes sont gérées par Skip, y compris les remboursements et les problèmes de livraison. Ouvrez le support Skip depuis votre historique de commandes.",
+    tags: ["skip support", "skip refund", "where is my order", "skipthedishes"],
   },
   {
     id: "direct-order-support",
     category: "ordering",
-    questionEn: "Who do I contact about a Pita Libanais Direct order?",
-    questionFr: "Qui contacter pour une commande Pita Libanais Direct?",
+    questionEn: "Who do I contact about a PPP Direct order?",
+    questionFr: "Qui contacter pour une commande PPP Direct?",
     answerEn:
-      "For an order placed directly on this site, contact the restaurant location you ordered from by phone. Use the support form on the Support page to send the details as well.",
+      "Call the restaurant that took your order. Give the restaurant name and your order number from the receipt.",
     answerFr:
-      "Pour une commande passée directement sur ce site, contactez par téléphone l'emplacement où vous avez commandé. Vous pouvez aussi envoyer les détails via le formulaire de la page Support.",
+      "Appelez le restaurant où vous avez commandé. Précisez la succursale et le numéro de commande inscrit sur votre reçu.",
     tags: ["ppp direct", "direct order", "my order"],
   },
   {
@@ -113,9 +157,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How does pickup work?",
     questionFr: "Comment fonctionne la cueillette?",
     answerEn:
-      "Order online or by phone, choose pickup, and pick up your order at the restaurant counter. Pickup time estimates are shown at checkout for locations that support Pita Libanais Direct ordering.",
+      "Order online or by phone, choose pickup, and pick up your order at the restaurant counter. Pickup time estimates are shown at checkout for locations that support PPP Direct ordering.",
     answerFr:
-      "Commandez en ligne ou par téléphone, choisissez la cueillette, puis récupérez votre commande au comptoir. Les délais estimés s'affichent au paiement pour les emplacements offrant la commande Pita Libanais Direct.",
+      "Commandez en ligne ou par téléphone, choisissez la cueillette, puis récupérez votre commande au comptoir. Les délais estimés s'affichent au paiement pour les emplacements offrant la commande PPP Direct.",
     tags: ["pickup", "takeout", "counter"],
   },
   {
@@ -154,27 +198,47 @@ export const faqEntries: FaqEntry[] = [
   {
     id: "locations-list",
     category: "locations",
-    questionEn: "Where are Pita Libanais locations?",
-    questionFr: "Où se trouvent les emplacements Pita Libanais?",
-    answerEn: `Open Pita Libanais kitchens today are in ${restaurantLocations
+    questionEn: "Where are PPP locations?",
+    questionFr: "Où se trouvent les emplacements PPP?",
+    answerEn: `Open PPP kitchens today are in ${restaurantLocations
       .filter((l) => l.lifecycleStatus === "open")
       .map((l) => l.neighborhood)
       .join(" and ")}. See the Locations section for addresses, phone numbers and directions.`,
-    answerFr: `Les cuisines Pita Libanais ouvertes aujourd'hui sont à ${restaurantLocations
+    answerFr: `Les cuisines PPP ouvertes aujourd'hui sont à ${restaurantLocations
       .filter((l) => l.lifecycleStatus === "open")
       .map((l) => l.neighborhood)
       .join(" et ")}. Consultez la section Emplacements pour les adresses, numéros et itinéraires.`,
     tags: ["locations", "where", "address"],
   },
   {
+    id: "coming-soon",
+    category: "locations",
+    questionEn: "Which locations are coming soon?",
+    questionFr: "Quels emplacements ouvriront bientôt?",
+    answerEn: `New PPP kitchens are planned for ${comingSoonNamesEn}. No opening dates are confirmed yet — check back on the Locations page for updates.`,
+    answerFr: `De nouvelles cuisines PPP sont prévues à ${comingSoonNamesFr}. Aucune date d'ouverture n'est confirmée pour le moment — revenez consulter la page Emplacements pour les mises à jour.`,
+    tags: ["coming soon", "new location", "opening"],
+  },
+  {
+    id: "montreal-nord-closed",
+    category: "locations",
+    questionEn: "Is the Montréal-Nord location still open?",
+    questionFr: "L'emplacement de Montréal-Nord est-il toujours ouvert?",
+    answerEn:
+      "No, the original Montréal-Nord location is closed. Please order from an open PPP kitchen instead — see the Locations page for current addresses and phone numbers.",
+    answerFr:
+      "Non, l'emplacement d'origine à Montréal-Nord est fermé. Veuillez commander auprès d'une cuisine PPP ouverte — consultez la page Emplacements pour les adresses et numéros actuels.",
+    tags: ["montreal-nord", "montréal-nord", "closed", "old location"],
+  },
+  {
     id: "account-why",
     category: "account",
-    questionEn: "Why should I create an account?",
-    questionFr: "Pourquoi créer un compte?",
+    questionEn: "Do I need a PPP account?",
+    questionFr: "Ai-je besoin d’un compte PPP?",
     answerEn:
-      "An account lets you save favourites, reorder in one tap, keep saved addresses and see any member offers or rewards tied to your account.",
+      "You can order as a guest. PPP account registration and password resets are unavailable.",
     answerFr:
-      "Un compte permet d'enregistrer vos favoris, de recommander en un clic, de garder des adresses enregistrées et de voir les offres ou récompenses membres liées à votre compte.",
+      "Vous pouvez commander sans compte. L’inscription aux comptes PPP et la réinitialisation du mot de passe sont indisponibles.",
     tags: ["account", "sign up", "why account"],
   },
   {
@@ -182,10 +246,8 @@ export const faqEntries: FaqEntry[] = [
     category: "account",
     questionEn: "Can I earn rewards as a guest?",
     questionFr: "Puis-je accumuler des récompenses en tant qu'invité?",
-    answerEn:
-      "Rewards and loyalty points are tracked on your Pita Libanais account. Create a free account before ordering so any eligible order counts toward your rewards.",
-    answerFr:
-      "Les récompenses et les points de fidélité sont suivis sur votre compte Pita Libanais. Créez un compte gratuit avant de commander pour qu'une commande admissible compte pour vos récompenses.",
+    answerEn: "No. PPP does not currently issue or track loyalty points.",
+    answerFr: "Non. PPP n’attribue et ne comptabilise aucun point de fidélité pour le moment.",
     tags: ["rewards", "loyalty", "points", "guest"],
   },
   {
@@ -194,27 +256,27 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do gift cards work?",
     questionFr: "Comment fonctionnent les cartes-cadeaux?",
     answerEn:
-      "Online gift-card checkout and email delivery are not yet available on this site. The gift-card page is only a preview: no payment is taken and no card is issued. Call the restaurant to confirm available cards, purchase options and redemption terms.",
+      "Call your restaurant to check gift card availability and terms. This site does not sell or issue cards.",
     answerFr:
-      "L'achat et l'envoi des cartes-cadeaux en ligne ne sont pas encore disponibles sur ce site. La page est un aperçu seulement : aucun paiement n'est perçu et aucune carte n'est émise. Appelez le restaurant pour confirmer les cartes offertes, les façons de les acheter et les conditions d'utilisation.",
+      "Appelez le restaurant pour connaître la disponibilité et les conditions des cartes-cadeaux. Le site ne vend et ne délivre aucune carte.",
     tags: ["gift card", "gift certificate"],
   },
   {
     id: "franchise-info",
     category: "franchise",
-    questionEn: "How do I ask about a Pita Libanais franchise?",
-    questionFr: "Comment me renseigner sur une franchise Pita Libanais?",
+    questionEn: "How do I ask about a PPP franchise?",
+    questionFr: "Comment me renseigner sur une franchise PPP?",
     answerEn:
-      "Use the franchise contact option on the Contact or Support page to send a request. A member of the Pita Libanais team will follow up with next steps.",
+      "Open Contact, choose General / corporate, then Franchise. Include your city and questions.",
     answerFr:
-      "Utilisez l'option de contact franchise sur la page Contact ou Support pour envoyer une demande. Un membre de l'équipe Pita Libanais fera un suivi avec les prochaines étapes.",
+      "Dans Contact, choisissez Général / corporatif puis Franchise. Précisez la ville et vos questions.",
     tags: ["franchise", "own a ppp", "franchising"],
   },
   {
     id: "careers-apply",
     category: "careers",
-    questionEn: "How do I apply for a job at Pita Libanais?",
-    questionFr: "Comment postuler pour un emploi chez Pita Libanais?",
+    questionEn: "How do I apply for a job at PPP?",
+    questionFr: "Comment postuler pour un emploi chez PPP?",
     answerEn:
       "Use the careers contact option to reach out about kitchen, counter or delivery roles. Mention the location you'd like to work at.",
     answerFr:
@@ -227,9 +289,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How is my information used?",
     questionFr: "Comment mes renseignements sont-ils utilisés?",
     answerEn:
-      "Account and order information is used to process orders, manage your account and, where applicable, track rewards. Contact Pita Libanais support with any privacy question.",
+      "Account and order information is used to process orders, manage your account and, where applicable, track rewards. Contact PPP support with any privacy question.",
     answerFr:
-      "Les renseignements de compte et de commande servent à traiter les commandes, gérer votre compte et, le cas échéant, suivre vos récompenses. Contactez le support Pita Libanais pour toute question de confidentialité.",
+      "Les renseignements de compte et de commande servent à traiter les commandes, gérer votre compte et, le cas échéant, suivre vos récompenses. Contactez le support PPP pour toute question de confidentialité.",
     tags: ["privacy", "data", "personal information"],
   },
   {
@@ -246,12 +308,12 @@ export const faqEntries: FaqEntry[] = [
   {
     id: "track-ppp-order",
     category: "ordering",
-    questionEn: "How do I track my Pita Libanais order?",
-    questionFr: "Comment suivre ma commande Pita Libanais?",
+    questionEn: "How do I track my PPP order?",
+    questionFr: "Comment suivre ma commande PPP?",
     answerEn:
-      "For an order placed directly on this site (Pita Libanais Direct), use the Track Order page and choose Pita Libanais Direct. For a phone order, choose Phone order on the same page. Orders placed on Uber Eats, DoorDash or SkipTheDishes are tracked inside that app, not on this site.",
+      "For PPP Direct, open Track order in the browser or account used at checkout. For phone orders, call the restaurant. For delivery apps, open the order in the original app.",
     answerFr:
-      "Pour une commande passée directement sur ce site (Pita Libanais Direct), utilisez la page Suivi de commande et choisissez Pita Libanais Direct. Pour une commande par téléphone, choisissez Commande téléphonique sur la même page. Les commandes passées sur Uber Eats, DoorDash ou SkipTheDishes se suivent dans cette application, pas sur ce site.",
+      "Pour PPP Direct, ouvrez Suivre votre commande avec le navigateur ou le compte utilisé lors de l’achat. Pour une commande téléphonique, appelez le restaurant. Pour une commande par application, consultez son suivi dans cette application.",
     tags: ["track", "tracking", "where is my order", "status"],
     ctaEn: "Go to Support",
     ctaFr: "Aller au Support",
@@ -263,9 +325,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do I order by phone?",
     questionFr: "Comment commander par téléphone?",
     answerEn:
-      "Call the Pita Libanais location you'd like to order from and place your order with the team. Phone numbers are listed on each location's page — some newer locations don't have a published number yet.",
+      "Call the PPP location you'd like to order from and place your order with the team. Phone numbers are listed on each location's page — some newer locations don't have a published number yet.",
     answerFr:
-      "Appelez l'emplacement Pita Libanais où vous souhaitez commander et passez votre commande avec l'équipe. Les numéros sont indiqués sur la page de chaque emplacement — certains nouveaux emplacements n'ont pas encore de numéro publié.",
+      "Appelez l'emplacement PPP où vous souhaitez commander et passez votre commande avec l'équipe. Les numéros sont indiqués sur la page de chaque emplacement — certains nouveaux emplacements n'ont pas encore de numéro publié.",
     tags: ["phone order", "call to order", "order by phone"],
     ctaEn: "Find a location's number",
     ctaFr: "Trouver le numéro d'un emplacement",
@@ -277,30 +339,41 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Can I request a callback?",
     questionFr: "Puis-je demander un rappel?",
     answerEn:
-      "A dedicated callback request feature is coming. For now, the fastest way to reach a Pita Libanais location is to call it directly during open hours — see the Contact page for numbers.",
+      "We do not take callback requests online. Choose your restaurant on the Contact page to call PPP.",
     answerFr:
-      "Une fonction de demande de rappel dédiée s'en vient. Pour l'instant, le moyen le plus rapide de joindre un emplacement Pita Libanais est de l'appeler directement pendant les heures d'ouverture — voir la page Contact pour les numéros.",
+      "Le site ne prend pas de demandes de rappel. Choisissez votre restaurant sur la page Contact pour appeler PPP.",
     tags: ["callback", "call me back", "request a call"],
     ctaEn: "Go to Contact",
     ctaFr: "Aller à Contact",
     ctaHref: "/contact",
   },
   {
+    id: "marketplace-vs-direct",
+    category: "ordering",
+    questionEn: "What's the difference between PPP Direct and ordering through a delivery app?",
+    questionFr: "Quelle est la différence entre PPP Direct et une application de livraison?",
+    answerEn:
+      "PPP Direct means you're ordering straight from this website or by phone — PPP handles the whole order. Uber Eats, DoorDash and SkipTheDishes are separate marketplaces: they own the order, the courier and the refund process for anything placed through them.",
+    answerFr:
+      "PPP Direct signifie que vous commandez directement sur ce site ou par téléphone — PPP gère toute la commande. Uber Eats, DoorDash et SkipTheDishes sont des plateformes distinctes : elles gèrent la commande, le livreur et le remboursement pour tout ce qui y est commandé.",
+    tags: ["marketplace", "ppp direct", "difference", "third party"],
+  },
+  {
     id: "refund-ppp-direct",
     category: "payment",
-    questionEn: "How do I get a refund for a Pita Libanais Direct order?",
-    questionFr: "Comment obtenir un remboursement pour une commande Pita Libanais Direct?",
+    questionEn: "How do I get a refund for a PPP Direct order?",
+    questionFr: "Comment obtenir un remboursement pour une commande PPP Direct?",
     answerEn:
-      "Call the location you ordered from with your order details. For a marketplace order (Uber Eats, DoorDash, Skip), the refund must be requested in that app — Pita Libanais cannot issue a refund on an order it doesn't control.",
+      "Call the location you ordered from with your order details. For a marketplace order (Uber Eats, DoorDash, Skip), the refund must be requested in that app — PPP cannot issue a refund on an order it doesn't control.",
     answerFr:
-      "Appelez l'emplacement où vous avez commandé avec les détails de votre commande. Pour une commande sur une plateforme (Uber Eats, DoorDash, Skip), le remboursement doit être demandé dans cette application — Pita Libanais ne peut pas rembourser une commande qu'il ne contrôle pas.",
+      "Appelez l'emplacement où vous avez commandé avec les détails de votre commande. Pour une commande sur une plateforme (Uber Eats, DoorDash, Skip), le remboursement doit être demandé dans cette application — PPP ne peut pas rembourser une commande qu'il ne contrôle pas.",
     tags: ["refund", "money back", "payment issue"],
   },
 ];
 
-export const uberEatsHelpUrl = uberEats?.supportUrl ?? "";
-export const doorDashHelpUrl = doorDash?.supportUrl ?? "";
-export const skipHelpUrl = skip?.supportUrl ?? "";
+export const uberEatsHelpUrl = uberEats.supportUrl;
+export const doorDashHelpUrl = doorDash.supportUrl;
+export const skipHelpUrl = skip.supportUrl;
 
 export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);

@@ -170,6 +170,7 @@ export async function attachCloverCheckoutSession(
   sessionId: string,
   paymentUrl: string,
   details?: CheckoutSessionDetails,
+  attempt?: string,
 ): Promise<InternalOrder> {
   const url = new URL(paymentUrl);
   if (url.protocol !== "https:" || !/(^|\.)clover\.com$/.test(url.hostname) || !sessionId.trim()) {
@@ -182,7 +183,7 @@ export async function attachCloverCheckoutSession(
              order_status = 'SUBMITTED',
              order_document = jsonb_set(
                jsonb_set(
-                 jsonb_set(order_document || $4::jsonb, '{providerOrderId}', to_jsonb($2::text), true),
+                 jsonb_set((order_document - 'checkoutAttempt') || $4::jsonb, '{providerOrderId}', to_jsonb($2::text), true),
                  '{paymentUrl}', to_jsonb($3::text), true
                ),
                '{status}', '"SUBMITTED"'::jsonb, true
@@ -194,8 +195,9 @@ export async function attachCloverCheckoutSession(
          AND payment_status = 'UNPAID'
          AND order_status IN ('CREATED', 'SUBMITTED')
          AND (provider_order_id IS NULL OR provider_order_id = $2)
+         AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $5::text
        RETURNING id, order_document`,
-      [orderId, sessionId, paymentUrl, JSON.stringify(details ?? {})],
+      [orderId, sessionId, paymentUrl, JSON.stringify(details ?? {}), attempt ?? null],
     );
     const updated = result.rows[0];
     if (!updated) throw new Error("Checkout session could not be durably linked");

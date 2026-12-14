@@ -5,6 +5,7 @@
  */
 import snapshotJson from "./inventory.snapshot.json";
 import { cloverPhotoIds } from "./photos.generated";
+import { poutineTranslations } from "./poutine-copy";
 import { cloverItemMap } from "@/config/clover-item-map";
 import type { GeneratedItem, ModifierGroup } from "@/data/catalog-types";
 import type { CloverInventory, CloverItem } from "@/lib/integration/providers/clover/catalog";
@@ -56,6 +57,7 @@ export function withClover<T extends GeneratedItem>(item: T): T & CloverMenuFiel
     compareAtPrice: null,
     descriptionFr: clover.description ?? item.descriptionFr.replace(PRICED_BY_KITCHEN, ""),
     descriptionEn: item.descriptionEn.replace(PRICED_BY_KITCHEN, ""),
+    ...poutineTranslations.get(clover.id),
     image: cloverPhotoUrl(clover.id) ?? item.image,
     modifierGroups: siteModifierGroups(clover.id),
     cloverItemId: clover.id,

@@ -11,9 +11,12 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { localizedDescription, localizedName } from "@/lib/search";
 import { brandKitchens, railItems, useBrand } from "@/context/brand";
 import {
   KITCHENS,
+  brandKitchen,
+  canOrderDirectly,
   defaultKitchen,
   listKitchens,
   brandPhone,
@@ -29,13 +32,12 @@ import {
   brandsInKitchen,
   extraPrice,
   factualAbout,
-  kitchenFactsForBrand,
   itemForClover,
   h1Line,
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
-import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
+import { brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
@@ -47,13 +49,12 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  const logo = brandLogo(brand);
-  if (logo) {
+  if (brand.id === "ppp") {
     return (
       <img
-        src={logo}
-        alt={brand.name}
-        className={`object-contain ${brand.id === "pitalibanais" ? "rounded-full" : "bg-black p-1"} ${className}`}
+        src="/brand/ppp-pizzeria-logo.png"
+        alt="PPP Pizzeria"
+        className={`bg-black object-contain p-1 ${className}`}
         loading="lazy"
       />
     );
@@ -85,8 +86,8 @@ function money(n: number | null, lang: string) {
 /** One menu row, DoorDash style: words left, photo right, a round "+" on the photo. */
 function DishRow({ item, onOpen }: { item: MenuItem; onOpen: (i: MenuItem) => void }) {
   const { lang } = usePPP();
-  const name = lang === "fr" ? item.nameFr : item.nameEn;
-  const description = lang === "fr" ? item.descriptionFr : item.descriptionEn;
+  const name = localizedName(item, lang);
+  const description = localizedDescription(item, lang);
   return (
     <li>
       <button
@@ -150,7 +151,8 @@ function OrderButtons({
 }) {
   const { t, lang } = usePPP();
   const phone = brandPhone(brand);
-  const primary = primaryOrderUrl(brand, origin);
+  const primary = primaryOrderUrl(origin);
+  const directOrdering = canOrderDirectly(brand);
   const apps = useMemo(() => {
     const seen = new Set<string>();
     return brandKitchens(brand, lang)
@@ -162,7 +164,7 @@ function OrderButtons({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Clover online ordering first: pickup at the NDG kitchen only. */}
-      {primary && (
+      {directOrdering && (
         <a
           href={primary.external ? primary.url : "/order"}
           {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -206,9 +208,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const [active, setActive] = useState<MenuItem | null>(null);
   const l = lang === "fr" ? "fr" : "en";
   const banner = bannerItem(brand);
-  const kitchens = brand.kitchens.map((k) => kitchenFactsForBrand(brand, k.kitchen));
+  const kitchens = brand.kitchens.map((k) => brandKitchen(brand, k.kitchen));
   const phone = brandPhone(brand);
-  const primary = primaryOrderUrl(brand, origin);
+  const directOrdering = canOrderDirectly(brand);
   const rails = brand.menu.map((rail, i) => ({
     rail,
     id: `section-${i + 1}`,
@@ -219,9 +221,19 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
     <div className="pt-14 lg:pt-24">
       <section aria-labelledby="brand-name">
         <div className="relative h-40 overflow-hidden sm:h-60 lg:h-72">
-          {banner && (
-            <MenuItemImage src={banner.image} alt="" variant="hero" priority className="h-full" />
-          )}
+          {banner &&
+            (brand.id === "pitalibanais" && banner.image?.endsWith("-1200.webp") ? (
+              <img
+                src={banner.image}
+                srcSet={`${thumb(banner.image)} 400w, ${banner.image} 1200w`}
+                sizes="100vw"
+                alt=""
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <MenuItemImage src={banner.image} alt="" variant="hero" priority className="h-full" />
+            ))}
           <span
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"
@@ -258,7 +270,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
               </span>
             ))}
           </p>
-          <div className="mt-4">
+          <div id="location-options" tabIndex={-1} className="mt-4 scroll-mt-32">
             <OrderButtons brand={brand} origin={origin} />
           </div>
         </div>
@@ -424,7 +436,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        {...(primary
+        {...(directOrdering
           ? {}
           : {
               orderAlternative: {
@@ -472,7 +484,7 @@ function SameKitchen({ brand }: { brand: Brand }) {
         <ul className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-2">
           {others.map((b) => (
             <li key={b.id} className="w-40 shrink-0 sm:w-48">
-              <BrandLink brand={b} className="group block focus-ppp">
+              <BrandLink brand={b} kitchen={kitchen} className="group block focus-ppp">
                 <span className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 transition-colors group-hover:border-primary">
                   <BrandMark brand={b} className="h-10 w-10 shrink-0 rounded-lg" />
                   <span className="min-w-0">
@@ -494,14 +506,23 @@ function SameKitchen({ brand }: { brand: Brand }) {
 /** Opens a brand inside this site (same cart): its store page, or PPP's full menu. */
 function BrandLink({
   brand,
+  kitchen,
   className,
   children,
 }: {
   brand: Brand;
+  kitchen: KitchenId;
   className?: string;
   children: React.ReactNode;
 }) {
+  const ppp = useBrand().id === "ppp";
   if (brand.id === "ppp") {
+    if (ppp && kitchen === "st-leonard")
+      return (
+        <Link to="/locations/$slug" params={{ slug: "saint-leonard" }} className={className}>
+          {children}
+        </Link>
+      );
     return (
       <Link to="/menu" className={className}>
         {children}
@@ -509,7 +530,12 @@ function BrandLink({
     );
   }
   return (
-    <Link to="/marques/$brandId" params={{ brandId: brand.id }} className={className}>
+    <Link
+      to="/marques/$brandId"
+      params={{ brandId: brand.id }}
+      search={ppp ? { cuisine: kitchen } : {}}
+      className={className}
+    >
       {children}
     </Link>
   );
@@ -553,27 +579,24 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
     <div className="pt-14 lg:pt-24">
       <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">
-          {t("Our kitchens", "Nos cuisines")}
+          {t("Our kitchens", "Nos cuisines", "Nuestras cocinas")}
         </p>
         <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-          {t("All our restaurants", "Tous nos restaurants")}
+          {t("All our restaurants", "Tous nos restaurants", "Todos nuestros restaurantes")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {kitchen === "ndg"
-            ? t(
-                "One kitchen, many restaurants: add dishes from several of them to the same cart and pay once.",
-                "Une cuisine, plusieurs restaurants : ajoutez des plats de plusieurs d’entre eux au même panier et payez une seule fois.",
-              )
-            : t(
-                "Order from these restaurants on the delivery apps or by phone.",
-                "Commandez ces restaurants sur les applications de livraison ou par téléphone.",
-              )}
+          {t(
+            "Select a restaurant to see its menu or contact details.",
+            "Choisissez un restaurant pour consulter son menu ou ses coordonnées.",
+            "Elige un restaurante para ver su menú o sus datos de contacto.",
+          )}
         </p>
 
-        <div
-          role="tablist"
-          aria-label={t("Kitchen", "Cuisine")}
-          className="mt-6 inline-flex rounded-full border border-border bg-card p-1"
+        <nav
+          id="location-options"
+          tabIndex={-1}
+          aria-label={t("Kitchen", "Cuisine", "Cocina")}
+          className="mt-6 inline-flex flex-wrap scroll-mt-32 rounded-xl border border-border bg-card p-1"
         >
           {options.map((id) => {
             const kk = KITCHENS[id];
@@ -583,8 +606,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                 key={id}
                 to="/marques"
                 search={{ cuisine: id }}
-                role="tab"
-                aria-selected={selected}
+                aria-current={selected ? "page" : undefined}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-ppp ${
                   selected
                     ? "bg-primary text-primary-foreground"
@@ -595,7 +617,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
               </Link>
             );
           })}
-        </div>
+        </nav>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-accent" />
@@ -611,11 +633,11 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
       <ul className="mx-auto mt-8 grid max-w-6xl gap-4 px-4 pb-24 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
         {brands.map((b, index) => {
           const banner = bannerItem(b);
+          const cardKitchen = brandKitchen(b, kitchen);
           const dishes = b.id === "ppp" ? null : brandItems(b).length;
-          const brandKitchen = kitchenFactsForBrand(b, kitchen);
           return (
             <li key={b.id}>
-              <BrandLink brand={b} className="group block h-full focus-ppp">
+              <BrandLink brand={b} kitchen={kitchen} className="group block h-full focus-ppp">
                 <article className="h-full overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-primary">
                   <div className="relative h-36 sm:h-40">
                     {banner && (
@@ -646,13 +668,15 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {dishes === null
-                        ? t("Full menu", "Menu complet")
-                        : t(`${dishes} dishes`, `${dishes} plats`)}
+                        ? kitchen === "st-leonard"
+                          ? t("Restaurant details", "Infos du restaurant", "Datos del restaurante")
+                          : t("Full menu", "Menu complet", "Menú completo")
+                        : t(`${dishes} dishes`, `${dishes} plats`, `${dishes} platos`)}
                       {" · "}
-                      {brandKitchen.hours
+                      {cardKitchen.hours
                         ? t(
-                            hoursRange(brandKitchen, "en") ?? "",
-                            hoursRange(brandKitchen, "fr") ?? "",
+                            hoursRange(cardKitchen, "en") ?? "",
+                            hoursRange(cardKitchen, "fr") ?? "",
                           )
                         : t("Call for hours", "Appelez pour les heures")}
                     </p>

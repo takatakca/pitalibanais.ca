@@ -1,5 +1,4 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { DEFAULT_BRAND_ID } from "@/config/brands";
 import {
   Outlet,
   Link,
@@ -15,10 +14,11 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
+import { SupportBubble } from "../components/support/support-bubble";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import { brandMarkDataUrl, PITA_LOGO } from "../components/brand/brand-mark";
+import { brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
@@ -121,9 +121,7 @@ function franchiseHead(brand: Brand, preview: boolean) {
         href: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      brand.id === "pitalibanais"
-        ? { rel: "icon", type: "image/webp", href: PITA_LOGO }
-        : { rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) },
+      { rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) },
     ],
     styles: [{ children: brandCss(brand) }],
   };
@@ -136,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== DEFAULT_BRAND_ID) return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
     return pppHead();
   },
   shellComponent: RootShell,
@@ -150,27 +148,24 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pita Libanais Montréal | Pitas, assiettes et repas à partager" },
+      { title: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
       {
         name: "description",
         content:
-          "Pitas, shawarma, shish taouk et repas à partager à Notre-Dame-de-Grâce et à Saint-Léonard. Consultez le menu et les coordonnées des deux succursales.",
+          "Order PPP Pizzeria Montreal (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, PPP Rewards and gift cards.",
       },
-      { name: "author", content: "Pita Libanais Montreal" },
-      {
-        property: "og:title",
-        content: "Pita Libanais Montréal | Pitas, assiettes et repas à partager",
-      },
+      { name: "author", content: "PPP Pizzeria Montreal" },
+      { property: "og:title", content: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
       {
         property: "og:description",
         content:
-          "Découvrez le menu et les adresses de Pita Libanais à Notre-Dame-de-Grâce et à Saint-Léonard.",
+          "Explore the PPP menu, pickup and delivery options at 6280 Av. Somerled in Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "Pita Libanais" },
+      { name: "apple-mobile-web-app-title", content: "PPP NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
@@ -184,18 +179,8 @@ function pppHead() {
         rel: "stylesheet",
         href: appCss,
       },
-      ...(DEFAULT_BRAND_ID === "pitalibanais"
-        ? [
-            { rel: "icon", type: "image/webp", href: PITA_LOGO },
-            { rel: "apple-touch-icon", href: PITA_LOGO },
-          ]
-        : []),
-      ...(DEFAULT_BRAND_ID === "ppp"
-        ? [
-            { rel: "icon", type: "image/png", href: "/favicon.png" },
-            { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
-          ]
-        : []),
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   };
@@ -228,8 +213,9 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
-            {/* Pita Libanais's own sign-up offer: only on Pita Libanais's domain. */}
-            {(brandId ?? DEFAULT_BRAND_ID) === DEFAULT_BRAND_ID && <AcquisitionPopup />}
+            {(brandId ?? "ppp") === "ppp" && <SupportBubble />}
+            {/* PPP's own sign-up offer: only on PPP's domain. */}
+            {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
           </CustomerSessionProvider>
         </PPPProvider>
       </BrandProvider>

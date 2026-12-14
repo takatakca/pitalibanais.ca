@@ -1,13 +1,15 @@
-import { PITA_LOGO } from "@/components/brand/brand-mark";
 /**
  * schema.org for a franchise brand: one Restaurant per kitchen (same NAP as the Google profiles), the brand's Menu
  * with every dish and its price, opening hours, and sameAs links to its Google profile and live delivery-app pages.
  */
 import {
-  brandOrigin,
+  brandKitchen,
+  brandPageUrl,
+  canOrderDirectly,
   brandPhone,
   liveLinks,
   orderLinkUrl,
+  type KitchenId,
   type Brand,
   type ExtraItem,
 } from "@/config/brands";
@@ -18,7 +20,6 @@ import {
   googleMapsUrl,
   itemForClover,
   primaryOrderUrl,
-  kitchenFactsForBrand,
 } from "@/lib/brand/facts";
 import type { MenuItem } from "@/data/menu";
 
@@ -55,26 +56,26 @@ function extraItemLd(item: ExtraItem) {
 }
 
 export function brandJsonLd(brand: Brand) {
-  const origin = brandOrigin(brand);
+  const page = brandPageUrl(brand);
+  const origin = new URL(page).origin;
   const phone = brandPhone(brand);
   const heroImages = brand.heroItems
     .map(itemForClover)
     .filter((i): i is MenuItem => i !== null && Boolean(i.image))
     .map((i) => abs(origin, i.image));
-  const order = primaryOrderUrl(brand, origin);
+  const order = primaryOrderUrl(origin);
 
   const restaurants = brand.kitchens.map(({ kitchen: id, googleCid }) => {
-    const k = kitchenFactsForBrand(brand, id);
+    const k = brandKitchen(brand, id);
     const links = liveLinks(brand, id).map((l) => orderLinkUrl(l, "fr"));
     return {
       "@type": "Restaurant",
-      "@id": `${origin}/#${id}`,
+      "@id": `${page}#${id}`,
       name: brand.name,
-      ...(brand.id === "pitalibanais" ? { logo: abs(origin, PITA_LOGO) } : {}),
       ...(brand.alternateNames?.length ? { alternateName: brand.alternateNames } : {}),
       description: brandSeo(brand).description,
       keywords: brandKeywords(brand).join(", "),
-      url: `${origin}/`,
+      url: page,
       telephone: phone.e164,
       ...(heroImages.length ? { image: heroImages } : {}),
       servesCuisine: ["Fast food", ...brand.cuisine.fr],
@@ -101,12 +102,15 @@ export function brandJsonLd(brand: Brand) {
             ],
           }
         : {}),
-      hasMenu: { "@id": `${origin}/#menu` },
+      hasMenu: { "@id": `${page}#menu` },
       acceptsReservations: false,
       ...(googleCid ? { hasMap: googleMapsUrl(googleCid) } : {}),
       sameAs: [...(googleCid ? [googleMapsUrl(googleCid)] : []), ...links],
       // Clover online ordering is pickup at NDG only.
-      potentialAction: [...(id === "ndg" && order ? [order.url] : []), ...links].map((target) => ({
+      potentialAction: [
+        ...(id === "ndg" && canOrderDirectly(brand) ? [order.url] : []),
+        ...links,
+      ].map((target) => ({
         "@type": "OrderAction",
         target: { "@type": "EntryPoint", urlTemplate: target },
         deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModePickUp"],
@@ -116,7 +120,7 @@ export function brandJsonLd(brand: Brand) {
 
   const menu = {
     "@type": "Menu",
-    "@id": `${origin}/#menu`,
+    "@id": `${page}#menu`,
     name: `Menu ${brand.name}`,
     inLanguage: "fr-CA",
     hasMenuSection: brand.menu.map((rail) => ({
@@ -134,8 +138,8 @@ export function brandJsonLd(brand: Brand) {
 
   const website = {
     "@type": "WebSite",
-    "@id": `${origin}/#website`,
-    url: `${origin}/`,
+    "@id": `${page}#website`,
+    url: page,
     name: brand.name,
     inLanguage: ["fr-CA", "en-CA"],
   };
@@ -144,16 +148,25 @@ export function brandJsonLd(brand: Brand) {
 }
 
 /** The all-brands page: one list of the restaurants of a kitchen. */
-export function kitchenListJsonLd(origin: string, brands: Brand[], kitchenLabel: string) {
+export function kitchenListJsonLd(
+  origin: string,
+  brands: Brand[],
+  kitchenLabel: string,
+  page = `${origin}/marques`,
+  selected?: KitchenId,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `Restaurants · cuisine ${kitchenLabel}`,
-    url: `${origin}/marques`,
+    url: page,
     itemListElement: brands.map((b, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${brandOrigin(b)}/`,
+      url:
+        b.id === "ppp" && selected === "st-leonard"
+          ? `${origin}/locations/saint-leonard`
+          : brandPageUrl(b),
       name: b.name,
     })),
   };

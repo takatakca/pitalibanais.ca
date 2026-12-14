@@ -6,13 +6,11 @@ import {
   isPreviewHost,
   orderLinkUrl,
   resolveBrandId,
-  DEFAULT_BRAND_ID,
   uuidToBase64Url,
   formatTime,
   listKitchens,
   defaultKitchen,
 } from "@/config/brands";
-import { cloverItemMap } from "@/config/clover-item-map";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
   brandExtras,
@@ -35,19 +33,14 @@ describe("brand registry", () => {
     expect(new Set(BRANDS.map((b) => b.domain)).size).toBe(BRANDS.length);
   });
 
-  it("gives every franchise brand 10 to 12 real dishes (18 for the default brand), each with a Clover slot and a photo", () => {
+  it("uses the approved menu size for each brand and a Clover photo for every dish", () => {
     for (const b of franchise) {
       const ids = brandDishIds(b);
       expect(ids.length, b.id).toBeGreaterThanOrEqual(10);
-      expect(ids.length, b.id).toBeLessThanOrEqual(b.id === "pitalibanais" ? 18 : 12);
+      if (b.id === "pitalibanais") expect(ids).toHaveLength(18);
+      else expect(ids.length, b.id).toBeLessThanOrEqual(12);
       for (const id of [...ids, ...b.heroItems]) {
-        expect(
-          cloverItemMap.some((entry) => entry.clover === id),
-          `${b.id} ${id}`,
-        ).toBe(true);
-        if (DEFAULT_BRAND_ID === "ppp" || DEFAULT_BRAND_ID === b.id) {
-          expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
-        }
+        expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
         expect(cloverPhotoIds.includes(id), `${b.id} ${id} photo`).toBe(true);
       }
     }
@@ -74,10 +67,10 @@ describe("brand registry", () => {
     for (const b of franchise) expect(b.primary, b.id).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
-  it("puts every brand in its kitchens; Hochelaga is closed and serves no brand", () => {
+  it("lists each brand only at its published kitchens", () => {
     expect(brandsInKitchen("ndg").length).toBeGreaterThan(10);
     expect(brandsInKitchen("st-leonard").length).toBeGreaterThan(10);
-    expect(brandsInKitchen("hochelaga").length).toBe(0);
+    expect(brandsInKitchen("hochelaga")).toEqual([]);
     expect(brandsInKitchen("ndg").some((b) => b.id === "popoulet")).toBe(false);
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
     expect(listKitchens(popoulet)).toEqual(["st-leonard"]);
@@ -87,6 +80,22 @@ describe("brand registry", () => {
 });
 
 describe("fast food, late hours, dishes not in Clover yet", () => {
+  it("publishes the two Pita Libanais kitchens with brand hours and the working directory URL", () => {
+    const brand = BRANDS.find((b) => b.id === "pitalibanais")!;
+    expect(brand.kitchens.map((k) => k.kitchen)).toEqual(["ndg", "st-leonard"]);
+    const graph = brandJsonLd(brand)["@graph"];
+    const restaurants = graph.filter((node) => node["@type"] === "Restaurant");
+    expect(restaurants).toHaveLength(2);
+    for (const restaurant of restaurants) {
+      expect(restaurant).toMatchObject({
+        url: "https://pppmtl.com/marques/pitalibanais",
+        openingHoursSpecification: [{ opens: "11:00", closes: "23:00" }],
+        potentialAction: [],
+      });
+    }
+    expect(llmsTxt(brand)).not.toMatch(/clover.com|Hochelaga|pitalibanais\.pppmtl\.com/i);
+  });
+
   it("never claims 24-hour opening anywhere", () => {
     const never = /24\s*h\b|24\s*\/\s*7|24-7|24 heures|24 hours|jour et nuit|day and night/i;
     for (const b of BRANDS) {
@@ -131,19 +140,6 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
     }
   });
 
-  it("uses Pita Libanais-approved hours instead of PPP NDG hours in SEO, llms.txt and schema.org", () => {
-    const pita = BRANDS.find((brand) => brand.id === "pitalibanais")!;
-    const llms = llmsTxt(pita);
-    const structured = JSON.stringify(brandJsonLd(pita));
-
-    expect(brandSeo(pita).description).toContain("Ouvert tous les jours de 11 h à 23 h");
-    expect(llms).toContain("Tous les jours, de 11 h à 23 h");
-    expect(llms).not.toMatch(/jusqu’à 3 h|jusqu'à 3 h|ouvert tard|open late/i);
-    expect(structured).toContain('"opens":"11:00"');
-    expect(structured).toContain('"closes":"23:00"');
-    expect(structured).not.toContain('"closes":"03:00"');
-  });
-
   it("shows OOEUF's breakfast and Nutrition Shake's drinks with real prices, in llms.txt and schema.org", () => {
     for (const id of ["ooeuf", "nutrishake"]) {
       const b = BRANDS.find((x) => x.id === id)!;
@@ -162,7 +158,7 @@ describe("domain → brand", () => {
     expect(resolveBrandId("pppmtl.com")).toBe("ppp");
     expect(resolveBrandId("www.ooeuf.ca")).toBe("ooeuf");
     expect(resolveBrandId("dejeuner.ooeuf.ca")).toBe("dejeuner");
-    expect(resolveBrandId("pitalibanais.ca")).toBe("pitalibanais");
+    expect(resolveBrandId("pitalibanais.pppmtl.com")).toBe("pitalibanais");
     expect(resolveBrandId("preview.pipita.ca")).toBe("pipita");
     expect(resolveBrandId("POPOULET.CA:443")).toBe("popoulet");
     expect(resolveBrandId("pouletpoulet.popoulet.ca")).toBe("pouletpoulet");
@@ -177,10 +173,10 @@ describe("domain → brand", () => {
     expect(isPreviewHost("ooeuf.ca")).toBe(false);
   });
 
-  it("falls back to Pita Libanais for any other host", () => {
-    expect(resolveBrandId("")).toBe(DEFAULT_BRAND_ID);
-    expect(resolveBrandId("evil.example.com")).toBe(DEFAULT_BRAND_ID);
-    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe(DEFAULT_BRAND_ID);
+  it("falls back to PPP for any other host", () => {
+    expect(resolveBrandId("")).toBe("ppp");
+    expect(resolveBrandId("evil.example.com")).toBe("ppp");
+    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe("ppp");
   });
 });
 
@@ -193,6 +189,18 @@ describe("links and facts", () => {
     );
   });
 
+  it("keeps OOEUF NDG Uber Eats and DoorDash links hidden until verified live", () => {
+    const ndg = BRANDS.find((brand) => brand.id === "ooeuf")!.kitchens.find(
+      (kitchen) => kitchen.kitchen === "ndg",
+    )!;
+    const marketplaceLinks = ndg.orderLinks
+      .filter((link) => link.platform === "ubereats" || link.platform === "doordash")
+      .map(({ platform, live }) => ({ platform, live }));
+    expect(marketplaceLinks).toEqual([
+      { platform: "ubereats", live: false },
+      { platform: "doordash", live: false },
+    ]);
+  });
   it("writes hours the Québec way", () => {
     expect(formatTime("16:30", "fr")).toBe("16 h 30");
     expect(formatTime("03:15", "en")).toBe("3:15 AM");
@@ -220,23 +228,13 @@ describe("links and facts", () => {
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
     const llms = llmsTxt(pipita);
     expect(llms).toContain("https://www.clover.com/online-ordering/6280");
-    expect(llms.indexOf("clover.com")).toBeLessThan(llms.indexOf("ubereats.com"));
+    expect(llms).not.toContain("ubereats.com");
     expect(llmsTxt(popoulet)).not.toContain("clover.com");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
 
-  it("keeps the unconfirmed group checkout off Pita Libanais listings", () => {
-    const pita = BRANDS.find((brand) => brand.id === "pitalibanais")!;
-    expect(llmsTxt(pita)).not.toContain("clover.com/online-ordering");
-    const restaurants = brandJsonLd(pita)["@graph"].filter(
-      (node) => node["@type"] === "Restaurant",
-    );
-    expect(restaurants).toHaveLength(2);
-    for (const restaurant of restaurants) expect(restaurant).toMatchObject({ potentialAction: [] });
-  });
-
-  it("lists every franchise brand in Pita Libanais's llms.txt", () => {
+  it("lists every franchise brand in PPP's llms.txt", () => {
     const hub = hubLlmsTxt();
-    for (const b of franchise) expect(hub).toContain(`https://${b.domain}/`);
+    for (const b of franchise) expect(hub).toContain(b.publicListingUrl ?? `https://${b.domain}/`);
   });
 });

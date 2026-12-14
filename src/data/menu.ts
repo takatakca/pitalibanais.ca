@@ -1,3 +1,4 @@
+import { itemCopy, categoryCopy } from "./menu-copy";
 import foodPizza from "@/assets/food-pizza.jpg";
 import foodChicken from "@/assets/food-chicken.jpg";
 import foodPoutine from "@/assets/food-poutine.jpg";
@@ -9,8 +10,6 @@ import comboBurger from "@/assets/combo-burger.jpg";
 import menuRotisserie from "@/assets/menu-rotisserie.jpg";
 
 import { pppBusiness } from "@/config/business";
-import { DEFAULT_BRAND_ID, brandDishIds, getBrand } from "@/config/brands";
-import { cloverItemMap } from "@/config/clover-item-map";
 import { externalPresence } from "@/config/external-presence";
 import { generatedCategories, generatedItems } from "@/data/catalog.generated";
 import { mostOrderedItemIds } from "@/data/collections.generated";
@@ -121,10 +120,10 @@ export interface Location {
 
 const NDG = "loc-ndg-somerled";
 
-export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c }));
+export const categories: MenuCategory[] = generatedCategories.map(categoryCopy);
 
 /**
- * 175 published NDG items across 17 categories, generated from the restaurant's
+ * NDG menu items across 17 categories, generated from the restaurant's
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
  * customer-facing wording is PPP's own.
  */
@@ -134,32 +133,17 @@ const popularSet = new Set(mostOrderedItemIds);
  * Every site item carries its Clover item's real price, options, photo and availability (`withClover`); the
  * names, categories and placement stay the site's own.
  */
-/**
- * The shared Clover register holds every brand's dishes. This site sells only its own brand's dishes
- * (`brand.menu` in src/config/brands.ts); PPP, the hub brand, keeps the whole catalog.
- */
-const ownSiteIds =
-  DEFAULT_BRAND_ID === "ppp"
-    ? null
-    : new Set(
-        cloverItemMap
-          .filter((s) => brandDishIds(getBrand(DEFAULT_BRAND_ID)).includes(s.clover))
-          .map((s) => s.site),
-      );
-
-export const menuItems: MenuItem[] = generatedItems
-  .filter((g) => !ownSiteIds || ownSiteIds.has(g.id))
-  .map((generated) => {
-    const i = withClover(generated);
-    return {
-      ...i,
-      badges: [
-        ...(popularSet.has(i.id) ? (["popular"] as const) : []),
-        ...(i.compareAtPrice ? (["deal"] as const) : []),
-      ] as MenuItem["badges"],
-      locationIds: [NDG],
-    };
-  });
+export const menuItems: MenuItem[] = generatedItems.map((generated) => {
+  const i = itemCopy(withClover(generated));
+  return {
+    ...i,
+    badges: [
+      ...(popularSet.has(i.id) ? (["popular"] as const) : []),
+      ...(i.compareAtPrice ? (["deal"] as const) : []),
+    ] as MenuItem["badges"],
+    locationIds: [NDG],
+  };
+});
 
 /** Offer cards show the real Clover price and photo of the item they promote. */
 function fromItem(itemId: string, fallbackImage: string) {
@@ -167,7 +151,7 @@ function fromItem(itemId: string, fallbackImage: string) {
   return { price: item?.price ?? null, image: item?.image ?? fallbackImage };
 }
 
-const pppOffers: Offer[] = [
+export const offers: Offer[] = [
   {
     id: "off-3mcx",
     titleEn: "3 pc chicken + fries + coleslaw + Pepsi",
@@ -209,22 +193,25 @@ const pppOffers: Offer[] = [
   },
 ];
 
-/** No promotion is confirmed for Pita Libanais: the offers page says so instead of showing another brand's deals. */
-export const offers: Offer[] = DEFAULT_BRAND_ID === "ppp" ? pppOffers : [];
-
 export const locations: Location[] = [
   {
     id: NDG,
     slug: "notre-dame-de-grace",
-    name: `Pita Libanais ${pppBusiness.shortLocationName}`,
+    name: `PPP ${pppBusiness.shortLocationName}`,
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
     province: pppBusiness.address.province,
     postalCode: pppBusiness.address.postalCode,
     phone: pppBusiness.phone.display,
     hours: null,
-    services: ["Pickup", "Delivery"],
-    channels: [{ id: "direct", label: "Pita Libanais Direct", kind: "direct" }],
+    services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
+    channels: [
+      { id: "direct", label: "PPP Direct", kind: "direct" },
+      { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
+      { id: "doordash", label: "DoorDash", kind: "marketplace" },
+      { id: "skip", label: "SkipTheDishes", kind: "marketplace" },
+      { id: "tgtg", label: "Too Good To Go", kind: "surplus" },
+    ],
     status: "open",
     links: {
       directPickupUrl: null,

@@ -32,7 +32,7 @@ export const CLOVER_LOCATION_SLUGS = ["ndg"];
 
 export const locationIntegrationMappings: LocationIntegrationMapping[] = restaurantLocations.map(
   (location) => ({
-    internalId: `PL-${location.slug.toUpperCase()}`,
+    internalId: `PPP-${location.slug.toUpperCase()}`,
     locationId: location.id,
     name: location.displayName,
     address: `${location.address}, ${location.city}`,

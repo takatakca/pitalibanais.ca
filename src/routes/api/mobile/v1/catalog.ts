@@ -9,12 +9,19 @@ export const Route = createFileRoute("/api/mobile/v1/catalog")({
     handlers: {
       GET: async ({ request }) => {
         const { mobileCatalog, requestOrigin } = await import("@/lib/mobile/mobile-api.server");
-        const { checkoutOptions } = await import("@/lib/orders/checkout-options.server");
-        const body = mobileCatalog(requestOrigin(request), checkoutOptions());
+        const { orderAccessConfigured } = await import("@/lib/security/order-access.server");
+        const { interacRequestsEnabled } = await import("@/lib/payments/interac-config.server");
+        const { cloverCheckoutConfigured } =
+          await import("@/lib/integration/providers/clover/config.server");
+        const { NDG_LOCATION_ID } = await import("@/config/locations");
+        const body = mobileCatalog(requestOrigin(request), {
+          onlineOrdering: orderAccessConfigured() && cloverCheckoutConfigured(NDG_LOCATION_ID),
+          interac: interacRequestsEnabled(),
+        });
         return new Response(JSON.stringify(body), {
           headers: {
             "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "no-store",
+            "Cache-Control": "public, max-age=120",
             "X-Robots-Tag": "noindex, nofollow",
           },
         });

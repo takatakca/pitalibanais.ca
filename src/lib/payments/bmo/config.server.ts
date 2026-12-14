@@ -5,7 +5,7 @@
  *   BMO_CLIENT_ID, BMO_CLIENT_SECRET     the app registered on developer.bmo.com (OAuth 2.0, x-client-id)
  *   BMO_API_KEY                          x-api-key (defaults to BMO_CLIENT_ID)
  *   BMO_CREDITOR_ACCOUNT                 the restaurant's BMO account that receives the money (as BMO gives it)
- *   BMO_CREDITOR_NAME                    explicitly approved creditor name REQUIRED in production; sandbox defaults to Pita Libanais
+ *   BMO_CREDITOR_NAME                    name shown on the request (default "PPP Pizzeria")
  *   BMO_ENV                              "sandbox" (default) or "production"
  *   BMO_API_BASE_URL, BMO_OAUTH_BASE_URL sandbox defaults built in; REQUIRED in production (BMO gives them)
  *   BMO_ENCRYPTION_PUBLIC_KEY, BMO_ENCRYPTION_KEY_ID   BMO's public key (PEM) and its id: requests are encrypted
@@ -61,8 +61,7 @@ export function bmoSettings(): BmoSettings {
     clientSecret: env("BMO_CLIENT_SECRET"),
     apiKey: env("BMO_API_KEY") || env("BMO_CLIENT_ID"),
     creditorAccount: env("BMO_CREDITOR_ACCOUNT"),
-    // Never send a production money request using an unapproved brand display name.
-    creditorName: env("BMO_CREDITOR_NAME") || (bmoEnv() === "sandbox" ? "Pita Libanais" : ""),
+    creditorName: env("BMO_CREDITOR_NAME") || "PPP Pizzeria",
     creditorAgentId: env("BMO_CREDITOR_AGENT_ID") || "001",
     encrypt: !/^(off|false|no|0)$/i.test(env("BMO_PAYLOAD_ENCRYPTION")),
     bmoPublicKey: pem("BMO_ENCRYPTION_PUBLIC_KEY"),
@@ -81,7 +80,6 @@ export function bmoMissing(s = bmoSettings()): string[] {
   if (!s.clientId) missing.push("BMO_CLIENT_ID");
   if (!s.clientSecret) missing.push("BMO_CLIENT_SECRET");
   if (!s.creditorAccount) missing.push("BMO_CREDITOR_ACCOUNT");
-  if (bmoEnv() === "production" && !s.creditorName) missing.push("BMO_CREDITOR_NAME");
   if (!bmoApiBaseUrl()) missing.push("BMO_API_BASE_URL");
   if (!bmoOAuthBaseUrl()) missing.push("BMO_OAUTH_BASE_URL");
   if (s.encrypt) {

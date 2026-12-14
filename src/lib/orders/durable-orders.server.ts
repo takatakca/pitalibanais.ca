@@ -26,7 +26,10 @@ import type { CloverFulfillmentBatchResult } from "./clover-fulfillment-worker.s
 import type { InteracPayment, InternalOrder } from "./types";
 
 /** A stored document as the rest of the site reads it: a paid order has no payment page left. */
-function fromStored(document: InternalOrder): InternalOrder {
+function fromStored(row: InternalOrder & { checkoutAttempt?: string }): InternalOrder {
+  // This database-only marker never belongs to the cache, receipts or mobile API.
+  const document = { ...row };
+  delete document.checkoutAttempt;
   if (document.paymentStatus !== "PAID") return document;
   return {
     ...document,
@@ -67,8 +70,35 @@ export async function listDurableOrdersForCustomer(
   return result.rows.map((row) => fromStored(row.order_document));
 }
 
-/** Link the Clover session (and Clover's prices) to the stored order before the customer is redirected. */
-export async function linkCheckoutSession(order: InternalOrder): Promise<InternalOrder> {
+/**
+ * Reserve the card checkout across processes. The update commits before any provider I/O.
+ * A crashed worker can be replaced after two minutes. Only the current attempt can link
+ * a session or fail the row, even if a previous worker returns after the replacement.
+ */
+export async function claimCardCheckout(orderId: string, attempt: string): Promise<boolean> {
+  const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
+    client.query(
+      `UPDATE ppp.orders
+          SET order_document = jsonb_set(order_document, '{checkoutAttempt}', to_jsonb($2::text)),
+              updated_at = now()
+        WHERE id = $1
+          AND tenant_id = current_setting('ppp.tenant_id', true)
+          AND provider = 'clover' AND provider_order_id IS NULL
+          AND order_status = 'CREATED' AND payment_status = 'UNPAID'
+          AND coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
+          AND (order_document->>'checkoutAttempt' IS NULL
+               OR updated_at < now() - interval '2 minutes')`,
+      [orderId, attempt],
+    ),
+  );
+  return result.rowCount === 1;
+}
+
+/** Link the Clover session (and Clover's prices) before exposing it to the customer. */
+export async function linkCheckoutSession(
+  order: InternalOrder,
+  attempt: string,
+): Promise<InternalOrder> {
   if (!order.providerOrderId || !order.paymentUrl) {
     throw new Error("A Clover checkout session and payment page are required");
   }
@@ -86,6 +116,7 @@ export async function linkCheckoutSession(order: InternalOrder): Promise<Interna
         total: order.total,
         providerStatus: order.providerStatus,
       },
+      attempt,
     ),
   );
 }
@@ -94,26 +125,68 @@ export async function linkCheckoutSession(order: InternalOrder): Promise<Interna
  * Mirror FAILED / CANCELLED on an order that was never paid. A paid order is changed in Clover only.
  * The order also gives up its idempotency key, so the same cart ordered again becomes a new order.
  */
-export async function recordUnpaidOutcome(order: InternalOrder): Promise<void> {
-  if (order.status !== "FAILED" && order.status !== "CANCELLED") return;
-  await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
+export async function recordUnpaidOutcome(
+  order: InternalOrder,
+  attempt?: string,
+): Promise<boolean> {
+  if (order.status !== "FAILED" && order.status !== "CANCELLED") return false;
+  const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
     client.query(
       `UPDATE ppp.orders
           SET order_status = $2,
               idempotency_key = idempotency_key || ':' || lower($2) || ':' || id,
-              order_document = order_document || $3::jsonb,
+              order_document = (order_document - 'checkoutAttempt' - 'paymentUrl') || $3::jsonb
+                || CASE WHEN $2::text = 'CANCELLED' AND order_document->>'paymentMethod' = 'INTERAC'
+                     THEN jsonb_build_object(
+                       'providerStatus', 'interac_cancelled',
+                       'interac', (order_document->'interac') || jsonb_build_object(
+                         'status', 'cancelled', 'updatedAt', $3::jsonb->>'updatedAt'
+                       )
+                     )
+                     ELSE '{}'::jsonb END,
               updated_at = now()
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
           AND payment_status = 'UNPAID'
-          AND order_status IN ('CREATED', 'SUBMITTED')`,
+          AND (
+            (
+              $2::text = 'FAILED'
+              AND order_status = 'CREATED'
+              AND provider_order_id IS NULL
+              AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $4::text
+            )
+            OR (
+              $2::text = 'CANCELLED'
+              AND (
+                (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'INTERAC'
+                  AND order_status = 'SUBMITTED'
+                  AND order_document #>> '{interac,status}' = 'awaiting_request'
+                  AND (order_document #> '{interac,bmo}' IS NULL
+                       OR order_document #>> '{interac,bmo,status}' IN ('CANC', 'RJCT', 'error'))
+                )
+                OR (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
+                  AND order_status = 'CREATED'
+                  AND provider_order_id IS NULL
+                  AND order_document->>'checkoutAttempt' IS NULL
+                )
+              )
+            )
+          )`,
       [
         order.id,
         order.status,
-        JSON.stringify({ status: order.status, failureCode: order.failureCode }),
+        JSON.stringify({
+          status: order.status,
+          failureCode: order.failureCode,
+          updatedAt: order.updatedAt,
+        }),
+        attempt ?? null,
       ],
     ),
   );
+  return result.rowCount === 1;
 }
 
 export async function loadDurableOrder(orderId: string): Promise<InternalOrder | null> {
@@ -234,7 +307,7 @@ export function startCloverFulfillmentLoop(): void {
 }
 
 /** Interac: the priced, unpaid order now waits for the restaurant's money request. */
-export async function recordInteracPending(order: InternalOrder): Promise<void> {
+export async function recordInteracPending(order: InternalOrder): Promise<boolean> {
   const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
     client.query(
       `UPDATE ppp.orders
@@ -244,7 +317,9 @@ export async function recordInteracPending(order: InternalOrder): Promise<void> 
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
           AND payment_status = 'UNPAID'
-          AND order_status IN ('CREATED', 'SUBMITTED')`,
+          AND order_status = 'CREATED'
+          AND provider = 'clover' AND provider_order_id IS NULL
+          AND order_document->>'paymentMethod' = 'INTERAC'`,
       [
         order.id,
         JSON.stringify({
@@ -260,7 +335,8 @@ export async function recordInteracPending(order: InternalOrder): Promise<void> 
       ],
     ),
   );
-  if (!result.rowCount) throw new Error("Interac order could not be stored");
+  // Only the worker that changed CREATED to SUBMITTED may announce this request.
+  return result.rowCount === 1;
 }
 
 export type InteracChange =
@@ -289,6 +365,10 @@ export async function mutateStoredInterac(
     );
     const order = read.rows[0]?.order_document;
     if (!order) return { ok: false, error: "Order not found.", notFound: true };
+    // Older cancelled receipts may still have a pending nested Interac status.
+    if (order.status === "CANCELLED" || order.status === "FAILED") {
+      return { ok: false, error: "This order is no longer active." };
+    }
     const next = change(order);
     if (!next.ok) return next;
     const patch: Partial<InternalOrder> = {
@@ -302,6 +382,9 @@ export async function mutateStoredInterac(
     await client.query(
       `UPDATE ppp.orders
           SET order_document = order_document || $2::jsonb,
+              idempotency_key = CASE WHEN $3 = 'cancelled'
+                                     THEN idempotency_key || ':cancelled:' || id
+                                     ELSE idempotency_key END,
               payment_status = CASE WHEN $3 = 'paid' THEN 'PAID' ELSE payment_status END,
               order_status = CASE WHEN $3 = 'paid' THEN 'ACCEPTED'
                                   WHEN $3 = 'cancelled' THEN 'CANCELLED'

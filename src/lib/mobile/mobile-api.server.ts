@@ -16,9 +16,9 @@
 import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
-  DEFAULT_BRAND_ID,
-  getBrand,
   GROUP_PHONE,
+  getBrand,
+  mobileBrandDescription,
   KITCHENS,
   PLATFORM_NAMES,
   brandPhone,
@@ -26,16 +26,18 @@ import {
   orderLinkUrl,
   type Brand,
 } from "@/config/brands";
-import { itemForClover, kitchenAddress, kitchenFactsForBrand } from "@/lib/brand/facts";
-import { brandLogo, brandMarkSvg } from "@/components/brand/brand-mark";
+import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
+import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
+import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
   DELIVERY_FEE_CENTS,
   DELIVERY_FSAS,
+  DELIVERY_LOCATION_SLUGS,
   RESTAURANT_COORDS,
   websiteDeliveryAt,
 } from "@/config/delivery";
 import { DEFAULT_TIP_PERCENT, MAX_TIP_CENTS, QUEBEC_TAX_RATES, TIP_PERCENTS } from "@/lib/pricing";
-import { canOrder, NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
+import { restaurantLocations } from "@/config/locations";
 import type { MenuItem } from "@/data/menu";
 import type { OrderError } from "@/lib/orders/errors";
 import type { InternalOrder } from "@/lib/orders/types";
@@ -58,8 +60,8 @@ function thumbOf(src: string): string {
 export interface MobileItem {
   id: string;
   categoryId: string;
-  name: { en: string; fr: string };
-  description: { en: string; fr: string };
+  name: { en: string; fr: string; es?: string };
+  description: { en: string; fr: string; es?: string };
   /** CAD dollars, as on the website menu (the server prices the order again from Clover). */
   price: number | null;
   compareAtPrice: number | null;
@@ -72,20 +74,24 @@ export interface MobileItem {
   search: string;
 }
 
-function toMobileItem(item: MenuItem, origin: string, onlineOrdering: boolean): MobileItem {
+function toMobileItem(item: MenuItem, origin: string): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
-    name: { en: item.nameEn, fr: item.nameFr },
-    description: { en: item.descriptionEn, fr: item.descriptionFr },
+    name: { en: item.nameEn, fr: item.nameFr, ...(item.nameEs ? { es: item.nameEs } : {}) },
+    description: {
+      en: item.descriptionEn,
+      fr: item.descriptionFr,
+      ...(item.descriptionEs ? { es: item.descriptionEs } : {}),
+    },
     price: item.price,
     compareAtPrice: item.compareAtPrice ?? null,
     image: abs(origin, item.image),
     thumb: abs(origin, thumbOf(item.image)),
     badges: item.badges,
-    orderable: onlineOrdering && item.isAvailable && item.price !== null && Boolean(item.cloverItemId),
+    orderable: item.isAvailable && item.price !== null && item.cloverItemId !== null,
     modifierGroups: item.modifierGroups ?? [],
-    search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
+    search: [item.nameEn, item.nameFr, item.nameEs ?? "", ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
       .toLowerCase(),
   };
@@ -93,15 +99,14 @@ function toMobileItem(item: MenuItem, origin: string, onlineOrdering: boolean): 
 
 function brandView(brand: Brand, origin: string) {
   const phone = brandPhone(brand);
-  const logo = brandLogo(brand);
   return {
     id: brand.id,
     name: brand.name,
     domain: brand.domain,
-    url: `https://${brand.domain}`,
+    url: brand.publicListingUrl ?? `https://${brand.domain}`,
     icon: brand.icon,
-    // Keep the SVG fallback for older mobile clients.
-    logo: logo ? abs(origin, logo) : null,
+    // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
+    logo: brand.id === "ppp" ? abs(origin, "/brand/ppp-pizzeria-logo.png") : null,
     markSvg: brand.id === "ppp" ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
@@ -110,7 +115,7 @@ function brandView(brand: Brand, origin: string) {
     },
     cuisine: brand.cuisine,
     hook: brand.hook,
-    description: brand.description,
+    description: mobileBrandDescription(brand),
     phone,
     heroItemIds: brand.heroItems
       .map((id) => itemForClover(id)?.id)
@@ -142,33 +147,25 @@ function brandView(brand: Brand, origin: string) {
 /** Everything the app shows: menu, restaurants, kitchens and checkout rules. Public data only. */
 export function mobileCatalog(
   origin: string,
-  flags: { locationId: string | null; onlineOrdering: boolean; interac: boolean },
+  flags: { onlineOrdering: boolean; interac: boolean },
 ) {
-  // A catalog may be browsed without checkout. Never infer a store from a payment flag.
-  const store = restaurantLocations.find((r) => r.id === flags.locationId);
-  const locationId =
-    flags.onlineOrdering &&
-    store?.id === NDG_LOCATION_ID &&
-    canOrder(store) &&
-    menuRepository.getLocation(store.id)
-      ? store.id
-      : null;
-  const onlineOrdering = locationId !== null;
+  const directory = getBrand("ppp");
   const items = menuRepository
     .getItems(null)
     .filter((i) => i.isAvailable)
-    .map((i) => toMobileItem(i, origin, locationId !== null && i.locationIds.includes(locationId)));
+    .map((i) => toMobileItem(i, origin));
   const known = new Set(items.map((i) => i.id));
-  const siteBrand = getBrand(DEFAULT_BRAND_ID);
-  const brands = DEFAULT_BRAND_ID === "ppp" ? [...BRANDS] : [siteBrand];
-  const kitchens = DEFAULT_BRAND_ID === "ppp" ? Object.values(KITCHENS) : siteBrand.kitchens.map(({ kitchen }) => kitchenFactsForBrand(siteBrand, kitchen));
   const categories = menuRepository
     .getCategories(null)
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      name: { en: c.nameEn, fr: c.nameFr },
-      description: { en: c.descriptionEn, fr: c.descriptionFr },
+      name: { en: c.nameEn, fr: c.nameFr, ...(c.nameEs ? { es: c.nameEs } : {}) },
+      description: {
+        en: c.descriptionEn,
+        fr: c.descriptionFr,
+        ...(c.descriptionEs ? { es: c.descriptionEs } : {}),
+      },
       image: abs(origin, c.image),
       sortOrder: c.sortOrder,
       count: items.filter((i) => i.categoryId === c.id).length,
@@ -179,12 +176,12 @@ export function mobileCatalog(
     const config = restaurantLocations.find((r) => r.id === l.id);
     return {
       id: l.id,
-      slug: config?.slug ?? l.slug,
+      slug: l.slug,
       kitchen: "ndg" as const,
       name: l.name,
       address: `${l.address}, ${l.city}, ${l.province} ${l.postalCode ?? ""}`.trim(),
       phone: l.phone,
-      delivery: l.id === locationId && websiteDeliveryAt(l.id),
+      delivery: websiteDeliveryAt(l.id),
       // The kitchen's map point (only NDG is mapped today); null elsewhere.
       coords: websiteDeliveryAt(l.id) ? RESTAURANT_COORDS : null,
       mapsUrl: config?.google?.directionsUrl ?? config?.google?.listingUrl ?? null,
@@ -216,18 +213,20 @@ export function mobileCatalog(
       compareAtPrice: o.compareAtPrice ?? null,
     })),
     locations,
-    kitchens: kitchens.map((k) => ({
-      id: k.id,
-      label: { en: k.labelEn, fr: k.labelFr },
-      area: k.area,
-      address: kitchenAddress(k),
-      hours: k.hours,
-    })),
-    brands: brands
+    kitchens: directoryKitchens(directory)
+      .map((id) => KITCHENS[id])
+      .map((k) => ({
+        id: k.id,
+        label: { en: k.labelEn, fr: k.labelFr },
+        area: k.area,
+        address: kitchenAddress(k),
+        hours: k.hours,
+      })),
+    brands: [...BRANDS]
       .sort((a, b) =>
         a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
       )
-      .map((b) => brandView(b, origin))
+      .map((b) => brandView(directoryBrand(directory, b), origin))
       .map((b) => ({
         ...b,
         heroItemIds: b.heroItemIds.filter((id) => known.has(id)),
@@ -235,13 +234,12 @@ export function mobileCatalog(
         rails: b.rails.map((r) => ({ ...r, itemIds: r.itemIds.filter((id) => known.has(id)) })),
       })),
     checkout: {
-      locationId,
-      onlineOrdering,
-      card: onlineOrdering,
-      interac: onlineOrdering && flags.interac,
+      onlineOrdering: flags.onlineOrdering,
+      card: flags.onlineOrdering,
+      interac: flags.onlineOrdering && flags.interac,
       deliveryFeeCents: DELIVERY_FEE_CENTS,
-      deliveryLocationSlugs: locations.filter((l) => l.delivery).map((l) => l.slug),
-      deliveryAreas: locations.some((l) => l.delivery) ? DELIVERY_FSAS : [],
+      deliveryLocationSlugs: DELIVERY_LOCATION_SLUGS,
+      deliveryAreas: DELIVERY_FSAS,
       taxRates: QUEBEC_TAX_RATES,
       tipPercents: [...TIP_PERCENTS],
       defaultTipPercent: DEFAULT_TIP_PERCENT,
@@ -318,7 +316,7 @@ export function requestOrigin(request: Request): string {
     const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
     return `${proto === "http" && !/^(localhost|127\.)/.test(host) ? "https" : proto}://${host}`;
   } catch {
-    return "https://pitalibanais.ca";
+    return "https://pppmtl.com";
   }
 }
 

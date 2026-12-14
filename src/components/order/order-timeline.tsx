@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, ChefHat, Clock, PackageCheck, ShoppingBag, XCircle } from "lucide-react";
 import type { OrderStatus } from "@/lib/orders/types";
-import { isTerminalOrderStatus } from "@/lib/orders/types";
+import type { OrderView } from "@/lib/orders/orders.functions";
+import { awaitingPayment, receiptStatus } from "@/lib/orders/receipt-status";
 import { usePPP } from "@/context/ppp-store";
 
 interface TimelineStep {
@@ -26,33 +27,44 @@ function stepIndex(status: OrderStatus): number {
 }
 
 export function OrderTimeline({
-  status,
+  order,
   compact = false,
 }: {
-  status: OrderStatus;
+  order: Pick<OrderView, "status" | "paymentStatus">;
   compact?: boolean;
 }) {
-  const { tr, t } = usePPP();
+  const { tr, t, lang } = usePPP();
+  const { status } = order;
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  if (
+    awaitingPayment(order) ||
+    order.paymentStatus === "REFUNDED" ||
+    order.paymentStatus === "FAILED"
+  ) {
+    return (
+      <p role="status" className="text-sm font-semibold">
+        {receiptStatus(order, lang)}
+      </p>
+    );
+  }
   if (status === "CANCELLED" || status === "FAILED") {
-    const Icon = status === "CANCELLED" ? XCircle : XCircle;
     return (
       <div className="flex items-center gap-3 border border-destructive/30 bg-destructive/5 p-4">
-        <Icon className="h-5 w-5 shrink-0 text-destructive" />
+        <XCircle aria-hidden className="h-5 w-5 shrink-0 text-destructive" />
         <div>
           <p className="font-display text-lg uppercase leading-none text-destructive">
             {status === "CANCELLED" ? tr("orders.cancelled") : tr("orders.failed")}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {t(
-              "This order did not reach the kitchen. Try again or call the restaurant.",
-              "Cette commande n'a pas atteint la cuisine. Réessayez ou appelez le restaurant.",
-              "Este pedido no llegó a la cocina. Inténtalo de nuevo o llama al restaurante.",
+              "Contact the restaurant if you have questions about this order.",
+              "Pour toute question sur cette commande, communiquez avec le restaurant.",
+              "Si tienes preguntas sobre este pedido, contacta al restaurante.",
             )}
           </p>
         </div>
@@ -70,7 +82,7 @@ export function OrderTimeline({
         </p>
       )}
       <ol
-        className={`relative flex ${compact ? "gap-1" : "justify-between gap-2"}`}
+        className={`relative flex flex-col sm:flex-row ${compact ? "gap-1" : "justify-between gap-2"}`}
         aria-label={tr("orders.track")}
       >
         {STEPS.map((step, i) => {
@@ -82,15 +94,14 @@ export function OrderTimeline({
           return (
             <li
               key={step.key}
-              className={`relative flex flex-1 flex-col items-center text-center ${
-                compact ? "min-w-0" : ""
-              }`}
+              className="relative flex min-w-0 flex-1 items-center gap-x-2 sm:flex-col sm:text-center"
+              aria-current={isCurrent ? "step" : undefined}
               style={{ transitionDelay: delay }}
             >
               {/* Connector line */}
               {i < STEPS.length - 1 && (
                 <span
-                  className={`absolute top-3 left-[calc(50%+1rem)] h-0.5 w-[calc(100%-2rem)] transition-colors duration-500 ${
+                  className={`absolute hidden sm:block top-3 left-[calc(50%+1rem)] h-0.5 w-[calc(100%-2rem)] transition-colors duration-500 ${
                     i < activeIndex ? "bg-primary" : "bg-border"
                   }`}
                   aria-hidden
@@ -108,22 +119,12 @@ export function OrderTimeline({
               </span>
 
               <span
-                className={`mt-2 text-[0.6rem] font-bold uppercase tracking-widest transition-colors duration-500 ${
+                className={`sm:mt-2 text-xs sm:text-[0.65rem] [overflow-wrap:anywhere] font-bold uppercase tracking-wide transition-colors duration-500 ${
                   isDone ? "text-foreground" : "text-muted-foreground"
                 }`}
               >
                 {tr(`orders.${step.key}` as "orders.received")}
               </span>
-
-              {!compact && (
-                <span
-                  className={`mt-0.5 hidden text-[0.6rem] text-muted-foreground transition-opacity duration-500 sm:block ${
-                    isCurrent ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  {isCurrent && tr("orders.estimatedReady")}
-                </span>
-              )}
             </li>
           );
         })}

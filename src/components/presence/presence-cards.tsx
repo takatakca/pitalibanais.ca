@@ -46,7 +46,6 @@ export function StandardPlatformCard({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      aria-label={`${actionLabel} — ${name}`}
       className={`presence-card group flex h-full flex-col justify-between gap-4 border border-border bg-card p-5 focus-ppp ${className}`}
     >
       <div className="flex items-start gap-3">
@@ -94,7 +93,6 @@ export function HistoricalPlatformCard({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      aria-label={`${actionLabel} — ${name}`}
       className="presence-card group flex h-full flex-col gap-3 border border-dashed border-border bg-background p-5 opacity-90 focus-ppp"
     >
       <div className="flex items-start gap-3">

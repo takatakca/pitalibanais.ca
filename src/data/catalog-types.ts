@@ -4,6 +4,7 @@ export interface ModifierChoice {
   id: string;
   labelEn: string;
   labelFr: string;
+  labelEs?: string;
   /**
    * Dollars added by this option, from Clover. `null` only when no price is
    * published for it (never invented).
@@ -16,6 +17,7 @@ export interface ModifierGroup {
   id: string;
   labelEn: string;
   labelFr: string;
+  labelEs?: string;
   required: boolean;
   /** Options to choose at least (Clover `minRequired`). Absent = 1 when required, else 0. */
   min?: number;
