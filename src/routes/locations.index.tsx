@@ -68,7 +68,11 @@ function LocationsPage() {
         />
         <section className="mt-10">
           <h2 className="font-display text-2xl uppercase leading-none">
-            {t("Shopping centres served", "Centres d'achat desservis", "Centros comerciales atendidos")}
+            {t(
+              "Shopping centres served",
+              "Centres d'achat desservis",
+              "Centros comerciales atendidos",
+            )}
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {confirmedCentres.map((c) => (
