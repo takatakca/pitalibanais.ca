@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 # This is the known shared BMBD alias resource, not a dedicated Pita application.
 SHARED_BMBD_ALIAS_RESOURCE_ID = "td7hwku7bjyfq5gb82fotapc"
-_RESOURCE_ID = re.compile(r"[A-Za-z0-9_-]{8,128}\\Z")
+_RESOURCE_ID = re.compile(r"[A-Za-z0-9_-]{8,128}\Z")
 
 
 def validate_deploy_target(env: Mapping[str, str | None]) -> None:
