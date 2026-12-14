@@ -40,6 +40,8 @@ jobs:
         run: bun run lint
       - name: Test security, order, brand and integration behavior
         run: bun run test
+      - name: Test the dedicated Pita deployment target guard (stdlib only)
+        run: python3 -m unittest discover -s scripts -p 'test_pita_deploy_guard.py' -v
       - name: Check the built Pita storefront on mobile and desktop
         shell: bash
         run: |
