@@ -19,10 +19,20 @@ jobs:
           HAS_PITA_API_TOKEN: ${{ secrets.PITALIBANAIS_COOLIFY_API_TOKEN != '' }}
           HAS_PITA_DEPLOY_WEBHOOK: ${{ secrets.PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK != '' }}
           ACTIONS_DEPLOY_ENABLED: ${{ vars.PITALIBANAIS_DEPLOY_VIA_ACTIONS == 'true' }}
+          DOMAIN_OWNER_APPROVED: ${{ vars.PITALIBANAIS_DOMAIN_OWNER_APPROVED == 'true' }}
+          DEDICATED_RESOURCE_APPROVED: ${{ vars.PITALIBANAIS_COOLIFY_RESOURCE_APPROVED == 'true' }}
+          COOLIFY_ORIGIN_PRESENT: ${{ vars.PITALIBANAIS_COOLIFY_ORIGIN != '' }}
+          COOLIFY_RESOURCE_ID_PRESENT: ${{ vars.PITALIBANAIS_COOLIFY_RESOURCE_ID != '' }}
+          RESOURCE_ID_IS_NOT_SHARED: ${{ vars.PITALIBANAIS_COOLIFY_RESOURCE_ID != 'td7hwku7bjyfq5gb82fotapc' }}
         run: |
           set -euo pipefail
-          printf 'PITALIBANAIS_COOLIFY_API_TOKEN_PRESENT=%s\n' "$HAS_PITA_API_TOKEN"
-          printf 'PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK_PRESENT=%s\n' "$HAS_PITA_DEPLOY_WEBHOOK"
-          printf 'PITALIBANAIS_DEPLOY_VIA_ACTIONS_ENABLED=%s\n' "$ACTIONS_DEPLOY_ENABLED"
-          echo "Scope: boolean GitHub Actions expression in this pull-request context."
-          echo "No checkout, tokens, URLs, deploy API calls, secrets, reset, purchase or email."
+          printf 'PITALIBANAIS_COOLIFY_API_TOKEN_PRESENT=%s\\n' "$HAS_PITA_API_TOKEN"
+          printf 'PITALIBANAIS_COOLIFY_DEPLOY_WEBHOOK_PRESENT=%s\\n' "$HAS_PITA_DEPLOY_WEBHOOK"
+          printf 'PITALIBANAIS_DEPLOY_VIA_ACTIONS_ENABLED=%s\\n' "$ACTIONS_DEPLOY_ENABLED"
+          printf 'PITALIBANAIS_DOMAIN_OWNER_APPROVED=%s\\n' "$DOMAIN_OWNER_APPROVED"
+          printf 'PITALIBANAIS_COOLIFY_RESOURCE_APPROVED=%s\\n' "$DEDICATED_RESOURCE_APPROVED"
+          printf 'PITALIBANAIS_COOLIFY_ORIGIN_PRESENT=%s\\n' "$COOLIFY_ORIGIN_PRESENT"
+          printf 'PITALIBANAIS_COOLIFY_RESOURCE_ID_PRESENT=%s\\n' "$COOLIFY_RESOURCE_ID_PRESENT"
+          printf 'PITALIBANAIS_RESOURCE_ID_IS_NOT_SHARED_BMBD=%s\\n' "$RESOURCE_ID_IS_NOT_SHARED"
+          echo "Scope: boolean GitHub Actions expressions in this pull-request context."
+          echo "No secret values, URLs, resource IDs, deploy API calls, reset, purchase or email."
