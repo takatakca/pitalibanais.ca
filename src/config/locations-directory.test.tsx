@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Route } from "@/routes/locations.index";
 import { restaurantLocations } from "@/config/locations";
+import { confirmedCentres } from "@/config/locations-72";
 
 vi.mock("@/components/layout/ppp-header", () => ({ PPPHeader: () => null }));
 vi.mock("@/components/layout/ppp-footer", () => ({ PPPFooter: () => null }));
@@ -57,7 +58,7 @@ describe("PPP location directory", () => {
       locale.index = index;
       const html = renderToStaticMarkup(<Page />);
       const cards = html.match(/<li\b.*?<\/li>/g) ?? [];
-      expect(cards).toHaveLength(restaurantLocations.length);
+      expect(cards).toHaveLength(restaurantLocations.length + confirmedCentres.length);
       expect(html).toContain(["the next day", "le lendemain", "del día siguiente"][index]);
       expect(html).not.toMatch(/open now|ouvert maintenant|abierto ahora/i);
       for (const location of restaurantLocations) {
