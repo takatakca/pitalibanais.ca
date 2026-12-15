@@ -7,6 +7,7 @@ import {
 } from "@/lib/mobile/mobile-api.server";
 import { signOrderGrant, verifyOrderGrant } from "@/lib/security/order-access.server";
 import { appReturnUrls } from "@/lib/integration/providers/clover/orders";
+import { DEFAULT_BRAND_ID } from "@/config/brands";
 
 const KEY = "k".repeat(40);
 const OTHER = "o".repeat(40);
@@ -35,8 +36,8 @@ describe("MontrealHub app catalog", () => {
     expect(ids.has("7up")).toBe(true);
   });
 
-  it("shows every brand, PPP first, with rails pointing to menu items", () => {
-    expect(catalog.brands[0]?.id).toBe("ppp");
+  it("shows every brand, default brand first, with rails pointing to menu items", () => {
+    expect(catalog.brands[0]?.id).toBe(DEFAULT_BRAND_ID);
     expect(catalog.brands.length).toBe(17);
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
