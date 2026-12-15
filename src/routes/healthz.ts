@@ -24,7 +24,7 @@ export const Route = createFileRoute("/healthz")({
         const commit = releaseCommit();
         const deep = new URL(request.url).searchParams.get("deep") === "1";
         if (!deep) {
-          return Response.json({ status: "ok", service: "pppmtl", commit }, { headers });
+          return Response.json({ status: "ok", service: "pitalibanais", commit }, { headers });
         }
 
         const { productionDatabaseReadiness } =
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/healthz")({
         return Response.json(
           {
             status,
-            service: "pppmtl",
+            service: "pitalibanais",
             commit,
             deep: true,
             database,

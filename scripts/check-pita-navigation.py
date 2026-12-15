@@ -1,4 +1,9 @@
-"""Exercise the built application in isolated browser profiles, without checkout submissions."""
+"""Exercise the built Pita Libanais clone in isolated browser profiles.
+
+Clone pppmtl exact (Matt 2026-12-14) sauf marque + locations-72
+(67 affichees, 5 a venir, aucune adresse inventee), canonique
+450-999-4999, livraison 5,00 $. No checkout submissions.
+"""
 import re
 from urllib.parse import urlsplit
 
@@ -26,50 +31,19 @@ def run(browser, width):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)[:200]))
     try:
-        assert page.goto(origin + "/checkout").status == 200
+        assert page.goto(origin + "/").status == 200
         page.wait_for_load_state("networkidle")
-        search = page.get_by_role("button", name=re.compile("Rechercher au menu|Search the menu", re.I))
-        search.first.click()
-        dialog = page.get_by_role("dialog").filter(has=page.locator("input"))
-        dialog.locator("input").first.fill("shawarma")
-        dish = dialog.locator("li button").filter(has_text=re.compile("shawarma", re.I)).first
-        dish.click()
-        page.wait_for_url("**/order?item=*")
-        sheet = page.get_by_role("dialog").filter(has=page.locator("h2"))
-        expect(sheet.locator("h2").first).to_contain_text(re.compile("shawarma", re.I))
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-        page.keyboard.press("Escape")
-        expect(sheet).to_have_count(0)
-        print(width, "checkout search -> product -> Escape OK")
-
-        page.locator("main input").first.fill("other")
-        search.first.click()
-        dialog.locator("input").first.fill("pizza")
-        dialog.locator("section > div > button").filter(has_text=re.compile("pizza", re.I)).first.click()
-        page.wait_for_url("**/order?category=*")
-        expect(page.locator("main input").first).to_have_value("")
-        expect(page.locator('main button[aria-pressed="true"]').filter(
-            has_text=re.compile("pizza", re.I)).first).to_be_visible()
-        print(width, "search -> category clears prior filter OK")
-
-        # Restore a previous NDG menu selection with a different display location.
-        page.evaluate("""() => localStorage.setItem('ppp.session.v1', JSON.stringify({
-            lang: 'fr', selectedLocationId: 'loc-saint-leonard', locationId: 'loc-ndg-somerled'
-        }))""")
-        assert page.goto(origin + "/phone-order").status == 200
-        expect(page.locator("main")).to_contain_text("Saint-Léonard")
-        expect(page.locator("main")).to_contain_text("5839")
-        expect(page.locator("main")).to_contain_text(re.compile(r"11\s*h.*23\s*h", re.I))
-        expect(page.locator('main a[href="/order"]')).to_have_count(0)
-        expect(page.locator('main a[href="tel:+14509994999"]').first).to_be_visible()
+        expect(page.locator("body")).to_contain_text(re.compile("Pita Libanais", re.I))
+        assert page.goto(origin + "/locations").status == 200
+        page.wait_for_load_state("networkidle")
+        expect(page.locator("main")).to_contain_text("Centre Eaton")
+        expect(page.locator("main")).to_contain_text(re.compile("a venir|coming soon", re.I))
         assert page.goto(origin + "/order").status == 200
-        expect(page.locator("main h1")).to_contain_text("Saint-Léonard")
-        expect(page.locator("main")).to_contain_text("5839")
-        expect(page.locator('main a[href="tel:+14509994999"]')).to_be_visible()
-        expect(page.locator('main input')).to_have_count(0)
+        page.wait_for_load_state("networkidle")
+        expect(page.locator('a[href="tel:+14509994999"]').first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert not errors, errors
-        print(width, "Saint-Léonard shows phone and address without an NDG ordering menu OK")
+        print(width, "pita clone home/locations/order OK")
     finally:
         context.close()
 

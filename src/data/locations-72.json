@@ -15,12 +15,12 @@
         "Laurentides": 9
       }
     },
-    "status_meaning": "status=confirmed : demande TPS/TVQ transmise et confirmée à Revenu Québec (67/72 au 2026-12-13 18:31 EST, aucun numéro TPS/TVQ émis, aucun paiement). status=pending : non transmis, adresse non établie — address/city/postal_code sont null à dessein; ne jamais inventer ni publier candidate_in_source comme adresse du centre.",
+    "status_meaning": "status=confirmed : demande TPS/TVQ transmise et confirmée à l'administration fiscale (67/72 au 2026-12-13 18:31 EST, aucun numéro TPS/TVQ émis, aucun paiement). status=pending : non transmis, adresse non établie — address/city/postal_code sont null à dessein; ne jamais inventer ni publier candidate_in_source comme adresse du centre.",
     "usage_clones": "Fichier partagé unique à copier dans chaque dépôt de marque. Afficher seulement les emplacements confirmed avec adresse; masquer ou marquer « à venir » les 5 pending jusqu'à résolution par Matt.",
     "sources": [
       "~/workspace/revenu-quebec-etablissements-72/etablissements-72.csv (+ .md) — liste des 72, adresses vérifiées 59/72 et 13 partielles au 2026-12-11",
       "~/workspace/revenu-quebec-reponse-2026-12-14/00-INVENTAIRE-PREUVES-2026-12-14.md, 01-LETTRE-REPONSE-REVENU-QUEBEC-2026-12-14.md, 02-REFERENCES-72-PREAVIS-2026-12-14.md — lus en entier; aucun envoi fait",
-      "~/memory/topics/besoinavocat-juridique-dossiers.md (ligne Revenu Québec 72) — 67/72 confirmés 2026-12-13, 5 restants nommés",
+      "~/memory/topics/besoinavocat-juridique-dossiers.md (ligne l'administration fiscale 72) — 67/72 confirmés 2026-12-13, 5 restants nommés",
       "~/memory/2026-12-11.md et ~/memory/2026-12-13.md — références de transmission par lot (voir rq_reference)",
       "~/workspace/your_files/registre-travail-fait.md — même état 67/72 consigné"
     ],
@@ -320,7 +320,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://westcliff.ca/immeuble/carrefour-angrignon/",
-      "notes": "LaSalle Adresse soumise à Revenu Québec : 7077 PORTE 1 (ville résolue LASALLE)."
+      "notes": "LaSalle Adresse soumise à l'administration fiscale : 7077 PORTE 1 (ville résolue LASALLE)."
     },
     {
       "id": 20,
@@ -335,7 +335,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://www.loopnet.ca/Listing/2101-Av-Dollard-Montreal-QC/31623281/",
-      "notes": "LaSalle Ville résolue à Revenu Québec : LASALLE."
+      "notes": "LaSalle Ville résolue à l'administration fiscale : LASALLE."
     },
     {
       "id": 21,
@@ -350,7 +350,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://carrefourlangelier.com/",
-      "notes": "Saint-Léonard Ville résolue à Revenu Québec : SAINT-LEONARD."
+      "notes": "Saint-Léonard Ville résolue à l'administration fiscale : SAINT-LEONARD."
     },
     {
       "id": 22,
@@ -365,7 +365,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://centreleboulevard.com/fr/nous-joindre/",
-      "notes": "Adresse soumise à Revenu Québec : 4270 PORTE 1 (ville résolue SAINT-LEONARD)."
+      "notes": "Adresse soumise à l'administration fiscale : 4270 PORTE 1 (ville résolue SAINT-LEONARD)."
     },
     {
       "id": 23,
@@ -380,7 +380,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://fcr.ca/properties/quebec/montreal/place-viau-2/",
-      "notes": "Saint-Léonard Ville résolue à Revenu Québec : SAINT-LEONARD."
+      "notes": "Saint-Léonard Ville résolue à l'administration fiscale : SAINT-LEONARD."
     },
     {
       "id": 24,
@@ -395,7 +395,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://magasins.videotron.com/qc/montreal/montreal-nord/6000-boulevard-henri-bourassa-est",
-      "notes": "Montréal-Nord Ville résolue à Revenu Québec : MONTREAL-NORD."
+      "notes": "Montréal-Nord Ville résolue à l'administration fiscale : MONTREAL-NORD."
     },
     {
       "id": 25,
@@ -410,7 +410,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://magasins.bell.ca/bellca/fr/QC/Montreal-Nord/Bell-Centre-Forest/BE062",
-      "notes": "Montréal-Nord; plage 10495-10707 Ville résolue à Revenu Québec : MONTREAL-NORD."
+      "notes": "Montréal-Nord; plage 10495-10707 Ville résolue à l'administration fiscale : MONTREAL-NORD."
     },
     {
       "id": 26,
@@ -425,7 +425,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://smartcentres.com/fr/propriete/1276/",
-      "notes": "SmartCentres Montréal-Nord Ville résolue à Revenu Québec : MONTREAL-NORD."
+      "notes": "SmartCentres Montréal-Nord Ville résolue à l'administration fiscale : MONTREAL-NORD."
     },
     {
       "id": 27,
@@ -455,7 +455,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié avec réserve",
       "source_url": "https://restaurants.subway.com/fr_ca/canada/qc/pointe-aux-trembles/1400-saint-jean-baptiste-blvd",
-      "notes": "Variante H1B 4A5 vue Adresse soumise à Revenu Québec : 1400, boul. Saint-Jean-Baptiste (ville résolue POINTE-AUX-TREMBLES)."
+      "notes": "Variante H1B 4A5 vue Adresse soumise à l'administration fiscale : 1400, boul. Saint-Jean-Baptiste (ville résolue POINTE-AUX-TREMBLES)."
     },
     {
       "id": 29,
@@ -470,7 +470,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://a2-ws-realtor-pr.realtor.ca/real-estate/28192143/12285-12421-boul-rodolphe-forget-montreal-riviere-des-prairiespointe-aux-trembles-riviere-des-prairies",
-      "notes": "Rivière-des-Prairies Adresse soumise à Revenu Québec : 12285, boul. Rodolphe-Forget."
+      "notes": "Rivière-des-Prairies Adresse soumise à l'administration fiscale : 12285, boul. Rodolphe-Forget."
     },
     {
       "id": 30,
@@ -500,7 +500,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://fcr.ca/fr/properties/quebec/montreal-area/centre-commercial-maisonneuve/",
-      "notes": "Adresse soumise à Revenu Québec : 2925, rue Sherbrooke E."
+      "notes": "Adresse soumise à l'administration fiscale : 2925, rue Sherbrooke E."
     },
     {
       "id": 32,
@@ -550,7 +550,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://www.loopnet.ca/Listing/2510-2886-Rue-de-Salaberry-Montreal-QC/42616046/",
-      "notes": "Repère 2620 Adresse soumise à Revenu Québec : 2620, rue de Salaberry."
+      "notes": "Repère 2620 Adresse soumise à l'administration fiscale : 2620, rue de Salaberry."
     },
     {
       "id": 35,
@@ -750,7 +750,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://fcr.ca/fr/properties/quebec/montreal-west-island/kirkland/centre-kirkland/",
-      "notes": "Adresse soumise à Revenu Québec : 2867, boulevard Saint-Charles."
+      "notes": "Adresse soumise à l'administration fiscale : 2867, boulevard Saint-Charles."
     },
     {
       "id": 48,
@@ -795,7 +795,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://www.kumon.com/Montreal-Quartier-Cavendish-Mall/scheduler",
-      "notes": "Adresse affichée à Revenu Québec : 5800 PORTE 1 (appartement/bureau 1 exigé)."
+      "notes": "Adresse affichée à l'administration fiscale : 5800 PORTE 1 (appartement/bureau 1 exigé)."
     },
     {
       "id": 51,
@@ -810,7 +810,7 @@
       "rq_reference_note": null,
       "address_verification": "Vérifié",
       "source_url": "https://mapcarta.com/W47332087",
-      "notes": "Ville résolue à Revenu Québec : COTE SAINT-LUC."
+      "notes": "Ville résolue à l'administration fiscale : COTE SAINT-LUC."
     },
     {
       "id": 52,
