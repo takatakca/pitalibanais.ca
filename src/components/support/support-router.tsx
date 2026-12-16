@@ -49,6 +49,12 @@ const marketplaceById: Record<string, (typeof orderingChannels)[number] | undefi
   skip: orderingChannels.find((c) => c.id === "skip"),
 };
 
+/** A marketplace is offered as an order source only when the brand has a configured channel for it. */
+const AVAILABLE_CHANNELS = CHANNELS.filter(
+  (c) =>
+    (c.id !== "uber_eats" && c.id !== "doordash" && c.id !== "skip") || !!marketplaceById[c.id],
+);
+
 type Issue =
   | "missing_item"
   | "wrong_order"
@@ -182,7 +188,7 @@ export function SupportRouter() {
       {/* Step 1 — order channel */}
       {channel === null && (
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {CHANNELS.map((c) => {
+          {AVAILABLE_CHANNELS.map((c) => {
             const Icon = c.icon;
             return (
               <button

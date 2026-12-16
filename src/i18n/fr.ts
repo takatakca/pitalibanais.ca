@@ -143,7 +143,7 @@ export const fr: DeepPartial<Dictionary> = {
     notes: "Notes",
     noOrders: "Aucune commande",
     noOrdersBody:
-      "Vos commandes Pita Libanais Direct apparaîtront ici dès l'ouverture de la commande en ligne. D'ici là, commandez par téléphone ou via Uber Eats, DoorDash et Skip.",
+      "Vos commandes Pita Libanais Direct apparaîtront ici dès l'ouverture de la commande en ligne. D'ici là, commandez par téléphone.",
     startOrder: "Commencer une commande",
     notFound: "Nous n'avons pas trouvé cette commande.",
     lookupHint:

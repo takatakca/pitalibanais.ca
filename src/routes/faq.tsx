@@ -17,7 +17,7 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Pita Libanais.",
+          "Answers about ordering, pickup, delivery, accounts, rewards, gift cards, locations and careers at Pita Libanais.",
       },
       { property: "og:title", content: "Pita Libanais FAQ" },
       {

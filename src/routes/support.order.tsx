@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, Receipt, Search } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
+import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 
@@ -160,13 +161,15 @@ function OrderSupportPage() {
               {store.phone.display}
             </a>
           )}
-          <p className="mt-3 text-xs text-muted-foreground">
-            {t(
-              "Ordered on Uber Eats, DoorDash or SkipTheDishes? Those orders are tracked in that app.",
-              "Commandé sur Uber Eats, DoorDash ou SkipTheDishes? Ces commandes se suivent dans l'application utilisée.",
-              "¿Pidió por Uber Eats, DoorDash o SkipTheDishes? Esos pedidos se siguen en esa aplicación.",
-            )}
-          </p>
+          {orderingChannels.length > 0 && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t(
+                "Ordered on Uber Eats, DoorDash or SkipTheDishes? Those orders are tracked in that app.",
+                "Commandé sur Uber Eats, DoorDash ou SkipTheDishes? Ces commandes se suivent dans l'application utilisée.",
+                "¿Pidió por Uber Eats, DoorDash o SkipTheDishes? Esos pedidos se siguen en esa aplicación.",
+              )}
+            </p>
+          )}
           <Link to="/support" className="mt-3 inline-block text-sm underline">
             {t("Other help topics", "Autres sujets d'aide", "Otros temas de ayuda")}
           </Link>

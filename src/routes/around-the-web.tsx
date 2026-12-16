@@ -28,7 +28,7 @@ export const Route = createFileRoute("/around-the-web")({
       {
         name: "description",
         content:
-          "Every place Pita Libanais shows up online: Google, review platforms, directories, social accounts, and delivery marketplaces.",
+          "Where to find Pita Libanais online: its website, its address and its confirmed listings.",
       },
       { property: "og:title", content: "Talking About Pita Libanais — Around the Web" },
       {

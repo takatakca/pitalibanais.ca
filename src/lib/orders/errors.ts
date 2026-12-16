@@ -80,9 +80,9 @@ const MESSAGES: Record<OrderErrorCode, Message> = {
     es: "La transferencia Interac no está disponible ahora. Paga con tarjeta.",
   },
   outside_delivery_area: {
-    en: "We don't deliver to this address yet. Choose pickup, or order delivery on Uber Eats, DoorDash or Skip.",
-    fr: "Nous ne livrons pas encore à cette adresse. Choisissez la cueillette, ou commandez la livraison sur Uber Eats, DoorDash ou Skip.",
-    es: "Aún no entregamos en esta dirección. Elige recoger, o pide entrega en Uber Eats, DoorDash o Skip.",
+    en: "We don't deliver to this address yet. Choose pickup, or call the restaurant.",
+    fr: "Nous ne livrons pas encore à cette adresse. Choisissez la cueillette ou appelez le restaurant.",
+    es: "Aún no entregamos en esta dirección. Elige recoger o llama al restaurante.",
   },
   unsupported_order_type: {
     en: "That way of ordering is not open yet. Choose pickup or delivery.",

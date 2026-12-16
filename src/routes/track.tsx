@@ -30,7 +30,7 @@ export const Route = createFileRoute("/track")({
       {
         name: "description",
         content:
-          "Find out where to track a Pita Libanais order — Pita Libanais Direct, phone orders, Uber Eats, DoorDash or Skip the Dishes.",
+          "Find out where to track a Pita Libanais order — Pita Libanais Direct or phone orders.",
       },
       { property: "og:title", content: "Track your Pita Libanais order" },
       {

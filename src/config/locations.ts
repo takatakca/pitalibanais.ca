@@ -140,7 +140,8 @@ export const restaurantLocations: RestaurantLocation[] = [
       directPhone: pppBusiness.phone.e164,
       directPhoneDisplay: pppBusiness.phone.display,
       email: null,
-      marketplaceNote: true,
+      // No marketplace channel is confirmed for this brand yet (see external-presence.ts).
+      marketplaceNote: false,
     },
     menuScope: "verified",
     seo: {

@@ -6,6 +6,7 @@ import { CallbackSheet } from "@/components/support/callback-sheet";
 import { SupportRouter } from "@/components/support/support-router";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
+import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/support/")({
@@ -15,13 +16,12 @@ export const Route = createFileRoute("/support/")({
       {
         name: "description",
         content:
-          "Get help with a Pita Libanais order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
+          "Get help with a Pita Libanais order — routed to the right place whether you ordered directly or by phone.",
       },
       { property: "og:title", content: "Pita Libanais Support" },
       {
         property: "og:description",
-        content:
-          "Order help, routed intelligently — Pita Libanais Direct, phone or marketplace orders.",
+        content: "Order help, routed to the right place — Pita Libanais Direct or phone orders.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,10 +51,15 @@ function SupportIndexPage() {
             <span className="text-flame">{t("help?", "vous aider?")}</span>
           </h1>
           <p className="mt-3 max-w-lg text-sm text-muted-foreground">
-            {t(
-              "Tell us where you ordered and what happened. We'll route you to Pita Libanais directly or straight to the marketplace that owns your order — never a guess.",
-              "Dites-nous où vous avez commandé et ce qui s'est passé. Nous vous dirigerons vers Pita Libanais directement ou vers la plateforme responsable de votre commande — jamais une supposition.",
-            )}
+            {orderingChannels.length > 0
+              ? t(
+                  "Tell us where you ordered and what happened. We'll route you to Pita Libanais directly or straight to the marketplace that owns your order — never a guess.",
+                  "Dites-nous où vous avez commandé et ce qui s'est passé. Nous vous dirigerons vers Pita Libanais directement ou vers la plateforme responsable de votre commande — jamais une supposition.",
+                )
+              : t(
+                  "Tell us how you ordered and what happened. We'll route you to the right place at Pita Libanais — never a guess.",
+                  "Dites-nous comment vous avez commandé et ce qui s'est passé. Nous vous dirigerons au bon endroit chez Pita Libanais — jamais une supposition.",
+                )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
@@ -114,17 +119,19 @@ function SupportIndexPage() {
                 )}
               </p>
             </div>
-            <div className="border border-border bg-background p-4">
-              <p className="font-display text-sm uppercase leading-tight">
-                {t("The marketplace handles", "La plateforme s'occupe de")}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {t(
-                  "Order tracking, courier issues, cancellations and refunds for anything ordered on Uber Eats, DoorDash or SkipTheDishes.",
-                  "Le suivi de commande, les problèmes de livreur, les annulations et les remboursements pour tout ce qui est commandé sur Uber Eats, DoorDash ou SkipTheDishes.",
-                )}
-              </p>
-            </div>
+            {orderingChannels.length > 0 && (
+              <div className="border border-border bg-background p-4">
+                <p className="font-display text-sm uppercase leading-tight">
+                  {t("The marketplace handles", "La plateforme s'occupe de")}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {t(
+                    "Order tracking, courier issues, cancellations and refunds for anything ordered on Uber Eats, DoorDash or SkipTheDishes.",
+                    "Le suivi de commande, les problèmes de livreur, les annulations et les remboursements pour tout ce qui est commandé sur Uber Eats, DoorDash ou SkipTheDishes.",
+                  )}
+                </p>
+              </div>
+            )}
           </div>
           <Link
             to="/contact"

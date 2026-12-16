@@ -21,7 +21,7 @@ export const Route = createFileRoute("/connect")({
       {
         name: "description",
         content:
-          "Order Pita Libanais in NDG direct, or on Uber Eats, DoorDash and Skip. Follow Pita Libanais on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Order Pita Libanais direct in Notre-Dame-de-Grâce, and find the address, phone number and directions.",
       },
       { property: "og:title", content: "Find Pita Libanais Online" },
       {
@@ -40,6 +40,13 @@ export const Route = createFileRoute("/connect")({
 function ConnectPage() {
   const { t } = usePPP();
   const { googleProfile, address, phone } = pppBusiness;
+  // Only show review data that is confirmed (never "null"), and only directory links that exist.
+  const hasRating = googleProfile.rating != null && googleProfile.reviewCount != null;
+  const discoveryLinks = [
+    { name: "Google", href: externalPresence.discovery.google },
+    { name: "Birdeye", href: externalPresence.discovery.birdeye },
+    { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
+  ].filter((d): d is { name: string; href: string } => !!d.href);
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -51,8 +58,8 @@ function ConnectPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order Pita Libanais in Notre-Dame-de-Grâce for pickup or delivery — direct with Pita Libanais, or on Uber Eats, DoorDash and Skip.",
-            "Commandez Pita Libanais à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec Pita Libanais, ou sur Uber Eats, DoorDash et Skip.",
+            "Order Pita Libanais in Notre-Dame-de-Grâce for pickup or delivery, direct with Pita Libanais.",
+            "Commandez Pita Libanais à Notre-Dame-de-Grâce pour cueillette ou livraison, directement avec Pita Libanais.",
           )}
         </p>
 
@@ -92,65 +99,71 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <h2 className="font-display text-3xl uppercase leading-none">{t("Social", "Réseaux")}</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {pppSocials.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit Pita Libanais on ${s.name}`}
-                  className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
-                >
-                  <s.Icon className="h-5 w-5 text-primary" />
-                  <span className="font-display text-lg uppercase leading-none">{s.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {pppSocials.length > 0 && (
+          <section className="mt-8">
+            <h2 className="font-display text-3xl uppercase leading-none">
+              {t("Social", "Réseaux")}
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {pppSocials.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackSocialLink(s.id)}
+                    aria-label={`Visit Pita Libanais on ${s.name}`}
+                    className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
+                  >
+                    <s.Icon className="h-5 w-5 text-primary" />
+                    <span className="font-display text-lg uppercase leading-none">{s.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-8 grid gap-2 lg:grid-cols-2">
-          <div className="border border-border bg-card p-5">
-            <h2 className="font-display text-3xl uppercase leading-none">
-              {t("Reviews & discovery", "Avis et répertoires")}
-            </h2>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <Star className="h-4 w-4 fill-accent text-accent" />
-              {googleProfile.rating?.toFixed(1)} ·{" "}
-              {t(
-                `${googleProfile.reviewCount} Google reviews`,
-                `${googleProfile.reviewCount} avis Google`,
+          {(hasRating || discoveryLinks.length > 0) && (
+            <div className="border border-border bg-card p-5">
+              <h2 className="font-display text-3xl uppercase leading-none">
+                {t("Reviews & discovery", "Avis et répertoires")}
+              </h2>
+              {hasRating && (
+                <p className="mt-2 flex items-center gap-2 text-sm">
+                  <Star className="h-4 w-4 fill-accent text-accent" />
+                  {googleProfile.rating?.toFixed(1)} ·{" "}
+                  {t(
+                    `${googleProfile.reviewCount} Google reviews`,
+                    `${googleProfile.reviewCount} avis Google`,
+                  )}
+                  {googleProfile.lastSyncedAt && (
+                    <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                      {t("synced", "màj")} {googleProfile.lastSyncedAt}
+                    </span>
+                  )}
+                </p>
               )}
-              <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                {t("synced", "màj")} {googleProfile.lastSyncedAt}
-              </span>
-            </p>
-            <ul className="mt-4 grid gap-2">
-              {[
-                { name: "Google", href: externalPresence.discovery.google },
-                { name: "Birdeye", href: externalPresence.discovery.birdeye },
-                { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
-              ]
-                .filter((d): d is { name: string; href: string } => !!d.href)
-                .map((d) => (
-                  <li key={d.name}>
-                    <a
-                      href={d.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
-                    >
-                      {d.name}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </div>
+              {discoveryLinks.length > 0 && (
+                <ul className="mt-4 grid gap-2">
+                  {discoveryLinks.map((d) => (
+                    <li key={d.name}>
+                      <a
+                        href={d.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
+                      >
+                        {d.name}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           <div className="border border-border bg-card p-5">
             <h2 className="font-display text-3xl uppercase leading-none">

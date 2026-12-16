@@ -140,7 +140,7 @@ export const en = {
     notes: "Notes",
     noOrders: "No orders yet",
     noOrdersBody:
-      "Your Pita Libanais Direct orders will appear here as soon as online ordering opens. Until then, you can still order by phone or through Uber Eats, DoorDash and Skip.",
+      "Your Pita Libanais Direct orders will appear here as soon as online ordering opens. Until then, you can still order by phone.",
     startOrder: "Start an order",
     notFound: "We could not find that order.",
     lookupHint: "Enter the phone number used for the order and your order number.",

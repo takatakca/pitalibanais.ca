@@ -30,7 +30,7 @@ export const Route = createFileRoute("/help")({
       {
         name: "description",
         content:
-          "Get help with a Pita Libanais order, delivery on Uber Eats, DoorDash or Skip, your Pita Libanais account, and questions about the menu, hours and locations.",
+          "Get help with a Pita Libanais order, your Pita Libanais account, and questions about the menu, hours and locations.",
       },
       { property: "og:title", content: "Pita Libanais Help Centre" },
       {
