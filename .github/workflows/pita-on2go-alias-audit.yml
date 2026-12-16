@@ -1,0 +1,22 @@
+name: Pita Libanais ON2GO alias read-only audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/pita-on2go-alias-audit.yml"
+      - "scripts/check-pita-alias.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-get-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser driver for the runner Chrome
+        run: python3 -m pip install --quiet playwright==1.51.0
+      - name: Read Pita ON2GO alias without forms, redirects, payments or external hosts
+        run: python3 -u scripts/check-pita-alias.py

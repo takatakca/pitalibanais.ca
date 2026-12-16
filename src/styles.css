@@ -1,0 +1,969 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --motion-fast: 140ms;
+  --motion-normal: 260ms;
+  --motion-slow: 460ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.19 0.008 20);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.19 0.008 20);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.55 0.235 28);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.24 0.01 20);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.24 0.01 20);
+  --muted-foreground: oklch(0.72 0.01 20);
+  --accent: oklch(0.82 0.17 85);
+  --accent-foreground: oklch(0.16 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.3 0.01 20);
+  --input: oklch(0.3 0.01 20);
+  --ring: oklch(0.55 0.235 28);
+  --surface: oklch(0.98 0 0);
+  --surface-foreground: oklch(0.16 0 0);
+  --gradient-hero: linear-gradient(
+    to bottom,
+    oklch(0.145 0 0 / 0.85) 0%,
+    oklch(0.145 0 0 / 0.35) 45%,
+    oklch(0.145 0 0 / 0.95) 100%
+  );
+  --gradient-flame: linear-gradient(100deg, oklch(0.55 0.235 28), oklch(0.68 0.2 45));
+  --shadow-glow:
+    0 0 0 1px oklch(0.55 0.235 28 / 0.35), 0 18px 50px -18px oklch(0.55 0.235 28 / 0.6);
+  --shadow-card: 0 24px 60px -30px oklch(0 0 0 / 0.8);
+  --font-display: "Anton", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@utility clip-hero {
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+}
+
+@utility text-flame {
+  background: var(--gradient-flame);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) + 12px);
+}
+
+@utility focus-ppp {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+@utility edge-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 24px,
+    black calc(100% - 24px),
+    transparent 100%
+  );
+}
+
+@keyframes ppp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  animation: ppp-marquee 32s linear infinite;
+}
+
+@keyframes ppp-kenburns {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate3d(-2%, -1.5%, 0);
+  }
+}
+
+@utility ken-burns {
+  animation: ppp-kenburns 22s ease-in-out infinite alternate;
+}
+
+@keyframes ppp-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility promo-in {
+  animation: ppp-slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ppp-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.55 0.235 28 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px oklch(0.55 0.235 28 / 0);
+  }
+}
+
+@utility cta-glow {
+  animation: ppp-glow 2.8s ease-out infinite;
+}
+
+/* Editorial food composition: subtle lift on pointer devices only. */
+@utility food-pop {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .food-pop:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px -18px oklch(0 0 0 / 0.7);
+    z-index: 2;
+  }
+}
+
+/* Franchise / careers campaign panels: red edge wipes in on hover. */
+.campaign-edge {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campaign-panel:hover .campaign-edge,
+.campaign-panel:focus-visible .campaign-edge {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .ken-burns,
+  .cta-glow {
+    animation: none !important;
+  }
+  .food-pop,
+  .campaign-edge,
+  .campaign-panel img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes ppp-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.55 0.235 28 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 22px oklch(0.55 0.235 28 / 0);
+  }
+}
+
+@utility listening-ring {
+  animation: ppp-pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes ppp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise-in {
+  animation: ppp-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility press-tap {
+  transition:
+    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ---------- Motion system 4.0 ---------- */
+
+@keyframes ppp-zoom-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility zoom-reveal {
+  animation: ppp-zoom-reveal var(--motion-slow) var(--ease-out) both;
+}
+
+@keyframes ppp-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility sheet-up {
+  animation: ppp-sheet-up 300ms var(--ease-out) both;
+}
+
+@keyframes ppp-dim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility dim-in {
+  animation: ppp-dim-in 180ms linear both;
+}
+
+@keyframes ppp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-6deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+@utility sale-pop {
+  animation: ppp-pop 420ms var(--ease-spring) both;
+}
+
+@keyframes ppp-price-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility price-in {
+  animation: ppp-price-in 320ms var(--ease-spring) both;
+}
+
+@keyframes ppp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@utility hero-float {
+  animation: ppp-float 9s ease-in-out infinite;
+}
+
+@utility hero-float-slow {
+  animation: ppp-float 13s ease-in-out infinite reverse;
+}
+
+/* App preview device — gentle float + screen crossfade. */
+@keyframes ppp-phone-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(-0.6deg);
+  }
+}
+
+@utility phone-float {
+  animation: ppp-phone-float 7s ease-in-out infinite;
+}
+
+@keyframes ppp-screen-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility screen-in {
+  animation: ppp-screen-in 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-float,
+  .screen-in {
+    animation: none;
+  }
+}
+
+/* Food imagery motion — hover lift, tap compress. */
+@utility food-motion {
+  & img {
+    transition: transform var(--motion-slow) var(--ease-out);
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+@utility angle-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 92%);
+}
+
+/* ---------- Motion system 6.0 — customer-visible movement ---------- */
+
+/* Ambient product drift (hero layers). Tiny ranges only: 3–8px. */
+@keyframes ppp-drift-x {
+  0%,
+  100% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@keyframes ppp-drift-y {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@utility drift-x {
+  animation: ppp-drift-x 14s ease-in-out infinite;
+}
+
+@utility drift-y {
+  animation: ppp-drift-y 9s ease-in-out infinite;
+}
+
+@utility drift-y-rev {
+  animation: ppp-drift-y 11s ease-in-out infinite reverse;
+}
+
+/* Scroll reveal — driven by IntersectionObserver adding .is-revealed */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms var(--ease-out),
+    transform 520ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-clip.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Headline masked line rise — campaign headlines only */
+@keyframes ppp-line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility line-rise {
+  animation: ppp-line-rise 560ms var(--ease-out) both;
+}
+
+/* Voice waveform bars */
+@keyframes ppp-wave {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@utility wave-bar {
+  transform-origin: center;
+  animation: ppp-wave 900ms ease-in-out infinite;
+}
+
+/* Sheets */
+@keyframes ppp-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility slide-in-right-panel {
+  animation: ppp-slide-right 300ms var(--ease-out) both;
+}
+
+/* Restaurant red light — very low opacity ambient wash */
+@keyframes ppp-redlight {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+}
+
+@utility red-light {
+  background: radial-gradient(
+    closest-side,
+    oklch(0.55 0.235 28 / 0.5),
+    oklch(0.55 0.235 28 / 0) 72%
+  );
+  filter: blur(28px);
+  animation: ppp-redlight 16s ease-in-out infinite;
+}
+
+/* Grain / atmospheric layer for dark areas */
+@utility night-grain {
+  background-image:
+    radial-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
+    radial-gradient(oklch(1 0 0 / 0.025) 1px, transparent 1px);
+  background-size:
+    4px 4px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 3px;
+}
+
+/* Ticker pause on hover */
+.ticker:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Primary CTA motion */
+@utility cta-motion {
+  transition:
+    filter 200ms var(--ease-out),
+    transform 120ms var(--ease-out);
+
+  & .cta-arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Product card hover lift */
+@utility card-lift {
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px oklch(0 0 0 / 0.9);
+  }
+}
+
+/* Cart badge bump */
+@keyframes ppp-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility bump {
+  animation: ppp-bump 420ms var(--ease-spring);
+}
+
+/* Snap rail */
+.snap-rail {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-rail > * {
+  scroll-snap-align: start;
+}
+
+/* Angled section cut */
+@utility angle-cut-top {
+  clip-path: polygon(0 3.5%, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-x,
+  .drift-y,
+  .drift-y-rev,
+  .hero-float,
+  .hero-float-slow,
+  .red-light,
+  .wave-bar,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal-clip {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Masked rise driven by the parent .reveal (clip-path on the observed node
+   collapses its intersection rect, so the mask lives on a child instead). */
+.clip-rise {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed .clip-rise {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-rise {
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* External-presence cards: quiet by default, deliberate on hover. */
+.presence-card {
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .presence-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+
+  .presence-card:hover .presence-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.presence-card:active {
+  transform: scale(0.985);
+}
+
+.presence-arrow {
+  transition: transform 220ms var(--ease-out);
+}
+
+/* Platform chips drifting into place around the hero visual. */
+.chip-in {
+  animation: chip-in 620ms var(--ease-out) both;
+  animation-delay: var(--chip-delay, 0ms);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-card,
+  .presence-arrow {
+    transition: none !important;
+  }
+
+  .presence-card:hover,
+  .presence-card:active {
+    transform: none !important;
+  }
+
+  .chip-in {
+    animation: none !important;
+  }
+}
+
+/* ---------- Welcome panel (acquisition) motion ---------- */
+
+@keyframes ppp-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-in {
+  animation: ppp-panel-in 420ms var(--ease-out) both;
+}
+
+@keyframes ppp-image-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-in {
+  animation: ppp-image-in 900ms var(--ease-out) both;
+}
+
+/* Content stagger: children fade up in sequence. */
+.stagger > * {
+  animation: ppp-rise 460ms var(--ease-out) both;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 110ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 260ms;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 310ms;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 360ms;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 410ms;
+}
+
+/* Step swap inside the welcome panel. */
+@keyframes ppp-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.step-in {
+  animation: ppp-step-in 320ms var(--ease-out) both;
+}
+
+/* Premium action button: quiet lift, honest press. */
+.lift-btn {
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lift-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -16px oklch(0 0 0 / 0.85);
+  }
+}
+
+.lift-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in,
+  .image-in,
+  .step-in,
+  .stagger > * {
+    animation: none !important;
+  }
+  .lift-btn {
+    transition: none !important;
+  }
+}
+
+/* Language change cross-fade — copy settles softly, layout never jumps. */
+@keyframes ppp-lang-swap {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lang-swap body {
+  animation: ppp-lang-swap 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-swap body {
+    animation: none;
+  }
+}
