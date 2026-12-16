@@ -1,0 +1,675 @@
+{
+  "pendingCount": 5,
+  "centres": [
+    {
+      "id": 1,
+      "region": "Montréal",
+      "name": "Centre Eaton de Montréal",
+      "address": "705, rue Sainte-Catherine Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3B 4G5",
+      "verified": true
+    },
+    {
+      "id": 2,
+      "region": "Montréal",
+      "name": "Place Montréal Trust",
+      "address": "1500, avenue McGill College",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3A 3J5",
+      "verified": true
+    },
+    {
+      "id": 3,
+      "region": "Montréal",
+      "name": "Complexe Desjardins",
+      "address": "150, rue Sainte-Catherine Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H2X 3Y2",
+      "verified": true
+    },
+    {
+      "id": 4,
+      "region": "Montréal",
+      "name": "Les Cours Mont-Royal",
+      "address": "1555, rue Peel / 1550, rue Metcalfe",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3A 1T5",
+      "verified": true
+    },
+    {
+      "id": 5,
+      "region": "Montréal",
+      "name": "Promenades Cathédrale",
+      "address": "625, rue Sainte-Catherine Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3B 1B7",
+      "verified": true
+    },
+    {
+      "id": 7,
+      "region": "Montréal",
+      "name": "Le 1000 de la Gauchetière",
+      "address": "1000, rue De La Gauchetière Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3B 4W5",
+      "verified": true
+    },
+    {
+      "id": 8,
+      "region": "Montréal",
+      "name": "Carrefour Industrielle Alliance",
+      "address": "977, rue Sainte-Catherine Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3B 4W3",
+      "verified": true
+    },
+    {
+      "id": 9,
+      "region": "Montréal",
+      "name": "Place Bonaventure",
+      "address": "800, rue De La Gauchetière Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H5A 1K6",
+      "verified": true
+    },
+    {
+      "id": 10,
+      "region": "Montréal",
+      "name": "Place Dupuis",
+      "address": "845, rue Sainte-Catherine Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H2L 2E4",
+      "verified": true
+    },
+    {
+      "id": 11,
+      "region": "Montréal",
+      "name": "Complexe Guy-Favreau",
+      "address": "200, boulevard René-Lévesque Ouest",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H2Z 1X4",
+      "verified": true
+    },
+    {
+      "id": 12,
+      "region": "Montréal",
+      "name": "Alexis Nihon",
+      "address": "1500, avenue Atwater",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3Z 1X5",
+      "verified": true
+    },
+    {
+      "id": 13,
+      "region": "Montréal",
+      "name": "Westmount Square",
+      "address": "1, Carré Westmount",
+      "city": "Westmount",
+      "province": "Québec",
+      "postalCode": "H3Z 2P9",
+      "verified": true
+    },
+    {
+      "id": 14,
+      "region": "Montréal",
+      "name": "Royalmount",
+      "address": "5050, chemin de la Côte-de-Liesse",
+      "city": "Mont-Royal",
+      "province": "Québec",
+      "postalCode": "H4P 0C9",
+      "verified": true
+    },
+    {
+      "id": 15,
+      "region": "Montréal",
+      "name": "Centre Rockland",
+      "address": "2305, chemin Rockland",
+      "city": "Mont-Royal",
+      "province": "Québec",
+      "postalCode": "H3P 3E9",
+      "verified": true
+    },
+    {
+      "id": 16,
+      "region": "Montréal",
+      "name": "Galeries d'Anjou",
+      "address": "7999, boulevard des Galeries-d'Anjou",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1M 1W9",
+      "verified": true
+    },
+    {
+      "id": 17,
+      "region": "Montréal",
+      "name": "Les Halles d'Anjou",
+      "address": "7500, boulevard Les Galeries-d'Anjou",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1M 3M4",
+      "verified": true
+    },
+    {
+      "id": 18,
+      "region": "Montréal",
+      "name": "Place Versailles",
+      "address": "7275, rue Sherbrooke Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1N 1E9",
+      "verified": true
+    },
+    {
+      "id": 19,
+      "region": "Montréal",
+      "name": "Carrefour Angrignon",
+      "address": "7077, boulevard Newman",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H8N 1X1",
+      "verified": true
+    },
+    {
+      "id": 20,
+      "region": "Montréal",
+      "name": "Place Newman",
+      "address": "2101, avenue Dollard",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H8N 1S2",
+      "verified": true
+    },
+    {
+      "id": 21,
+      "region": "Montréal",
+      "name": "Carrefour Langelier",
+      "address": "7373, boulevard Langelier",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1S 1V7",
+      "verified": true
+    },
+    {
+      "id": 22,
+      "region": "Montréal",
+      "name": "Centre commercial Le Boulevard",
+      "address": "4270, rue Jean-Talon Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1S 1J7",
+      "verified": true
+    },
+    {
+      "id": 23,
+      "region": "Montréal",
+      "name": "Place Viau",
+      "address": "7600 et 7640, boulevard Viau",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1S 2P3",
+      "verified": true
+    },
+    {
+      "id": 24,
+      "region": "Montréal",
+      "name": "Place Bourassa",
+      "address": "6000, boulevard Henri-Bourassa Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1G 2T6",
+      "verified": true
+    },
+    {
+      "id": 25,
+      "region": "Montréal",
+      "name": "Centre commercial Forest",
+      "address": "10539, boulevard Pie-IX",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1H 4A3",
+      "verified": true
+    },
+    {
+      "id": 26,
+      "region": "Montréal",
+      "name": "Centre Montréal-Nord",
+      "address": "6140, boulevard Henri-Bourassa Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1G 5X3",
+      "verified": true
+    },
+    {
+      "id": 27,
+      "region": "Montréal",
+      "name": "Carrefour de la Pointe",
+      "address": "12675, rue Sherbrooke Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1A 3W7",
+      "verified": true
+    },
+    {
+      "id": 28,
+      "region": "Montréal",
+      "name": "Place Pointe-aux-Trembles",
+      "address": "1300-1400, boulevard Saint-Jean-Baptiste",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1B 4A4",
+      "verified": false
+    },
+    {
+      "id": 29,
+      "region": "Montréal",
+      "name": "Faubourg des Prairies",
+      "address": "12285-12421, boulevard Rodolphe-Forget",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1E 0A2",
+      "verified": true
+    },
+    {
+      "id": 30,
+      "region": "Montréal",
+      "name": "Centre commercial Domaine",
+      "address": "3235, avenue de Granby",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1N 2Z7",
+      "verified": true
+    },
+    {
+      "id": 31,
+      "region": "Montréal",
+      "name": "Centre commercial Maisonneuve",
+      "address": "2925-3025, rue Sherbrooke Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H1W 1B2",
+      "verified": true
+    },
+    {
+      "id": 33,
+      "region": "Montréal",
+      "name": "Marché Central",
+      "address": "9187, boulevard de l'Acadie",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H4N 3K1",
+      "verified": true
+    },
+    {
+      "id": 34,
+      "region": "Montréal",
+      "name": "Galeries Normandie",
+      "address": "2510-2886, rue de Salaberry",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3M 1L3",
+      "verified": true
+    },
+    {
+      "id": 35,
+      "region": "Montréal",
+      "name": "Place Fleury",
+      "address": "1745, rue Fleury Est",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H2C 1T3",
+      "verified": true
+    },
+    {
+      "id": 36,
+      "region": "Montréal",
+      "name": "Plaza Côte-des-Neiges",
+      "address": "6700, chemin de la Côte-des-Neiges",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3S 2B2",
+      "verified": true
+    },
+    {
+      "id": 37,
+      "region": "Montréal",
+      "name": "Centre commercial Van Horne",
+      "address": "4885, avenue Van Horne",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3W 1J2",
+      "verified": true
+    },
+    {
+      "id": 38,
+      "region": "Montréal",
+      "name": "Centre commercial Wilderton",
+      "address": "2615-2865, avenue Van Horne",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H3S 1P7",
+      "verified": true
+    },
+    {
+      "id": 39,
+      "region": "Montréal",
+      "name": "Place Vertu",
+      "address": "3131, boulevard de la Côte-Vertu",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H4R 1Y8",
+      "verified": true
+    },
+    {
+      "id": 40,
+      "region": "Montréal",
+      "name": "Galeries Saint-Laurent / Norgate",
+      "address": "2103, boul. Marcel-Laurin",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H4R 1K4",
+      "verified": false
+    },
+    {
+      "id": 41,
+      "region": "Montréal",
+      "name": "Méga Centre Côte-Vertu",
+      "address": "3600, boulevard de la Côte-Vertu",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H4R 1P8 / H4R 2X7",
+      "verified": false
+    },
+    {
+      "id": 42,
+      "region": "Montréal",
+      "name": "Les Galeries Lachine",
+      "address": "2972, rue Remembrance",
+      "city": "Montréal",
+      "province": "Québec",
+      "postalCode": "H8S 1X8",
+      "verified": true
+    },
+    {
+      "id": 43,
+      "region": "Montréal",
+      "name": "CF Fairview Pointe-Claire",
+      "address": "6801, route Transcanadienne",
+      "city": "Pointe-Claire",
+      "province": "Québec",
+      "postalCode": "H9R 5J2",
+      "verified": true
+    },
+    {
+      "id": 44,
+      "region": "Montréal",
+      "name": "Plaza Pointe-Claire",
+      "address": "269, boulevard Saint-Jean",
+      "city": "Pointe-Claire",
+      "province": "Québec",
+      "postalCode": "H9R 3J1",
+      "verified": true
+    },
+    {
+      "id": 45,
+      "region": "Montréal",
+      "name": "Galeries des Sources",
+      "address": "3237, boulevard des Sources",
+      "city": "Dollard-des-Ormeaux",
+      "province": "Québec",
+      "postalCode": "H9B 1Z6",
+      "verified": true
+    },
+    {
+      "id": 46,
+      "region": "Montréal",
+      "name": "Les Jardins Dorval",
+      "address": "352, avenue Dorval",
+      "city": "Dorval",
+      "province": "Québec",
+      "postalCode": "H9S 3H8",
+      "verified": true
+    },
+    {
+      "id": 47,
+      "region": "Montréal",
+      "name": "Centre Kirkland",
+      "address": "2867-2939, boulevard Saint-Charles",
+      "city": "Kirkland",
+      "province": "Québec",
+      "postalCode": "H9H 3B5",
+      "verified": true
+    },
+    {
+      "id": 48,
+      "region": "Montréal",
+      "name": "Centre commercial Beaconsfield",
+      "address": "50, boulevard Saint-Charles",
+      "city": "Beaconsfield",
+      "province": "Québec",
+      "postalCode": "H9W 2X3",
+      "verified": true
+    },
+    {
+      "id": 49,
+      "region": "Montréal",
+      "name": "Centre commercial Côte-Saint-Luc",
+      "address": "7155, chemin de la Côte-Saint-Luc",
+      "city": "Côte Saint-Luc",
+      "province": "Québec",
+      "postalCode": "H4V 1J2",
+      "verified": true
+    },
+    {
+      "id": 50,
+      "region": "Montréal",
+      "name": "Quartier Cavendish",
+      "address": "5800, boulevard Cavendish",
+      "city": "Côte Saint-Luc",
+      "province": "Québec",
+      "postalCode": "H4W 2T5",
+      "verified": true
+    },
+    {
+      "id": 51,
+      "region": "Montréal",
+      "name": "Square Décarie",
+      "address": "6900, boulevard Décarie",
+      "city": "Côte Saint-Luc",
+      "province": "Québec",
+      "postalCode": "H3X 2T8",
+      "verified": true
+    },
+    {
+      "id": 52,
+      "region": "Laval",
+      "name": "CF Carrefour Laval",
+      "address": "3035, boulevard le Carrefour",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7T 1C8",
+      "verified": true
+    },
+    {
+      "id": 53,
+      "region": "Laval",
+      "name": "DUO | Centre Laval",
+      "address": "1600, boulevard Le Corbusier",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7S 1Y9",
+      "verified": true
+    },
+    {
+      "id": 54,
+      "region": "Laval",
+      "name": "Centropolis",
+      "address": "1799, avenue Pierre-Péladeau",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7T 2Y5",
+      "verified": true
+    },
+    {
+      "id": 55,
+      "region": "Laval",
+      "name": "Quartier Laval",
+      "address": "1350, boulevard Le Corbusier",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7N 0A9",
+      "verified": false
+    },
+    {
+      "id": 56,
+      "region": "Laval",
+      "name": "Galeries Laval",
+      "address": "1545, boulevard Le Corbusier",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7S 2K6",
+      "verified": true
+    },
+    {
+      "id": 57,
+      "region": "Laval",
+      "name": "Galeries du Moulin",
+      "address": "1235, montée du Moulin",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7A 3V6",
+      "verified": true
+    },
+    {
+      "id": 58,
+      "region": "Laval",
+      "name": "Centre Duvernay",
+      "address": "3100, boulevard de la Concorde Est",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7E 2B8",
+      "verified": true
+    },
+    {
+      "id": 59,
+      "region": "Laval",
+      "name": "Centre Saint-Martin",
+      "address": "965, boulevard Curé-Labelle",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7V 2V7 / H7V 2V6",
+      "verified": false
+    },
+    {
+      "id": 61,
+      "region": "Laval",
+      "name": "Méga-Centre Sainte-Dorothée",
+      "address": "510, autoroute Chomedey Ouest (locataire)",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7X 3S9",
+      "verified": false
+    },
+    {
+      "id": 62,
+      "region": "Laval",
+      "name": "Méga-Centre Val-des-Brises",
+      "address": "4975, boulevard Robert-Bourassa (locataire)",
+      "city": "Laval",
+      "province": "Québec",
+      "postalCode": "H7E 0A4",
+      "verified": false
+    },
+    {
+      "id": 64,
+      "region": "Laurentides",
+      "name": "Place Rosemère",
+      "address": "401, boulevard Labelle",
+      "city": "Rosemère",
+      "province": "Québec",
+      "postalCode": "J7A 3T2",
+      "verified": true
+    },
+    {
+      "id": 65,
+      "region": "Laurentides",
+      "name": "Carrefour du Nord",
+      "address": "900, boulevard Grignon",
+      "city": "Saint-Jérôme",
+      "province": "Québec",
+      "postalCode": "J7Y 3S7",
+      "verified": true
+    },
+    {
+      "id": 66,
+      "region": "Laurentides",
+      "name": "Les Promenades Deux-Montagnes",
+      "address": "2801, boulevard des Promenades",
+      "city": "Sainte-Marthe-sur-le-Lac",
+      "province": "Québec",
+      "postalCode": "J0N 1P0",
+      "verified": true
+    },
+    {
+      "id": 67,
+      "region": "Laurentides",
+      "name": "Premium Outlets Montréal",
+      "address": "19001, chemin Notre-Dame",
+      "city": "Mirabel",
+      "province": "Québec",
+      "postalCode": "J7J 0T1",
+      "verified": true
+    },
+    {
+      "id": 69,
+      "region": "Laurentides",
+      "name": "Place Saint-Eustache",
+      "address": "367, boulevard Arthur-Sauvé",
+      "city": "Saint-Eustache",
+      "province": "Québec",
+      "postalCode": "J7P 2B1",
+      "verified": true
+    },
+    {
+      "id": 70,
+      "region": "Laurentides",
+      "name": "Plaza Sainte-Thérèse",
+      "address": "260, rue Sicard",
+      "city": "Sainte-Thérèse",
+      "province": "Québec",
+      "postalCode": "J7E 3X4",
+      "verified": false
+    },
+    {
+      "id": 71,
+      "region": "Laurentides",
+      "name": "Les Factoreries Saint-Sauveur",
+      "address": "100, avenue Guindon",
+      "city": "Saint-Sauveur",
+      "province": "Québec",
+      "postalCode": "J0R 1R6",
+      "verified": false
+    },
+    {
+      "id": 72,
+      "region": "Laurentides",
+      "name": "Place Cité Mirabel",
+      "address": "18075, chemin Notre-Dame",
+      "city": "Mirabel",
+      "province": "Québec",
+      "postalCode": "J7J 2V3",
+      "verified": false
+    }
+  ]
+}
