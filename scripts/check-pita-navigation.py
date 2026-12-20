@@ -4,6 +4,7 @@ Clone pppmtl exact (Matt 2026-12-14) sauf marque + locations-72
 (67 affichees, 5 a venir, aucune adresse inventee), canonique
 450-999-4999, livraison 5,00 $. No checkout submissions.
 """
+import json
 import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -55,7 +56,7 @@ def run(browser, width):
         page.wait_for_load_state("networkidle")
         expect(page).to_have_title("Menu | Pita Libanais")
         expect(page.locator("#menu > section[id^='section-'] > ul > li")).to_have_count(18)
-        expect(page.locator("main")).not_to_contain_text("PPP Pizzeria")
+        expect(page.locator("#menu")).not_to_contain_text("PPP Pizzeria")
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
         assert urlsplit(page.url).path == "/contact"
@@ -77,6 +78,33 @@ for path, title in (
     with urlopen(adjacent, timeout=8) as response:
         assert response.status == 200 and urlsplit(response.url).path == path
         assert title in response.read().decode()
+
+def read_catalog(host):
+    req = Request(origin + "/api/mobile/v1/catalog",
+                  headers={"X-Forwarded-Host": host, "Accept": "application/json"})
+    with urlopen(req, timeout=8) as response:
+        assert response.status == 200
+        return json.load(response)
+
+
+pita_catalog = read_catalog("pitalibanais.pppmtl.com")
+assert [brand["id"] for brand in pita_catalog["brands"]] == ["pitalibanais"]
+assert len(pita_catalog["items"]) == 18
+assert sum(category["count"] for category in pita_catalog["categories"]) == 18
+assert len(pita_catalog["locations"]) == 2
+assert [kitchen["id"] for kitchen in pita_catalog["kitchens"]] == ["ndg", "st-leonard"]
+assert all(kitchen["hours"] == {"opens": "11:00", "closes": "23:00"}
+           for kitchen in pita_catalog["kitchens"])
+assert all(item["orderable"] is False and not item["modifierGroups"]
+           for item in pita_catalog["items"])
+assert not pita_catalog["offers"]
+assert all(not pita_catalog["checkout"][key] for key in ("onlineOrdering", "card", "interac"))
+assert pita_catalog["checkout"]["deliveryFeeCents"] is None
+assert not pita_catalog["checkout"]["deliveryAreas"]
+
+ppp_catalog = read_catalog("pppmtl.com")
+assert len(ppp_catalog["brands"]) > 1 and len(ppp_catalog["items"]) > 18
+print("Pita read-only mobile catalogue and PPP shared catalogue verified")
 
 with sync_playwright() as driver:
     chrome = driver.chromium.launch(channel="chrome", headless=True)

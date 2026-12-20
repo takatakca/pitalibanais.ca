@@ -22,12 +22,13 @@ import {
   KITCHENS,
   PLATFORM_NAMES,
   brandPhone,
+  brandKitchen,
   liveLinks,
   orderLinkUrl,
   type Brand,
   DEFAULT_BRAND_ID,
 } from "@/config/brands";
-import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
+import { directoryBrand, directoryKitchens, kitchenLocation } from "@/lib/brand/directory";
 import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
@@ -225,7 +226,11 @@ export function mobileCatalog(
       })),
     brands: [...BRANDS]
       .sort((a, b) =>
-        a.id === DEFAULT_BRAND_ID ? -1 : b.id === DEFAULT_BRAND_ID ? 1 : a.name.localeCompare(b.name, "fr"),
+        a.id === DEFAULT_BRAND_ID
+          ? -1
+          : b.id === DEFAULT_BRAND_ID
+            ? 1
+            : a.name.localeCompare(b.name, "fr"),
       )
       .map((b) => brandView(directoryBrand(directory, b), origin))
       .map((b) => ({
@@ -250,6 +255,80 @@ export function mobileCatalog(
       privacy: abs(origin, "/privacy.html"),
       dataDeletion: abs(origin, "/data-deletion.html"),
       help: abs(origin, "/help"),
+    },
+  };
+}
+
+/** Read-only catalogue for the dedicated Pita Libanais storefront. */
+export function pitaLibanaisMobileCatalog(origin: string) {
+  const brand = getBrand("pitalibanais");
+  const brandCatalog = brandView(brand, origin);
+  const catalog = mobileCatalog(origin, { onlineOrdering: false, interac: false });
+  const listed = new Set(brandCatalog.rails.flatMap((rail) => rail.itemIds));
+  const items = catalog.items
+    .filter((item) => listed.has(item.id))
+    .map((item) => ({ ...item, orderable: false, modifierGroups: [] }));
+  const known = new Set(items.map((item) => item.id));
+  const categoryCounts = new Map<string, number>();
+  for (const item of items) {
+    categoryCounts.set(item.categoryId, (categoryCounts.get(item.categoryId) ?? 0) + 1);
+  }
+  const categories = catalog.categories
+    .map((category) => ({ ...category, count: categoryCounts.get(category.id) ?? 0 }))
+    .filter((category) => category.count > 0);
+  const kitchens = brand.kitchens.map(({ kitchen }) => brandKitchen(brand, kitchen));
+  const locations = kitchens.flatMap((kitchen) => {
+    const location = kitchenLocation(kitchen.id);
+    if (!location) return [];
+    return [
+      {
+        id: location.id,
+        slug: location.slug,
+        kitchen: kitchen.id,
+        name: kitchen.labelFr,
+        address: kitchenAddress(kitchen),
+        phone: brandCatalog.phone.e164,
+        delivery: false,
+        coords: null,
+        mapsUrl: null,
+        rating: null,
+        marketplaces: [],
+      },
+    ];
+  });
+  return {
+    ...catalog,
+    phone: brandCatalog.phone,
+    categories,
+    items,
+    popularItemIds: catalog.popularItemIds.filter((id) => known.has(id)),
+    offers: [],
+    locations,
+    kitchens: kitchens.map((kitchen) => ({
+      id: kitchen.id,
+      label: { en: kitchen.labelEn, fr: kitchen.labelFr },
+      area: kitchen.area,
+      address: kitchenAddress(kitchen),
+      hours: kitchen.hours,
+    })),
+    brands: [
+      {
+        ...brandCatalog,
+        heroItemIds: brandCatalog.heroItemIds.filter((id) => known.has(id)),
+        rails: brandCatalog.rails.map((rail) => ({
+          ...rail,
+          itemIds: rail.itemIds.filter((id) => known.has(id)),
+        })),
+      },
+    ],
+    checkout: {
+      ...catalog.checkout,
+      deliveryFeeCents: null,
+      deliveryLocationSlugs: [],
+      deliveryAreas: [],
+      tipPercents: [],
+      defaultTipPercent: 0,
+      maxTipCents: 0,
     },
   };
 }
