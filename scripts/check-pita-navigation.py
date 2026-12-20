@@ -6,6 +6,7 @@ Clone pppmtl exact (Matt 2026-12-14) sauf marque + locations-72
 """
 import json
 import re
+from html import unescape
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -96,7 +97,9 @@ for path, title in (
     adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})
     with urlopen(adjacent, timeout=8) as response:
         assert response.status == 200 and urlsplit(response.url).path == path
-        assert title in response.read().decode()
+        document = response.read().decode()
+        heading = re.search(r"<title>(.*?)</title>", document, re.DOTALL)
+        assert heading and title in unescape(heading.group(1)), (path, title)
 
 def read_catalog(host):
     req = Request(origin + "/api/mobile/v1/catalog",
