@@ -6,20 +6,28 @@
  * Clover is read at most every 5 minutes (shared cache with checkout).
  */
 import { createFileRoute } from "@tanstack/react-router";
+import { canOrderDirectly } from "@/config/brands";
+import { currentBrand } from "@/lib/brand/current";
+
+function unavailableMenu() {
+  return new Response("Live Clover menu unavailable", {
+    status: 503,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
 
 export const Route = createFileRoute("/api/public/clover-menu")({
   server: {
     handlers: {
       GET: async () => {
+        const brand = currentBrand();
+        if (brand.id === "pitalibanais" && !canOrderDirectly(brand)) {
+          return unavailableMenu();
+        }
         const { fetchLiveInventory } =
           await import("@/lib/integration/providers/clover/api.server");
         const inventory = await fetchLiveInventory();
-        if (!inventory) {
-          return new Response("Live Clover menu unavailable", {
-            status: 503,
-            headers: { "Cache-Control": "no-store" },
-          });
-        }
+        if (!inventory) return unavailableMenu();
         return new Response(`${JSON.stringify(inventory, null, 1)}\n`, {
           headers: {
             "Content-Type": "application/json; charset=utf-8",
