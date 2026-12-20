@@ -73,6 +73,16 @@ def run(browser, width):
             assert page.goto(origin + entry).status == 200
             landed = urlsplit(page.url)
             assert (landed.path, landed.fragment) == (target, section)
+        for entry in ("/support", "/help", "/faq", "/support/order", "/track"):
+            assert page.goto(origin + entry).status == 200
+            assert urlsplit(page.url).path.rstrip("/") == "/support", entry
+            expect(page).to_have_title("Aide et soutien | Pita Libanais")
+            support = page.locator("main")
+            expect(support.get_by_role("heading", level=1)).to_contain_text("Pita Libanais")
+            expect(support.locator('a[href="/contact"]')).to_be_visible()
+            expect(support.locator('a[href="/menu"]')).to_be_visible()
+            expect(support.locator("form, input")).to_have_count(0)
+            expect(support).not_to_contain_text("PPP Pizzeria")
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
         assert urlsplit(page.url).path == "/contact"
@@ -93,6 +103,11 @@ for path, title in (
     ("/about", "Our Story | PPP Pizzeria Montreal"),
     ("/phone-order", "Order by phone | PPP Pizzeria Montréal"),
     ("/offers", "Offers & Deals | PPP Pizzeria NDG Montréal"),
+    ("/help", "PPP Pizzeria Help Centre"),
+    ("/faq", "FAQ | PPP Pizzeria Montréal"),
+    ("/support", "Support | PPP Pizzeria Montréal"),
+    ("/support/order", "Order help | PPP Pizzeria Montréal"),
+    ("/track", "Track your order | PPP Pizzeria Montréal"),
 ):
     adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})
     with urlopen(adjacent, timeout=8) as response:

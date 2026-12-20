@@ -5,31 +5,81 @@ import { AskPPP } from "@/components/support/ask-ppp";
 import { SupportRouter } from "@/components/support/support-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/support/")({
-  head: () => ({
-    meta: [
-      { title: "Support | PPP Pizzeria Montréal" },
-      {
-        name: "description",
-        content:
-          "Get help with a PPP order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
-      },
-      { property: "og:title", content: "PPP Support" },
-      {
-        property: "og:description",
-        content: "Find help for PPP Direct, phone and delivery app orders.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/support") },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/support") }],
-  }),
+  head: () => {
+    if (currentBrand().id === "pitalibanais") {
+      const title = "Aide et soutien | Pita Libanais";
+      const description = "Comment joindre Pita Libanais et où obtenir de l’aide pour une commande.";
+      const url = canonicalUrl("/support");
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    return {
+      meta: [
+        { title: "Support | PPP Pizzeria Montréal" },
+        {
+          name: "description",
+          content:
+            "Get help with a PPP order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
+        },
+        { property: "og:title", content: "PPP Support" },
+        {
+          property: "og:description",
+          content: "Find help for PPP Direct, phone and delivery app orders.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/support") },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/support") }],
+    };
+  },
   component: SupportIndexPage,
 });
 
 function SupportIndexPage() {
+  return useBrand().id === "pitalibanais" ? <PitaLibanaisSupport /> : <SharedSupportIndexPage />;
+}
+
+function PitaLibanaisSupport() {
+  const { t } = usePPP();
+
+  return (
+    <main className="mx-auto max-w-3xl space-y-6 px-4 pb-12 pt-24 sm:px-6">
+      <h1 className="font-display text-4xl uppercase sm:text-6xl">
+        {t("Pita Libanais support", "Aide Pita Libanais", "Ayuda de Pita Libanais")}
+      </h1>
+      <p className="max-w-xl text-muted-foreground">
+        {t(
+          "If you ordered through a delivery app, open your order in the same app for tracking and support. For restaurant questions, see the phone number and hours for each location.",
+          "Si vous avez commandé avec une application de livraison, ouvrez votre commande dans cette application pour le suivi et l’aide. Pour toute question au restaurant, consultez le numéro et les heures de chaque succursale.",
+          "Si pediste por una aplicación de entrega, abre tu pedido allí para consultar su estado o pedir ayuda. Para preguntas al restaurante, consulta el teléfono y el horario de cada local.",
+        )}
+      </p>
+      <div className="flex flex-wrap gap-4">
+        <Link to="/contact" className="inline-flex min-h-11 items-center font-semibold underline">
+          {t("Contact a location", "Joindre une succursale", "Contactar con un local")}
+        </Link>
+        <Link to="/menu" className="inline-flex min-h-11 items-center font-semibold underline">
+          {t("View the menu", "Voir le menu", "Ver el menú")}
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+function SharedSupportIndexPage() {
   const { t } = usePPP();
   const routerRef = useRef<HTMLDivElement | null>(null);
   const location = useSelectedRestaurantLocation();

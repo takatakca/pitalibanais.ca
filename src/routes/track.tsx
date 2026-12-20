@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { ExternalLink, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -14,6 +15,11 @@ import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/track")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/support" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "Track your order | PPP Pizzeria Montréal" },

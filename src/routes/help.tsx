@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -25,6 +26,11 @@ import { backendEnabled } from "@/lib/customer/repositories";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/help")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/support" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "PPP Pizzeria Help Centre | Orders, Delivery & Locations" },

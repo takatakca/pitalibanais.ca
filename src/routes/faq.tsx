@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { MessageCircleQuestion } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -11,6 +12,11 @@ import { usePPP } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/faq")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/support" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "FAQ | PPP Pizzeria Montréal" },
