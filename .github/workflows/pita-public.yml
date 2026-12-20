@@ -1,0 +1,22 @@
+name: Pita Libanais public checks
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pita-public.yml'
+      - 'scripts/check-pita-public.py'
+permissions:
+  contents: read
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser driver for the runner's Chrome
+        run: python3 -m pip install --quiet playwright==1.51.0
+      - name: Verify the public Pita listing on mobile and desktop and report dedicated DNS
+        run: python3 -u scripts/check-pita-public.py
