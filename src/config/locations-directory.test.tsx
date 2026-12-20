@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Route } from "@/routes/locations.index";
 import { restaurantLocations } from "@/config/locations";
 import { confirmedCentres } from "@/config/locations-72";
+import { BrandProvider } from "@/context/brand";
 
 vi.mock("@/components/layout/ppp-header", () => ({ PPPHeader: () => null }));
 vi.mock("@/components/layout/ppp-footer", () => ({ PPPFooter: () => null }));
@@ -12,6 +13,11 @@ vi.mock("@/components/search/search-overlay", () => ({ SearchOverlay: () => null
 vi.mock("@/components/layout/location-sheet", () => ({ LocationSheet: () => null }));
 vi.mock("@/components/layout/order-sheet", () => ({ OrderSheet: () => null }));
 vi.mock("@/config/site", () => ({ canonicalUrl: (path: string) => path }));
+vi.mock("@/lib/brand/current", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/brand/current")>();
+  const { getBrand } = await import("@/config/brands");
+  return { ...actual, currentBrand: () => getBrand("ppp") };
+});
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@tanstack/react-router")>()),
   Link: ({ params, children }: { params: { slug: string }; children: ReactNode }) => (
@@ -54,7 +60,11 @@ describe("PPP location directory", () => {
     [2, "Dirección por confirmar"],
   ] as const)("labels the ten partially verified addresses in locale %i", (index, badge) => {
     locale.index = index;
-    const html = renderToStaticMarkup(<Page />);
+    const html = renderToStaticMarkup(
+      <BrandProvider brandId="ppp">
+        <Page />
+      </BrandProvider>,
+    );
     expect(html.split(badge)).toHaveLength(11);
   });
 
@@ -66,7 +76,11 @@ describe("PPP location directory", () => {
     "distinguishes every store and contact in locale %i",
     (index, paused, closed, planned) => {
       locale.index = index;
-      const html = renderToStaticMarkup(<Page />);
+      const html = renderToStaticMarkup(
+        <BrandProvider brandId="ppp">
+          <Page />
+        </BrandProvider>,
+      );
       const cards = html.match(/<li\b.*?<\/li>/g) ?? [];
       expect(cards).toHaveLength(restaurantLocations.length + confirmedCentres.length);
       expect(html).toContain(["the next day", "le lendemain", "del día siguiente"][index]);
