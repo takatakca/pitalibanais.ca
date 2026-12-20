@@ -51,12 +51,18 @@ def run(browser, width):
         expect(contact).not_to_contain_text("PPP Pizzeria")
         assert page.goto(origin + "/around-the-web").status == 200
         assert urlsplit(page.url).path == "/contact"
+        assert page.goto(origin + "/menu").status == 200
+        page.wait_for_load_state("networkidle")
+        expect(page).to_have_title("Menu | Pita Libanais")
+        expect(page.locator("#menu > section[id^='section-'] > ul > li")).to_have_count(18)
+        expect(page.locator("main")).not_to_contain_text("PPP Pizzeria")
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
+        assert urlsplit(page.url).path == "/contact"
         expect(page.locator('a[href="tel:+14509994999"]').first).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert not errors, errors
-        print(width, "pita clone home/locations/contact/order OK")
+        print(width, "pita clone home/locations/contact/menu/order OK")
     finally:
         context.close()
 
@@ -64,6 +70,8 @@ def run(browser, width):
 for path, title in (
     ("/contact", "Contact | PPP Pizzeria Montréal"),
     ("/around-the-web", "Talking About PPP — Around the Web"),
+    ("/menu", "Full Menu — PPP Pizzeria NDG"),
+    ("/order", "Order Online | PPP Pizzeria NDG"),
 ):
     adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})
     with urlopen(adjacent, timeout=8) as response:

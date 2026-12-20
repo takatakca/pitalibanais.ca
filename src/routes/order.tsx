@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { Bike, Mic, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -20,8 +20,16 @@ import { useVoiceSearch } from "@/hooks/use-voice-search";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
+import { canOrderDirectly } from "@/config/brands";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/order")({
+  beforeLoad: () => {
+    const brand = currentBrand();
+    if (brand.id === "pitalibanais" && !canOrderDirectly(brand)) {
+      throw redirect({ to: "/contact" });
+    }
+  },
   validateSearch: (
     search: Record<string, unknown>,
   ): { category?: string | undefined; item?: string | undefined; q?: string | undefined } => {

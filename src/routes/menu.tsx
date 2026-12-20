@@ -16,30 +16,62 @@ import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand, currentOrigin } from "@/lib/brand/current";
+import { FranchiseShell } from "@/components/franchise/franchise-shell";
+import { BrandStorePage } from "@/components/franchise/brand-store";
 
 export const Route = createFileRoute("/menu")({
-  head: () => ({
-    meta: [
-      { title: "Full Menu — PPP Pizzeria NDG | Chicken, Pizza, Poutine" },
-      {
-        name: "description",
-        content:
-          "Browse every PPP Pizzeria NDG category in one clean grid: fried chicken, trios, pizza, subs, poutine, pita plates, mexicain, desserts and drinks.",
-      },
-      { property: "og:title", content: "Full Menu — PPP Pizzeria NDG" },
-      {
-        property: "og:description",
-        content: "One grid per category. Every product, every option, ready to order.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
-  }),
+  head: () => {
+    if (currentBrand().id === "pitalibanais") {
+      const title = "Menu | Pita Libanais";
+      const description = "Browse Pita Libanais meals, pitas, plates and sides in Montréal.";
+      const url = canonicalUrl("/menu");
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    return {
+      meta: [
+        { title: "Full Menu — PPP Pizzeria NDG | Chicken, Pizza, Poutine" },
+        {
+          name: "description",
+          content:
+            "Browse every PPP Pizzeria NDG category in one clean grid: fried chicken, trios, pizza, subs, poutine, pita plates, mexicain, desserts and drinks.",
+        },
+        { property: "og:title", content: "Full Menu — PPP Pizzeria NDG" },
+        {
+          property: "og:description",
+          content: "One grid per category. Every product, every option, ready to order.",
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
+    };
+  },
   component: MenuPage,
 });
 
 function MenuPage() {
+  const brand = useBrand();
+  return brand.id === "pitalibanais" ? (
+    <FranchiseShell>
+      <BrandStorePage brand={brand} origin={currentOrigin()} />
+    </FranchiseShell>
+  ) : (
+    <SharedMenuPage />
+  );
+}
+
+function SharedMenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
