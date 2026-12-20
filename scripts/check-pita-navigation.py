@@ -6,6 +6,7 @@ Clone pppmtl exact (Matt 2026-12-14) sauf marque + locations-72
 """
 import re
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -38,15 +39,36 @@ def run(browser, width):
         page.wait_for_load_state("networkidle")
         expect(page.locator("main")).to_contain_text("Centre Eaton")
         expect(page.locator("main")).to_contain_text(re.compile("ouverture prévue|opening soon|próxima apertura", re.I))
+        assert page.goto(origin + "/contact").status == 200
+        page.wait_for_load_state("networkidle")
+        contact = page.locator("main")
+        expect(page).to_have_title("Contact | Pita Libanais")
+        expect(contact.locator("address")).to_have_count(2)
+        expect(contact.get_by_text("6280 Av Somerled", exact=False)).to_be_visible()
+        expect(contact.get_by_text("5839 Rue Jean-Talon E", exact=False)).to_be_visible()
+        expect(contact.get_by_text("11:00–23:00", exact=True)).to_have_count(2)
+        expect(contact.locator('a[href="tel:+14509994999"]')).to_have_count(2)
+        expect(contact).not_to_contain_text("PPP Pizzeria")
+        assert page.goto(origin + "/around-the-web").status == 200
+        assert urlsplit(page.url).path == "/contact"
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
         expect(page.locator('a[href="tel:+14509994999"]').first).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert not errors, errors
-        print(width, "pita clone home/locations/order OK")
+        print(width, "pita clone home/locations/contact/order OK")
     finally:
         context.close()
 
+
+for path, title in (
+    ("/contact", "Contact | PPP Pizzeria Montréal"),
+    ("/around-the-web", "Talking About PPP — Around the Web"),
+):
+    adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})
+    with urlopen(adjacent, timeout=8) as response:
+        assert response.status == 200 and urlsplit(response.url).path == path
+        assert title in response.read().decode()
 
 with sync_playwright() as driver:
     chrome = driver.chromium.launch(channel="chrome", headless=True)

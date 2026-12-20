@@ -10,28 +10,50 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { locationSocial, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { brandKitchen, brandPhone } from "@/config/brands";
+import { currentBrand } from "@/lib/brand/current";
+import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { locationHoursText, locationLabel } from "@/lib/location-hours";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | PPP Pizzeria Montréal" },
-      {
-        name: "description",
-        content:
-          "Find restaurant phone numbers and directions or contact PPP Pizzeria about careers, franchises and general enquiries.",
-      },
-      { property: "og:title", content: "PPP Contact" },
-      {
-        property: "og:description",
-        content: "Per-location contact info plus general brand, franchise and careers contact.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/contact") },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
-  }),
+  head: () => {
+    if (currentBrand().id === "pitalibanais") {
+      const title = "Contact | Pita Libanais";
+      const description =
+        "Phone, addresses, hours and directions for the two Pita Libanais kitchens.";
+      const url = canonicalUrl("/contact");
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    return {
+      meta: [
+        { title: "Contact | PPP Pizzeria Montréal" },
+        {
+          name: "description",
+          content:
+            "Find restaurant phone numbers and directions or contact PPP Pizzeria about careers, franchises and general enquiries.",
+        },
+        { property: "og:title", content: "PPP Contact" },
+        {
+          property: "og:description",
+          content: "Per-location contact info plus general brand, franchise and careers contact.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/contact") },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -42,6 +64,61 @@ type GeneralTopic = "brand" | "franchise" | "careers" | "press";
 const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
 
 function ContactPage() {
+  const brand = useBrand();
+  return brand.id === "pitalibanais" ? <PitaLibanaisContact /> : <SharedContactPage />;
+}
+
+function PitaLibanaisContact() {
+  const { t } = usePPP();
+  const brand = useBrand();
+  const phone = brandPhone(brand);
+  const kitchens = brand.kitchens.map(({ kitchen }) => brandKitchen(brand, kitchen));
+
+  return (
+    <FranchiseShell>
+      <article className="mx-auto max-w-3xl space-y-6 px-4 py-24 sm:px-6">
+        <h1 className="font-display text-4xl uppercase sm:text-6xl">
+          {t("Contact Pita Libanais", "Contactez Pita Libanais", "Contacta con Pita Libanais")}
+        </h1>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {kitchens.map((kitchen) => {
+            const address =
+              kitchen.street +
+              ", " +
+              kitchen.city +
+              ", " +
+              kitchen.region +
+              " " +
+              kitchen.postalCode;
+            const directions =
+              "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(address);
+            return (
+              <li className="space-y-2 border border-border bg-card p-5" key={kitchen.id}>
+                <h2 className="font-display text-2xl uppercase">{kitchen.area}</h2>
+                <address className="not-italic">{address}</address>
+                {kitchen.hours && (
+                  <p>
+                    {kitchen.hours.opens}–{kitchen.hours.closes}
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-3">
+                  <a className="font-semibold text-primary underline" href={"tel:" + phone.e164}>
+                    {phone.display}
+                  </a>
+                  <a className="font-semibold text-primary underline" href={directions}>
+                    {t("Directions", "Itinéraire", "Cómo llegar")}
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </article>
+    </FranchiseShell>
+  );
+}
+
+function SharedContactPage() {
   const { t, lang } = usePPP();
   const [topic, setTopic] = useState<Topic>("location");
   const selected = useSelectedRestaurantLocation();

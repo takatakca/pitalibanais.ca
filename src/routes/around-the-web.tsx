@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -18,8 +18,14 @@ import {
 import { getSummariesSync } from "@/lib/reputation/repositories";
 import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/around-the-web")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/contact" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "Talking About PPP — Around the Web | PPP Pizzeria Montréal" },
