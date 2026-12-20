@@ -8,6 +8,7 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
+import { useBrand } from "@/context/brand";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { externalPresence, orderingChannels } from "@/config/external-presence";
@@ -39,7 +40,10 @@ export const Route = createFileRoute("/connect")({
 
 function ConnectPage() {
   const { t } = usePPP();
+  const { id: brandId } = useBrand();
   const { googleProfile, address, phone } = pppBusiness;
+  const showGoogleReviews =
+    brandId === "ppp" && googleProfile.rating != null && googleProfile.reviewCount != null;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -117,17 +121,19 @@ function ConnectPage() {
             <h2 className="font-display text-3xl uppercase leading-none">
               {t("Reviews & discovery", "Avis et répertoires")}
             </h2>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <Star className="h-4 w-4 fill-accent text-accent" />
-              {googleProfile.rating?.toFixed(1)} ·{" "}
-              {t(
-                `${googleProfile.reviewCount} Google reviews`,
-                `${googleProfile.reviewCount} avis Google`,
-              )}
-              <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                {t("synced", "màj")} {googleProfile.lastSyncedAt}
-              </span>
-            </p>
+            {showGoogleReviews && (
+              <p className="mt-2 flex items-center gap-2 text-sm">
+                <Star className="h-4 w-4 fill-accent text-accent" />
+                {googleProfile.rating?.toFixed(1)} ·{" "}
+                {t(
+                  `${googleProfile.reviewCount} Google reviews`,
+                  `${googleProfile.reviewCount} avis Google`,
+                )}
+                <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  {t("synced", "màj")} {googleProfile.lastSyncedAt}
+                </span>
+              </p>
+            )}
             <ul className="mt-4 grid gap-2">
               {[
                 { name: "Google", href: externalPresence.discovery.google },
