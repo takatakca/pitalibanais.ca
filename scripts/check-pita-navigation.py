@@ -39,7 +39,14 @@ def run(browser, width):
         assert page.goto(origin + "/locations").status == 200
         page.wait_for_load_state("networkidle")
         expect(page.locator("main")).to_contain_text("Centre Eaton")
-        expect(page.locator("main")).to_contain_text(re.compile("ouverture prévue|opening soon|próxima apertura", re.I))
+        expect(page).to_have_title("Locations | Pita Libanais")
+        expect(page.locator("main address")).to_have_count(2)
+        expect(page.locator("main")).to_contain_text(re.compile(r"Adresses à confirmer\s*:\s*5|Addresses awaiting confirmation:\s*5|Direcciones pendientes de confirmar:\s*5", re.I))
+        assert page.goto(origin + "/locations/ndg").status == 200
+        assert urlsplit(page.url).fragment == "kitchen-ndg"
+        assert page.goto(origin + "/locations/saint-leonard").status == 200
+        assert urlsplit(page.url).fragment == "kitchen-st-leonard"
+        assert page.goto(origin + "/locations/montreal-nord").status == 404
         assert page.goto(origin + "/contact").status == 200
         page.wait_for_load_state("networkidle")
         contact = page.locator("main")
@@ -72,6 +79,7 @@ for path, title in (
     ("/contact", "Contact | PPP Pizzeria Montréal"),
     ("/around-the-web", "Talking About PPP — Around the Web"),
     ("/menu", "Full Menu — PPP Pizzeria NDG"),
+    ("/locations", "PPP Pizzeria Locations"),
     ("/order", "Order Online | PPP Pizzeria NDG"),
 ):
     adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})

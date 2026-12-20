@@ -10,7 +10,11 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { openLocations, restaurantLocations, type LocationLifecycle } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
-import { confirmedCentres } from "@/config/locations-72";
+import { confirmedCentres, pendingCentresCount } from "@/config/locations-72";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
+import { FranchiseShell } from "@/components/franchise/franchise-shell";
+import { PitaLibanaisKitchens } from "@/components/franchise/pita-libanais-kitchens";
 
 const neighborhoods = new Intl.ListFormat("en-CA").format(openLocations.map((l) => l.neighborhood));
 const description = neighborhoods
@@ -18,22 +22,100 @@ const description = neighborhoods
   : "Check PPP Pizzeria locations, planned openings and closures across Greater Montréal.";
 
 export const Route = createFileRoute("/locations/")({
-  head: () => ({
-    meta: [
-      { title: "PPP Pizzeria Locations | Montréal & Area" },
-      { name: "description", content: description },
-      { property: "og:title", content: "PPP Pizzeria Locations" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/locations") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
-  }),
+  head: () => {
+    if (currentBrand().id === "pitalibanais") {
+      const title = "Locations | Pita Libanais";
+      const description = "Find the two Pita Libanais kitchens and the shared public directory.";
+      const url = canonicalUrl("/locations");
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    return {
+      meta: [
+        { title: "PPP Pizzeria Locations | Montréal & Area" },
+        { name: "description", content: description },
+        { property: "og:title", content: "PPP Pizzeria Locations" },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/locations") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
+    };
+  },
   component: LocationsPage,
 });
 
 function LocationsPage() {
+  const brand = useBrand();
+  return brand.id === "pitalibanais" ? <PitaLibanaisLocations /> : <SharedLocationsPage />;
+}
+
+function PitaLibanaisLocations() {
+  const { t } = usePPP();
+  return (
+    <FranchiseShell>
+      <article className="mx-auto max-w-5xl space-y-6 px-4 py-24 sm:px-6">
+        <h1 className="font-display text-4xl uppercase sm:text-6xl">
+          {t(
+            "Pita Libanais locations",
+            "Emplacements Pita Libanais",
+            "Sucursales de Pita Libanais",
+          )}
+        </h1>
+        <PitaLibanaisKitchens />
+        <ShoppingCentres />
+        <p className="text-sm text-muted-foreground">
+          {t(
+            "Addresses awaiting confirmation: ",
+            "Adresses à confirmer : ",
+            "Direcciones pendientes de confirmar: ",
+          )}
+          {pendingCentresCount}
+        </p>
+      </article>
+    </FranchiseShell>
+  );
+}
+
+function ShoppingCentres() {
+  const { t } = usePPP();
+  return (
+    <section className="mt-10">
+      <h2 className="font-display text-2xl uppercase leading-none">
+        {t("Shopping centres served", "Centres d'achat desservis", "Centros comerciales atendidos")}
+      </h2>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {confirmedCentres.map((c) => (
+          <li key={c.id} className="border border-border bg-card p-4">
+            <h3 className="font-display text-xl uppercase leading-tight">{c.name}</h3>
+            <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
+              <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <span>
+                {c.address}, {c.city} ({c.province}) {c.postalCode}
+                {!c.verified && (
+                  <span className="mt-1 block text-xs uppercase tracking-wide">
+                    {t("Address to be confirmed", "Adresse à confirmer", "Dirección por confirmar")}
+                  </span>
+                )}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SharedLocationsPage() {
   const { t } = usePPP();
 
   return (
@@ -66,37 +148,7 @@ function LocationsPage() {
           status="coming_soon"
           badgeClass="border-accent text-accent"
         />
-        <section className="mt-10">
-          <h2 className="font-display text-2xl uppercase leading-none">
-            {t(
-              "Shopping centres served",
-              "Centres d'achat desservis",
-              "Centros comerciales atendidos",
-            )}
-          </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {confirmedCentres.map((c) => (
-              <li key={c.id} className="border border-border bg-card p-4">
-                <h3 className="font-display text-xl uppercase leading-tight">{c.name}</h3>
-                <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
-                  <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>
-                    {c.address}, {c.city} ({c.province}) {c.postalCode}
-                    {!c.verified && (
-                      <span className="mt-1 block text-xs uppercase tracking-wide">
-                        {t(
-                          "Address to be confirmed",
-                          "Adresse à confirmer",
-                          "Dirección por confirmar",
-                        )}
-                      </span>
-                    )}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <ShoppingCentres />
         <Section
           title={t("Former locations", "Anciens restaurants", "Antiguos locales")}
           status="closed"

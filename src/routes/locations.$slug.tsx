@@ -1,5 +1,5 @@
 import { locationLabel, locationHoursSchema, locationHoursText } from "@/lib/location-hours";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -12,8 +12,19 @@ import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@
 import { getBrand, orderLinkUrl } from "@/config/brands";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { kitchenLocation } from "@/lib/brand/directory";
 
 export const Route = createFileRoute("/locations/$slug")({
+  beforeLoad: ({ params }) => {
+    const brand = currentBrand();
+    if (brand.id !== "pitalibanais") return;
+    const active = brand.kitchens.find(
+      ({ kitchen }) => kitchenLocation(kitchen)?.slug === params.slug,
+    );
+    if (!active) throw notFound();
+    throw redirect({ to: "/locations", hash: "kitchen-" + active.kitchen });
+  },
   loader: ({ params }) => {
     const loc = locationBySlug(params.slug);
     if (!loc) throw notFound();
