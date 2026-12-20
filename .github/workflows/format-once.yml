@@ -1,13 +1,7 @@
 name: PPPMTL One-Time Formatter
 
-# A targeted, one-shot source formatting repair for 2026-10-28. The push
-# trigger matches ONLY this workflow file, preventing a bot push loop.
-# Future changes elsewhere do not dispatch formatting automatically.
+# Retain the historical PPPMTL repair as an explicit manual action.
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/format-once.yml
   workflow_dispatch:
 
 permissions:
