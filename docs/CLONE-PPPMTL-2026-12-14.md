@@ -9,9 +9,8 @@ de marque, sauf logo/textes/nom, plus les 72 adresses Revenu Québec.
   (logo texte, nom, couleurs, textes et menu de la marque viennent de brands.ts).
 - Canonique déjà dans la source : téléphone 450-999-4999, livraison 5,00 $
   (`DELIVERY_FEE_CENTS = 500`), menu v3.
-- 72 adresses : `src/data/locations-72.json` (fichier partagé identique),
-  `src/config/locations-72.ts` n'expose que les 67 confirmés avec adresse;
-  les 5 pending restent masqués, aucune adresse inventée. Section
+- 72 entrées : `src/data/locations-72.public.json` contient les 67 entrées publiables avec adresse.
+  Les 5 entrées en attente sont représentées uniquement par un décompte. Section
   « Centres d'achat desservis » câblée dans `/locations`.
 - Documents existants du dépôt préservés (README, COMPANY-INFORMATION, audits) :
   non écrasés par le clone.
@@ -28,3 +27,9 @@ de marque, sauf logo/textes/nom, plus les 72 adresses Revenu Québec.
   100 %.
 
 — Taktak
+
+## 20 décembre 2026 — données publiques de l’annuaire
+
+La version publique de la PR #2 conserve les 67 mêmes entrées et les mêmes champs d’adresse affichés par la PR #3. Elle indique les 10 adresses dont la vérification est incomplète et conserve uniquement le nombre de cinq entrées en attente. Le fichier brut est retiré de l’arbre du candidat. Les références fiscales, notes internes et adresses candidates restent hors de la source utilisée par le site. Les révisions historiques du dépôt conservent leurs anciens fichiers. Cette reprise porte seulement sur l’annuaire et ne règle pas les différences de catalogue et de support entre les PR #2 et #3.
+
+— signé Codex / TAKATAK

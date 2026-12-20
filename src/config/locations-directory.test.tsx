@@ -49,6 +49,16 @@ describe("PPP location directory", () => {
   });
 
   it.each([
+    [0, "Address to be confirmed"],
+    [1, "Adresse à confirmer"],
+    [2, "Dirección por confirmar"],
+  ] as const)("labels the ten partially verified addresses in locale %i", (index, badge) => {
+    locale.index = index;
+    const html = renderToStaticMarkup(<Page />);
+    expect(html.split(badge)).toHaveLength(11);
+  });
+
+  it.each([
     [0, "Temporarily closed", "Closed", "Opening soon"],
     [1, "Fermé temporairement", "Fermé", "Ouverture prévue"],
     [2, "Cerrado temporalmente", "Cerrado", "Próxima apertura"],

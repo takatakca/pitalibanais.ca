@@ -1,10 +1,12 @@
 /**
- * 72 emplacements centres d'achat (ordre de Matt, 2026-12-14) — fichier partagé
- * identique dans chaque dépôt de marque : src/data/locations-72.json.
- * 67 confirmés avec adresse; 5 pending sans adresse établie, masqués partout
- * (jamais inventer ni publier une adresse candidate).
+ * Centres d'achat desservis — ordre de Matt du 2026-12-14, VERSION PUBLIQUE.
+ *
+ * Seuls les emplacements confirmés avec adresse sont embarqués (67 sur 72), avec sept champs
+ * d'affichage et un indicateur « verified ». Le fichier partagé complet (références fiscales,
+ * notes internes, adresses candidates des 5 emplacements en attente) n'entre jamais dans ce dépôt
+ * ni dans le JavaScript public : aucune adresse candidate n'est inventée ni publiée.
  */
-import data from "@/data/locations-72.json";
+import data from "@/data/locations-72.public.json";
 
 export interface CentreLocation {
   id: number;
@@ -14,36 +16,12 @@ export interface CentreLocation {
   city: string;
   province: string;
   postalCode: string;
+  /** false : adresse transmise mais vérification incomplète, à afficher avec « adresse à confirmer ». */
+  verified: boolean;
 }
 
-interface RawLocation {
-  id: number;
-  region: string;
-  name: string;
-  address: string | null;
-  city: string | null;
-  province: string;
-  postal_code: string | null;
-  status: string;
-}
+/** Emplacements confirmés avec adresse, les seuls affichables. */
+export const confirmedCentres: CentreLocation[] = data.centres;
 
-const raw = (data as { locations: RawLocation[] }).locations;
-
-/** Seuls les emplacements confirmés avec adresse sont affichables. */
-export const confirmedCentres: CentreLocation[] = raw
-  .filter(
-    (l): l is RawLocation & { address: string; city: string; postal_code: string } =>
-      l.status === "confirmed" && !!l.address && !!l.city && !!l.postal_code,
-  )
-  .map((l) => ({
-    id: l.id,
-    region: l.region,
-    name: l.name,
-    address: l.address,
-    city: l.city,
-    province: l.province,
-    postalCode: l.postal_code,
-  }));
-
-/** Nombre d'emplacements en attente (masqués, sans adresse publiée). */
-export const pendingCentresCount = raw.filter((l) => l.status !== "confirmed").length;
+/** Nombre d'emplacements en attente : un simple compte, jamais de nom ni d'adresse. */
+export const pendingCentresCount: number = data.pendingCount;

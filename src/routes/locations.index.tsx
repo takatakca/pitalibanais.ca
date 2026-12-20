@@ -82,6 +82,15 @@ function LocationsPage() {
                   <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>
                     {c.address}, {c.city} ({c.province}) {c.postalCode}
+                    {!c.verified && (
+                      <span className="mt-1 block text-xs uppercase tracking-wide">
+                        {t(
+                          "Address to be confirmed",
+                          "Adresse à confirmer",
+                          "Dirección por confirmar",
+                        )}
+                      </span>
+                    )}
                   </span>
                 </p>
               </li>
