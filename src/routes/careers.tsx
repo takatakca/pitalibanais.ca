@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -10,8 +10,14 @@ import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import crew from "@/assets/team-crew.jpg";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/careers")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/contact" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "Careers at PPP Pizzeria | Work With PPP" },

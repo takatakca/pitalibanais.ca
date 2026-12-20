@@ -63,6 +63,7 @@ def run(browser, width):
         expect(contact.get_by_text("5839 Rue Jean-Talon E", exact=False)).to_be_visible()
         expect(contact.get_by_text("11:00–23:00", exact=True)).to_have_count(2)
         expect(contact.locator('a[href="tel:+14509994999"]')).to_have_count(2)
+        expect(contact.locator('a[href^="mailto:"]')).to_have_count(0)
         expect(contact).not_to_contain_text("PPP Pizzeria")
         assert page.goto(origin + "/around-the-web").status == 200
         assert urlsplit(page.url).path == "/contact"
@@ -75,6 +76,8 @@ def run(browser, width):
             ("/about", "/menu", "a-propos"),
             ("/phone-order", "/contact", ""),
             ("/offers", "/menu", ""),
+            ("/careers", "/contact", ""),
+            ("/franchise", "/contact", ""),
         ):
             assert page.goto(origin + entry).status == 200
             landed = urlsplit(page.url)
@@ -109,6 +112,8 @@ for path, title in (
     ("/about", "Our Story | PPP Pizzeria Montreal"),
     ("/phone-order", "Order by phone | PPP Pizzeria Montréal"),
     ("/offers", "Offers & Deals | PPP Pizzeria NDG Montréal"),
+    ("/careers", "Careers at PPP Pizzeria | Work With PPP"),
+    ("/franchise", "Franchise With PPP Pizzeria | Bring PPP To Your City"),
     ("/help", "PPP Pizzeria Help Centre"),
     ("/faq", "FAQ | PPP Pizzeria Montréal"),
     ("/support", "Support | PPP Pizzeria Montréal"),
