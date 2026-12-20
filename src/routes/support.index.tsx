@@ -12,7 +12,8 @@ export const Route = createFileRoute("/support/")({
   head: () => {
     if (currentBrand().id === "pitalibanais") {
       const title = "Aide et soutien | Pita Libanais";
-      const description = "Comment joindre Pita Libanais et où obtenir de l’aide pour une commande.";
+      const description =
+        "Comment joindre Pita Libanais et où obtenir de l’aide pour une commande.";
       const url = canonicalUrl("/support");
       return {
         meta: [
