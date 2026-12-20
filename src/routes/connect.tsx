@@ -8,92 +8,114 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
-import { useBrand } from "@/context/brand";
+import { useBrand, useOrderingChannels } from "@/context/brand";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
-import { externalPresence, orderingChannels } from "@/config/external-presence";
+import { canOrderDirectly } from "@/config/brands";
+import { externalPresence } from "@/config/external-presence";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
+import { currentBrand } from "@/lib/brand/current";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/connect")({
-  head: () => ({
-    meta: [
-      { title: "Find PPP Pizzeria Online | NDG Montréal" },
-      {
-        name: "description",
-        content:
-          "Order PPP Pizzeria in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google.",
-      },
-      { property: "og:title", content: "Find PPP Pizzeria Online" },
-      {
-        property: "og:description",
-        content: "Every way to order, follow and reach PPP Pizzeria at 6280 Av. Somerled, NDG.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/connect") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/connect") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const isPpp = brand.id === "ppp";
+    const title = `Find ${brand.name} Online`;
+    return {
+      meta: [
+        { title: isPpp ? `${title} | NDG Montréal` : title },
+        {
+          name: "description",
+          content: isPpp
+            ? "Order PPP Pizzeria in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google."
+            : `Find contact information and links for ${brand.name}.`,
+        },
+        { property: "og:title", content: title },
+        {
+          property: "og:description",
+          content: isPpp
+            ? "Every way to order, follow and reach PPP Pizzeria at 6280 Av. Somerled, NDG."
+            : `Find contact information and links for ${brand.name}.`,
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/connect") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/connect") }],
+    };
+  },
   component: ConnectPage,
 });
 
 function ConnectPage() {
-  const { t } = usePPP();
-  const { id: brandId } = useBrand();
+  const { lang, t } = usePPP();
+  const brand = useBrand();
+  const isPpp = brand.id === "ppp";
+  const orderingChannels = useOrderingChannels(lang);
+  const directOrderAvailable = canOrderDirectly(brand);
   const { googleProfile, address, phone } = pppBusiness;
   const showGoogleReviews =
-    brandId === "ppp" && googleProfile.rating != null && googleProfile.reviewCount != null;
+    isPpp && googleProfile.rating != null && googleProfile.reviewCount != null;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Find PPP", "Trouver PPP")}{" "}
+          {t(`Find ${isPpp ? "PPP" : brand.name}`, `Trouver ${isPpp ? "PPP" : brand.name}`)}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-          {t(
-            "Order PPP Pizzeria in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
-            "Commandez PPP Pizzeria à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
-          )}
+          {isPpp
+            ? t(
+                "Order PPP Pizzeria in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
+                "Commandez PPP Pizzeria à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
+              )
+            : t(
+                `Find contact information and links for ${brand.name}.`,
+                `Trouvez les coordonnées et les liens de ${brand.name}.`,
+              )}
         </p>
 
-        <section className="mt-8">
-          <h2 className="font-display text-3xl uppercase leading-none">
-            {t("Order online", "Commander en ligne")}
-          </h2>
-          <div className="mt-3 grid gap-2 sm:grid-cols-4">
-            <Link
-              to="/order"
-              className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
-            >
-              {t("PPP Direct", "PPP Direct")}
-              <ArrowUpRight className="h-5 w-5" />
-            </Link>
-            {orderingChannels.map((c) => (
-              <a
-                key={c.id}
-                href={c.orderingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackExternalOrder(c.id)}
-                className="press-tap group flex flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
-              >
-                <img
-                  src={c.logo ?? ""}
-                  alt={c.name}
-                  className="h-9 w-auto self-start transition-transform group-hover:-translate-y-1"
-                />
-                <span className="flex items-center gap-1 font-display text-xl uppercase leading-none">
-                  {c.name}
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
+        {(directOrderAvailable || orderingChannels.length > 0) && (
+          <section className="mt-8">
+            <h2 className="font-display text-3xl uppercase leading-none">
+              {t("Order online", "Commander en ligne")}
+            </h2>
+            <div className="mt-3 grid gap-2 sm:grid-cols-4">
+              {directOrderAvailable && (
+                <Link
+                  to="/order"
+                  className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
+                >
+                  {isPpp ? "PPP Direct" : t("Order direct", "Commander directement")}
+                  <ArrowUpRight className="h-5 w-5" />
+                </Link>
+              )}
+              {orderingChannels.map((c) => (
+                <a
+                  key={c.id}
+                  href={c.orderingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackExternalOrder(c.id)}
+                  className="press-tap group flex flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
+                >
+                  <img
+                    src={c.logo ?? ""}
+                    alt={c.name}
+                    className="h-9 w-auto self-start transition-transform group-hover:-translate-y-1"
+                  />
+                  <span className="flex items-center gap-1 font-display text-xl uppercase leading-none">
+                    {c.name}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mt-8">
           <h2 className="font-display text-3xl uppercase leading-none">{t("Social", "Réseaux")}</h2>

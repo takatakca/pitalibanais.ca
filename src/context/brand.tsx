@@ -71,7 +71,7 @@ const PLATFORM_TO_CHANNEL = { ubereats: "uber_eats", doordash: "doordash", skip:
 export function useOrderingChannels(lang: "en" | "fr" | "es"): OrderingChannelConfig[] {
   const brand = useBrand();
   return useMemo(() => {
-    if (brand.id === DEFAULT_BRAND_ID) return orderingChannels;
+    if (brand.id === "ppp") return orderingChannels;
     const seen = new Set<string>();
     const out: OrderingChannelConfig[] = [];
     for (const { kitchen } of brand.kitchens) {
