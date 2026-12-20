@@ -7,6 +7,7 @@ Clone pppmtl exact (Matt 2026-12-14) sauf marque + locations-72
 import json
 import re
 from html import unescape
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -42,6 +43,11 @@ def run(browser, width):
         expect(page.locator("main")).to_contain_text("Centre Eaton")
         expect(page).to_have_title("Locations | Pita Libanais")
         expect(page.locator("main address")).to_have_count(2)
+        heading = page.get_by_role("heading", level=2, name="Adresses en centres d'achat", exact=True)
+        expect(heading).to_be_visible()
+        directory = heading.locator("..")
+        expect(directory.get_by_role("heading", level=3)).to_have_count(67)
+        expect(directory.get_by_text("Adresse à confirmer", exact=True)).to_have_count(10)
         expect(page.locator("main")).to_contain_text(re.compile(r"Adresses à confirmer\s*:\s*5|Addresses awaiting confirmation:\s*5|Direcciones pendientes de confirmar:\s*5", re.I))
         assert page.goto(origin + "/locations/ndg").status == 200
         assert urlsplit(page.url).fragment == "kitchen-ndg"
@@ -122,6 +128,18 @@ def read_catalog(host):
     with urlopen(req, timeout=8) as response:
         assert response.status == 200
         return json.load(response)
+
+
+for host in ("pitalibanais.ca", "www.pitalibanais.ca", "pitalibanais.pppmtl.com"):
+    req = Request(origin + "/api/public/clover-menu", headers={"X-Forwarded-Host": host})
+    try:
+        with urlopen(req, timeout=8) as response:
+            raise AssertionError(f"{host}: unexpected HTTP {response.status} for the live menu")
+    except HTTPError as response:
+        with response:
+            assert response.code == 503, host
+            assert response.headers.get("Cache-Control") == "no-store", host
+            assert response.read().decode("utf-8") == "Live Clover menu unavailable", host
 
 
 pita_catalog = read_catalog("pitalibanais.pppmtl.com")
