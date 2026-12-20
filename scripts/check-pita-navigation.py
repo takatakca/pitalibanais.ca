@@ -64,6 +64,14 @@ def run(browser, width):
         expect(page).to_have_title("Menu | Pita Libanais")
         expect(page.locator("#menu > section[id^='section-'] > ul > li")).to_have_count(18)
         expect(page.locator("#menu")).not_to_contain_text("PPP Pizzeria")
+        for entry, target, section in (
+            ("/about", "/menu", "a-propos"),
+            ("/phone-order", "/contact", ""),
+            ("/offers", "/menu", ""),
+        ):
+            assert page.goto(origin + entry).status == 200
+            landed = urlsplit(page.url)
+            assert (landed.path, landed.fragment) == (target, section)
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
         assert urlsplit(page.url).path == "/contact"
@@ -81,6 +89,9 @@ for path, title in (
     ("/menu", "Full Menu — PPP Pizzeria NDG"),
     ("/locations", "PPP Pizzeria Locations"),
     ("/order", "Order Online | PPP Pizzeria NDG"),
+    ("/about", "Our Story | PPP Pizzeria Montreal"),
+    ("/phone-order", "Order by phone | PPP Pizzeria Montréal"),
+    ("/offers", "Offers & Deals | PPP Pizzeria NDG Montréal"),
 ):
     adjacent = Request(origin + path, headers={"X-Forwarded-Host": "pppmtl.com"})
     with urlopen(adjacent, timeout=8) as response:

@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -13,6 +14,11 @@ import { orderSearch } from "@/lib/order-links";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/offers")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/menu" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "Offers & Deals | PPP Pizzeria NDG Montréal" },
