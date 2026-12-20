@@ -37,7 +37,7 @@ def run(browser, width):
         assert page.goto(origin + "/locations").status == 200
         page.wait_for_load_state("networkidle")
         expect(page.locator("main")).to_contain_text("Centre Eaton")
-        expect(page.locator("main")).to_contain_text(re.compile("venir|coming soon", re.I))
+        expect(page.locator("main")).to_contain_text(re.compile("ouverture prévue|opening soon|próxima apertura", re.I))
         assert page.goto(origin + "/order").status == 200
         page.wait_for_load_state("networkidle")
         expect(page.locator('a[href="tel:+14509994999"]').first).to_have_count(1)
