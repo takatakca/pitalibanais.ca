@@ -47,6 +47,8 @@ describe("Pita Libanais HTTP security response baseline", () => {
       { path: "/api/public/webhooks/clover", method: "GET", response: new Response("ok") },
       { path: "/menu", method: "POST", response: new Response("ok") },
       { path: "/menu", method: "GET", response: new Response("oops", { status: 500 }) },
+      { path: "/menu", method: "GET", response: new Response("unauthorized", { status: 401 }) },
+      { path: "/menu", method: "GET", response: new Response("forbidden", { status: 403 }) },
       {
         path: "/menu",
         method: "GET",
