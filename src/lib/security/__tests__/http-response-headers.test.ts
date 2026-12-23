@@ -33,6 +33,10 @@ describe("Pita Libanais HTTP security response baseline", () => {
     "/%61dmin/orders",
     "/admin%252Forders",
     "/%64ev%2fmenu-audit",
+    "/_server",
+    "/_server/functions",
+    "/admin%25252Forders",
+    "/admin%5Corders",
   ])("keeps sensitive page %s out of caches and search engines", (path) => {
     const result = applyHttpSecurityHeaders(
       request(path),
