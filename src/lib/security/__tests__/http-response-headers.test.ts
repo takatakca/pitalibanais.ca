@@ -85,6 +85,15 @@ describe("Pita Libanais HTTP security response baseline", () => {
     expect(result.headers.getSetCookie()).toHaveLength(2);
   });
 
+  it("preserves public cache policy for HEAD responses", () => {
+    const response = new Response(null, {
+      headers: { "cache-control": "public, max-age=60" },
+    });
+    const result = applyHttpSecurityHeaders(request("/menu", "HEAD"), response);
+    expect(result.headers.get("cache-control")).toBe("public, max-age=60");
+    expect(result.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
   it("adds only a frame-ancestors directive if another CSP already exists", () => {
     const response = new Response("ok", {
       headers: { "content-security-policy": "default-src 'self'; img-src https:" },
