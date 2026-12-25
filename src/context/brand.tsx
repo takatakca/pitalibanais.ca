@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import {
   DEFAULT_BRAND_ID,
+  brandKitchen,
   getBrand,
   liveLinks,
   orderLinkUrl,
@@ -11,7 +12,7 @@ import {
   type Kitchen,
   type OrderLink,
 } from "@/config/brands";
-import { itemForClover, kitchenFactsForBrand } from "@/lib/brand/facts";
+import { itemForClover } from "@/lib/brand/facts";
 import type { MenuItem } from "@/data/menu";
 
 export { itemForClover };
@@ -52,7 +53,7 @@ export interface BrandKitchenView {
 /** The brand's kitchens with their live store links in the visitor's language. */
 export function brandKitchens(brand: Brand, lang: "en" | "fr" | "es"): BrandKitchenView[] {
   return brand.kitchens.map(({ kitchen }) => ({
-    kitchen: kitchenFactsForBrand(brand, kitchen),
+    kitchen: brandKitchen(brand, kitchen),
     links: liveLinks(brand, kitchen).map((link) => ({
       link,
       name: PLATFORM_NAMES[link.platform],
@@ -70,7 +71,7 @@ const PLATFORM_TO_CHANNEL = { ubereats: "uber_eats", doordash: "doordash", skip:
 export function useOrderingChannels(lang: "en" | "fr" | "es"): OrderingChannelConfig[] {
   const brand = useBrand();
   return useMemo(() => {
-    if (brand.id === DEFAULT_BRAND_ID) return orderingChannels;
+    if (brand.id === "ppp") return orderingChannels;
     const seen = new Set<string>();
     const out: OrderingChannelConfig[] = [];
     for (const { kitchen } of brand.kitchens) {

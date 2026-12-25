@@ -32,7 +32,6 @@ export type PPPEvent =
   | "external_presence_clicked"
   | "track_provider_selected"
   | "support_route_selected"
-  | "callback_requested"
   | "favourite_added"
   | "favourite_removed"
   | "saved_address_added"
@@ -87,16 +86,8 @@ export function trackProviderSelected(
 
 /** Support routing choice (which contact path a visitor picked). */
 export function trackSupportRouted(
-  route: "location" | "general" | "phone_order" | "track_order" | "callback",
+  route: "location" | "general" | "phone_order" | "track_order",
   sourcePage = typeof window === "undefined" ? "" : window.location.pathname,
 ) {
   track("support_route_selected", { route, sourcePage });
-}
-
-/** Callback request submitted from the CallbackSheet, before/without a live provider. */
-export function trackCallbackRequested(
-  payload: { locationId: string | null; reason: string },
-  sourcePage = typeof window === "undefined" ? "" : window.location.pathname,
-) {
-  track("callback_requested", { ...payload, sourcePage });
 }

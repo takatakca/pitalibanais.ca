@@ -162,6 +162,19 @@ describe("saved cart recovery is visible and does not alter valid Clover choices
     expect(result.lines[0]?.unitPrice).toBe(price);
   });
 
+  it("removes only unavailable lines from a saved mixed cart", () => {
+    const unavailable = menuItems.filter((item) => item.cloverItemId && !item.isAvailable);
+    expect(unavailable.length).toBeGreaterThan(0);
+    const selections = pitaCombo();
+    const keep = savedLine(selections, unitPriceFor(pita(), selections));
+    for (const item of unavailable) {
+      expect(canAddCartLine(item, 1, {}), item.id).toBe(false);
+      const stale = { ...savedLine({}, item.price), itemId: item.id, lineId: "stale" };
+      const result = reconcileSavedCart([stale, keep], findItem, null);
+      expect(result, item.id).toMatchObject({ removed: 1, updated: 0, lines: [keep] });
+    }
+  });
+
   it("notices outdated price and obsolete optional group while preserving required choices", () => {
     const selections = { ...pitaCombo(), oldSauce: "no-longer-offered" };
     const result = reconcileSavedCart([savedLine(selections, 0)], findItem, null);
@@ -246,10 +259,42 @@ describe("site slot -> Clover item map", () => {
 });
 
 describe("Clover inventory rules", () => {
+  it("only offers mapped items that pass Clover's public category rules", () => {
+    // A manually added entry can match the site, mobile app and stored prices while
+    // never reaching checkout. Check the recorded categories through the same filter.
+    // This offline check cannot establish the current state of the merchant account.
+    const { categories, items } = cloverSnapshot;
+    const byCategory = new Map(categories.map((c) => [c.id, c]));
+    const byId = new Map(items.map((item) => [item.id, item]));
+    const offered = cloverItemMap.filter((slot) => byId.get(slot.clover)?.available);
+    expect(offered.length).toBeGreaterThan(0);
+
+    const normalized = normalizeCloverInventory(
+      {
+        categories,
+        modifierGroups: [],
+        items: offered.map(({ clover }) => {
+          const item = byId.get(clover)!;
+          return {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            priceType: "FIXED",
+            categories: item.categoryIds.map((id) => byCategory.get(id) ?? { id }),
+          };
+        }),
+      },
+      { source: "offline-category-check" },
+    );
+    const accepted = new Set(normalized.items.map((item) => item.id));
+    const rejected = offered.filter((slot) => !accepted.has(slot.clover)).map((slot) => slot.site);
+    expect(rejected).toEqual([]);
+  });
+
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 176 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
-    expect(cloverSnapshot.items).toHaveLength(178);
+    // The snapshot retains unavailable items so links and saved carts can be reconciled.
+    expect(cloverSnapshot.items).toHaveLength(179);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
 
@@ -274,6 +319,8 @@ describe("Clover inventory rules", () => {
         items: [
           item("OK", [cat("C1", "Pizza")]),
           item("EIGHTY_SIXED", [cat("C1", "Pizza")], { available: false }),
+          item("NO_CATEGORY", []),
+          item("UNKNOWN_CATEGORY", [cat("NOT_LISTED", "Unknown")]),
           item("HIDDEN", [cat("C1", "Pizza")], { hidden: true }),
           item("STAFF", [cat("C1", "Pizza"), cat("C2", "Menu Employés")]),
           item("INSTORE", [cat("C3", "INSTORE PROMOTIONS")]),
@@ -433,9 +480,9 @@ describe("cart -> Clover Hosted Checkout", () => {
       customer: { name: "Marie Tremblay", phone: "+1 (514) 555-0100", email: null },
       taxRates: QUEBEC_TAX_RATES,
       urls: {
-        success: "https://pitalibanais.ca/orders/ord_1?paid=1",
-        failure: "https://pitalibanais.ca/checkout?payment=failed",
-        cancel: "https://pitalibanais.ca/checkout?payment=cancelled",
+        success: "https://pppmtl.com/orders/ord_1?paid=1",
+        failure: "https://pppmtl.com/checkout?payment=failed",
+        cancel: "https://pppmtl.com/checkout?payment=cancelled",
       },
     });
     expect(body.customer).toEqual({
@@ -443,7 +490,7 @@ describe("cart -> Clover Hosted Checkout", () => {
       lastName: "Tremblay",
       phoneNumber: "5145550100",
     });
-    expect(body.redirectUrls.success).toBe("https://pitalibanais.ca/orders/ord_1?paid=1");
+    expect(body.redirectUrls.success).toBe("https://pppmtl.com/orders/ord_1?paid=1");
     const line = body.shoppingCart.lineItems[0]!;
     expect(line).toMatchObject({
       name: "Pita / Wrap Mixte — Shish Taouk & Shawarma",
@@ -496,8 +543,8 @@ describe("Clover webhook", () => {
   });
 
   it("titles the order so the Food Hub kitchen tablet knows it is a website order", () => {
-    const title = websiteOrderTitle("PL-ABC12", "Marie");
-    expect(title).toBe("🌐 Site web · PL-ABC12 · Marie");
+    const title = websiteOrderTitle("PPP-ABC12", "Marie");
+    expect(title).toBe("🌐 Site web · PPP-ABC12 · Marie");
     expect(isWebsiteTitled(title)).toBe(true);
   });
 });
@@ -654,7 +701,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex")}`;
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/provider?provider=clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/provider?provider=clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": sig },
@@ -662,7 +709,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
       );
     const first = await (await send()).json();
     expect(first).toMatchObject({ received: true, applied: true, titled: true, printed: true });
-    expect(title.startsWith("🌐 Site web · PL-")).toBe(true);
+    expect(title.startsWith("🌐 Site web · PPP-")).toBe(true);
     expect(await getOrderById(created.data.id)).toMatchObject({
       paymentStatus: "PAID",
       status: "ACCEPTED",
@@ -724,13 +771,13 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const t = Math.floor(Date.now() / 1000);
     const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex")}`;
     await handleCloverHostedCheckoutWebhook(
-      new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+      new Request("https://pppmtl.com/api/public/webhooks/clover", {
         method: "POST",
         body: raw,
         headers: { "clover-signature": sig },
       }),
     );
-    expect(title).toMatch(/^🌐 Site web · PL-[A-Z0-9]{5} · Marie · LIVRAISON$/);
+    expect(title).toMatch(/^🌐 Site web · PPP-[A-Z0-9]{5} · Marie · LIVRAISON$/);
     const titleCall = calls.find(
       (c) => c.url.includes("/orders/ORDER1") && c.init?.method === "POST",
     );
@@ -761,7 +808,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
     const forged = await handleCloverHostedCheckoutWebhook(
-      new Request("https://pitalibanais.ca/api/public/webhooks/provider?provider=clover", {
+      new Request("https://pppmtl.com/api/public/webhooks/provider?provider=clover", {
         method: "POST",
         body: "{}",
         headers: { "clover-signature": "t=1,v1=00" },
@@ -771,7 +818,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     expect(printed).toBe(0);
   });
 
-  it("refuses a signed merchant payment that is not linked to a Pita Libanais checkout", async () => {
+  it("refuses a signed merchant payment that is not linked to a PPP checkout", async () => {
     vi.stubEnv("CLOVER_API_TOKEN", "rest_test");
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
@@ -788,7 +835,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },
@@ -822,7 +869,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },
@@ -852,7 +899,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
       const digest = createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex");
       const signature = `t=${t},v1=${digest}`;
       return handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": signature },
@@ -905,7 +952,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const signature = `t=${t},v1=${digest}`;
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": signature },
@@ -959,7 +1006,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pitalibanais.ca/api/public/webhooks/clover", {
+        new Request("https://pppmtl.com/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },

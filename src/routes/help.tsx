@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -21,21 +22,27 @@ import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { factsForTopic, type KnowledgeTopic } from "@/knowledge";
 import { trackExternalOrder, trackSupportRouted } from "@/lib/analytics";
+import { backendEnabled } from "@/lib/customer/repositories";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/help")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/support" });
+    }
+  },
   head: () => ({
     meta: [
-      { title: "Pita Libanais Help Centre | Orders, Delivery & Account" },
+      { title: "PPP Pizzeria Help Centre | Orders, Delivery & Locations" },
       {
         name: "description",
         content:
-          "Get help with a Pita Libanais order, your Pita Libanais account, and questions about the menu, hours and locations.",
+          "Get help with a PPP Pizzeria order, delivery on Uber Eats, DoorDash or Skip, the menu, hours and locations.",
       },
-      { property: "og:title", content: "Pita Libanais Help Centre" },
+      { property: "og:title", content: "PPP Pizzeria Help Centre" },
       {
         property: "og:description",
-        content: "Order help, delivery help, account help and restaurant questions, in one place.",
+        content: "Find help with orders, deliveries and restaurant questions.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/help") },
@@ -84,13 +91,13 @@ function HelpPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
-          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            Pita Libanais {pppBusiness.shortLocationName}
+          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground">
+            PPP {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {tr("help.title")}
           </h1>
-          <p className="mt-3 max-w-xl text-sm text-primary-foreground/90">{tr("help.subtitle")}</p>
+          <p className="mt-3 max-w-xl text-sm text-primary-foreground">{tr("help.subtitle")}</p>
           <a
             href={pppBusiness.phone.href}
             onClick={() => trackSupportRouted("phone_order")}
@@ -107,22 +114,42 @@ function HelpPage() {
               {tr("help.pickTopic")}
             </h2>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-              {topics.map((topic) => (
-                <button
-                  key={topic.id}
-                  onClick={() => {
-                    setBranch(topic.id);
-                    trackSupportRouted("general");
-                  }}
-                  className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
-                >
-                  <topic.icon className="h-5 w-5 text-primary" />
-                  <h3 className="mt-3 font-display text-2xl uppercase leading-none">
-                    {topic.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{topic.body}</p>
-                </button>
-              ))}
+              {topics.map((topic) =>
+                topic.id === "account" && !backendEnabled ? (
+                  <Link
+                    key={topic.id}
+                    to="/order"
+                    className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
+                  >
+                    <ShoppingBag aria-hidden="true" className="h-5 w-5 text-primary" />
+                    <h3 className="mt-3 font-display text-2xl uppercase leading-none">
+                      {t("Order as a guest", "Commander sans compte", "Pedir sin cuenta")}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {t(
+                        "Browse the menu and build your order without signing in.",
+                        "Consultez le menu et préparez votre commande sans vous connecter.",
+                        "Consulta el menú y prepara tu pedido sin iniciar sesión.",
+                      )}
+                    </p>
+                  </Link>
+                ) : (
+                  <button
+                    key={topic.id}
+                    onClick={() => {
+                      setBranch(topic.id);
+                      trackSupportRouted("general");
+                    }}
+                    className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
+                  >
+                    <topic.icon className="h-5 w-5 text-primary" />
+                    <h3 className="mt-3 font-display text-2xl uppercase leading-none">
+                      {topic.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{topic.body}</p>
+                  </button>
+                ),
+              )}
             </div>
           </>
         ) : (
@@ -171,7 +198,7 @@ function HelpPage() {
               </>
             )}
 
-            {branch === "account" && (
+            {branch === "account" && backendEnabled && (
               <>
                 <h2 className="mt-4 font-display text-4xl uppercase leading-none">
                   {tr("help.accountHelp")}
@@ -182,11 +209,7 @@ function HelpPage() {
                     to="/account"
                     className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
                   >
-                    {t(
-                      "Open My Pita Libanais",
-                      "Ouvrir Mon Pita Libanais",
-                      "Abrir Mi Pita Libanais",
-                    )}
+                    {t("Open My PPP", "Ouvrir Mon PPP", "Abrir Mi PPP")}
                   </Link>
                   <Link
                     to="/account/forgot-password"

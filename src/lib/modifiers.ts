@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/types";
 /**
  * Option (modifier) rules, shared by the item sheet, the cart and the server. Pure.
  *
@@ -150,22 +151,35 @@ export function keepKnownSelections(
   return out;
 }
 
+export function optionLabel(
+  option: Pick<ModifierChoice, "labelEn" | "labelFr" | "labelEs">,
+  lang: Lang,
+) {
+  if (lang === "fr") return option.labelFr;
+  return lang === "es" ? (option.labelEs ?? option.labelEn) : option.labelEn;
+}
+
 /** "Sauce: Ail · Trio: Frites + Pepsi (+$5.42)" pieces, in the active language. */
 export function selectionSummary(
   groups: ModifierGroup[],
   selections: LineSelections,
-  fr: boolean,
+  lang: Lang,
 ): string[] {
   return chosenOptions(groups, selections).map(
     ({ group, choices }) =>
-      `${fr ? group.labelFr : group.labelEn}: ${choices.map((c) => (fr ? c.labelFr : c.labelEn)).join(", ")}`,
+      `${optionLabel(group, lang)}: ${choices.map((c) => optionLabel(c, lang)).join(", ")}`,
   );
 }
 
 /** Section badge on the item sheet: how many to choose, or that the group is optional. */
-export function groupRule(group: ModifierGroup, fr: boolean): string {
+export function groupRule(group: ModifierGroup, lang: Lang): string {
+  const fr = lang === "fr";
   const min = groupMin(group);
   const max = groupMax(group);
+  if (lang === "es") {
+    if (min >= 1) return min === max ? `Elige ${min}` : `Elige de ${min} a ${max}`;
+    return max > 1 && max < group.choices.length ? `Opcional · hasta ${max}` : "Opcional";
+  }
   if (min >= 1) {
     if (min === max) return fr ? `Choisissez-en ${min}` : `Choose ${min}`;
     return fr ? `Choisissez-en ${min} à ${max}` : `Choose ${min} to ${max}`;

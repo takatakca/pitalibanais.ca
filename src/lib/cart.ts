@@ -1,4 +1,4 @@
-import type { MenuItem, OrderMode } from "@/data/menu";
+import type { MenuItem, OrderMode, Lang } from "@/data/menu";
 import {
   checkSelections,
   keepKnownSelections,
@@ -33,6 +33,11 @@ export interface CartTotals {
   itemCount: number;
 }
 
+/** A saved link can resolve to an item that is no longer sold at the current kitchen. */
+export function isItemAvailableAt(item: MenuItem, locationId?: string | null): boolean {
+  return item.isAvailable && (locationId == null || item.locationIds.includes(locationId));
+}
+
 /**
  * The customer cart shares Clover's real min/max modifier rules with server
  * checkout. Reject incomplete or stale lines before they reach the checkout
@@ -45,8 +50,7 @@ export function canAddCartLine(
   locationId?: string | null,
 ): boolean {
   return (
-    item.isAvailable &&
-    (locationId == null || item.locationIds.includes(locationId)) &&
+    isItemAvailableAt(item, locationId) &&
     Number.isSafeInteger(quantity) &&
     quantity >= 1 &&
     quantity <= 50 &&
@@ -147,9 +151,9 @@ export function newLine(
 }
 
 /** Human-readable summary of a line's chosen options, in the active language. */
-export function selectionLabels(item: MenuItem | null, selections: LineSelections, fr: boolean) {
+export function selectionLabels(item: MenuItem | null, selections: LineSelections, lang: Lang) {
   if (!item?.modifierGroups) return [];
-  return selectionSummary(item.modifierGroups, selections, fr);
+  return selectionSummary(item.modifierGroups, selections, lang);
 }
 
 /**

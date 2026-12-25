@@ -1,7 +1,10 @@
+import { localizedName } from "@/lib/search";
 import { useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Minus, Phone, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { useIsPPP } from "@/context/brand";
+import { canContinuePPPDirect } from "@/lib/ppp-checkout-location";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { marketplaceChannels } from "@/lib/channels";
@@ -14,8 +17,21 @@ import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
  * not wired, so the final action is truthful about what happens next.
  */
 export function CartPanel() {
-  const { cart, cartOpen, closeCart, setLineQuantity, removeLine, clearCart, mode, lang, t } =
-    usePPP();
+  const {
+    cart,
+    cartOpen,
+    closeCart,
+    setLineQuantity,
+    removeLine,
+    clearCart,
+    mode,
+    lang,
+    t,
+    locationId,
+    selectedLocationId,
+    openLocationSheet,
+  } = usePPP();
+  const isPPP = useIsPPP();
   const navigate = useNavigate();
   const location = useSelectedLocation();
   const totals = cartTotals(cart);
@@ -26,6 +42,50 @@ export function CartPanel() {
 
   if (!cartOpen) return null;
 
+  if (!canContinuePPPDirect(isPPP, selectedLocationId, locationId)) {
+    return (
+      <div className="dim-in fixed inset-0 z-[88] flex justify-end bg-background/80 backdrop-blur-sm">
+        <aside
+          ref={dialogRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Your order", "Votre commande", "Tu pedido")}
+          className="flex h-full w-full max-w-md flex-col gap-4 bg-card p-5"
+        >
+          <button
+            ref={closeButtonRef}
+            onClick={closeCart}
+            aria-label={t("Close", "Fermer", "Cerrar")}
+            className="self-end border border-border p-2 focus-ppp"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <h2 className="font-display text-2xl uppercase">
+            {t("Choose your kitchen", "Choisissez votre cuisine", "Elige tu cocina")}
+          </h2>
+          <p role="status">
+            {t(
+              "PPP Direct is not available for this selection. Your basket has not been transferred to another restaurant.",
+              "PPP Direct n’est pas disponible pour cette sélection. Votre panier n’a pas été transféré à une autre succursale.",
+              "PPP Direct no está disponible para esta selección. Tu carrito no se ha transferido a otro restaurante.",
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              closeCart();
+              openLocationSheet();
+            }}
+            className="bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground focus-ppp"
+          >
+            {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
+          </button>
+        </aside>
+      </div>
+    );
+  }
+
   return (
     <div className="dim-in fixed inset-0 z-[88] flex justify-end bg-background/80 backdrop-blur-sm">
       <aside
@@ -33,12 +93,12 @@ export function CartPanel() {
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={t("Your order", "Votre commande")}
+        aria-label={t("Your order", "Votre commande", "Tu pedido")}
         className="slide-in-right-panel flex h-full w-full max-w-md flex-col border-l border-border bg-card"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-2xl uppercase leading-none">
-            {t("Your order", "Votre commande")}
+            {t("Your order", "Votre commande", "Tu pedido")}
             <span key={totals.itemCount} className="bump ml-2 inline-block text-accent">
               {totals.itemCount}
             </span>
@@ -46,7 +106,7 @@ export function CartPanel() {
           <button
             ref={closeButtonRef}
             onClick={closeCart}
-            aria-label={t("Close", "Fermer")}
+            aria-label={t("Close", "Fermer", "Cerrar")}
             className="border border-border p-2 focus-ppp"
           >
             <X className="h-4 w-4" />
@@ -58,12 +118,13 @@ export function CartPanel() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag className="h-8 w-8 text-muted-foreground" />
               <p className="mt-3 font-display text-2xl uppercase leading-none">
-                {t("Your order is empty", "Votre commande est vide")}
+                {t("Your order is empty", "Votre commande est vide", "Tu pedido está vacío")}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
                   "Add something from the menu to get started.",
-                  "Ajoutez un item du menu pour commencer.",
+                  "Ajoutez un article du menu pour commencer.",
+                  "Agrega un artículo del menú para empezar.",
                 )}
               </p>
             </div>
@@ -71,8 +132,8 @@ export function CartPanel() {
             <ul className="space-y-3">
               {cart.map((line, i) => {
                 const item = menuRepository.getItem(line.itemId);
-                const name = item ? (lang === "fr" ? item.nameFr : item.nameEn) : line.itemId;
-                const options = selectionLabels(item, line.selections ?? {}, lang === "fr");
+                const name = item ? localizedName(item, lang) : line.itemId;
+                const options = selectionLabels(item, line.selections ?? {}, lang);
                 return (
                   <li
                     key={line.lineId}
@@ -95,7 +156,7 @@ export function CartPanel() {
                       </div>
                       <span className="shrink-0 font-display text-lg leading-none text-accent">
                         {line.unitPrice === null
-                          ? t("See price", "Voir le prix")
+                          ? t("See price", "Voir le prix", "Ver precio")
                           : `$${(line.unitPrice * line.quantity).toFixed(2)}`}
                       </span>
                     </div>
@@ -103,7 +164,11 @@ export function CartPanel() {
                       <div className="flex items-center border border-border">
                         <button
                           onClick={() => setLineQuantity(line.lineId, line.quantity - 1)}
-                          aria-label={t("Decrease quantity", "Diminuer la quantité")}
+                          aria-label={t(
+                            "Decrease quantity",
+                            "Diminuer la quantité",
+                            "Reducir cantidad",
+                          )}
                           className="p-2 focus-ppp"
                         >
                           <Minus className="h-3.5 w-3.5" />
@@ -112,7 +177,11 @@ export function CartPanel() {
                         <button
                           onClick={() => setLineQuantity(line.lineId, line.quantity + 1)}
                           disabled={line.quantity >= 50}
-                          aria-label={t("Increase quantity", "Augmenter la quantité")}
+                          aria-label={t(
+                            "Increase quantity",
+                            "Augmenter la quantité",
+                            "Aumentar cantidad",
+                          )}
                           className="p-2 focus-ppp disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Plus className="h-3.5 w-3.5" />
@@ -126,7 +195,7 @@ export function CartPanel() {
                         className="ml-auto inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        {t("Remove", "Retirer")}
+                        {t("Remove", "Retirer", "Quitar")}
                       </button>
                     </div>
                   </li>
@@ -140,7 +209,11 @@ export function CartPanel() {
           <div className="border-t border-border p-5">
             <div className="flex items-baseline justify-between">
               <span className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-                {t("Subtotal of priced items", "Sous-total des items avec prix")}
+                {t(
+                  "Subtotal of priced items",
+                  "Sous-total des items avec prix",
+                  "Subtotal de los artículos con precio",
+                )}
               </span>
               <span className="font-display text-3xl leading-none">
                 ${totals.knownSubtotal.toFixed(2)}
@@ -151,6 +224,7 @@ export function CartPanel() {
                 {t(
                   `${totals.unpricedLines} item(s) are priced by the restaurant and are not in this subtotal.`,
                   `${totals.unpricedLines} item(s) sont tarifés par le restaurant et ne sont pas inclus dans ce sous-total.`,
+                  `El restaurante fijará el precio de ${totals.unpricedLines} artículo(s) que aún no figuran en el subtotal.`,
                 )}
               </p>
             )}
@@ -158,6 +232,7 @@ export function CartPanel() {
               {t(
                 "Taxes, delivery and any fees are confirmed by the restaurant when the order is placed.",
                 "Taxes, livraison et frais sont confirmés par le restaurant au moment de la commande.",
+                "El restaurante confirma los impuestos, el envío y los demás cargos al hacer el pedido.",
               )}
             </p>
 
@@ -199,7 +274,7 @@ export function CartPanel() {
                 className="mt-3 flex items-center justify-center gap-2 border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
               >
                 <Phone className="h-4 w-4 text-primary" />
-                {t("Call to order", "Appeler pour commander")}
+                {t("Call to order", "Appeler pour commander", "Llamar para pedir")}
               </a>
             )}
             {marketplaces.length > 0 && (
@@ -221,7 +296,7 @@ export function CartPanel() {
               onClick={clearCart}
               className="mt-3 w-full text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Clear order", "Vider la commande")}
+              {t("Clear order", "Vider la commande", "Vaciar el pedido")}
             </button>
           </div>
         )}

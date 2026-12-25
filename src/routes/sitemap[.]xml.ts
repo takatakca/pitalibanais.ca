@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DEFAULT_BRAND_ID } from "@/config/brands";
 import type {} from "@tanstack/react-start";
+import { BRANDS } from "@/config/brands";
 import { restaurantLocations } from "@/config/locations";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 
@@ -24,14 +24,27 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/gift-cards", changefreq: "monthly", priority: "0.4" },
         ];
         const entries: SitemapEntry[] =
-          currentBrand().id !== DEFAULT_BRAND_ID
+          currentBrand().id !== "ppp"
             ? franchise
             : [
-                { path: "/locations", changefreq: "weekly", priority: "0.8" },
+                { path: "/marques", changefreq: "weekly", priority: "0.8" },
+                ...BRANDS.flatMap<SitemapEntry>((brand) =>
+                  brand.publicListingUrl
+                    ? [
+                        {
+                          path: new URL(brand.publicListingUrl).pathname,
+                          changefreq: "weekly",
+                          priority: "0.8",
+                        },
+                      ]
+                    : [],
+                ),
                 { path: "/", changefreq: "weekly", priority: "1.0" },
                 { path: "/order", changefreq: "daily", priority: "0.9" },
                 { path: "/menu", changefreq: "daily", priority: "0.9" },
                 { path: "/offers", changefreq: "daily", priority: "0.8" },
+                { path: "/rewards", changefreq: "monthly", priority: "0.5" },
+                { path: "/help", changefreq: "monthly", priority: "0.5" },
                 { path: "/gift-cards", changefreq: "monthly", priority: "0.6" },
                 { path: "/track", changefreq: "weekly", priority: "0.6" },
                 { path: "/phone-order", changefreq: "monthly", priority: "0.5" },

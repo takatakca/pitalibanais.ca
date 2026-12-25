@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -25,12 +26,17 @@ import {
 } from "@/config/locations";
 import { externalPresence } from "@/config/external-presence";
 
-const TITLE_EN = "Our Story | Pita Libanais Montreal";
-const TITLE_FR = "Notre histoire | Pita Libanais Montréal";
+const TITLE_EN = "Our Story | PPP Pizzeria Montreal";
+const TITLE_FR = "Notre histoire | PPP Pizzeria Montréal";
 const DESC_EN =
-  "Pita Libanais serves Lebanese food for pickup and delivery from its NDG and Saint-Léonard kitchens: plates and pitas to share, shish taouk and shawarma.";
+  "PPP Pizzeria started as one kitchen in Montréal-Nord and now serves Montréal from NDG and Sainte-Catherine E, with more neighbourhoods on the way.";
 
 export const Route = createFileRoute("/about")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/menu", hash: "a-propos" });
+    }
+  },
   head: () => ({
     meta: [
       { title: TITLE_EN },
@@ -54,7 +60,7 @@ export const Route = createFileRoute("/about")({
               url: canonicalUrl("/about"),
               name: TITLE_EN,
               description: DESC_EN,
-              about: { "@type": "Organization", name: "Pita Libanais", url: SITE_URL },
+              about: { "@type": "Organization", name: "PPP Pizzeria", url: SITE_URL },
             },
             {
               "@type": "BreadcrumbList",
@@ -95,6 +101,9 @@ function AboutPage() {
   const { containerRef, layer } = usePointerDepth(5);
 
   const openCount = openLocations.length;
+  const soonCount = comingSoonLocations.length;
+  const pastCount = pastLocations.length;
+  const origin = pastLocations.find((l) => l.slug === "montreal-nord") ?? pastLocations[0];
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -108,24 +117,20 @@ function AboutPage() {
           <div className="mx-auto grid max-w-[80rem] items-center gap-8 px-3 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
             <div>
               <Reveal>
-                <Eyebrow>
-                  {t("Pita Libanais — our story", "Pita Libanais — notre histoire")}
-                </Eyebrow>
+                <Eyebrow>{t("PPP Pizzeria — our story", "PPP Pizzeria — notre histoire")}</Eyebrow>
               </Reveal>
               <Reveal delay={90}>
                 <h1 className="clip-rise mt-3 font-display text-[2.6rem] uppercase leading-[0.86] sm:text-7xl lg:text-8xl">
-                  {t("Lebanese food, made to share.", "Cuisine libanaise, à partager.")}
+                  {t("Built in Montréal.", "Né à Montréal.")}
                   <br />
-                  <span className="text-flame">
-                    {t("From NDG and Saint-Léonard.", "De NDG et de Saint-Léonard.")}
-                  </span>
+                  <span className="text-flame">{t("Still moving.", "Toujours en mouvement.")}</span>
                 </h1>
               </Reveal>
               <Reveal delay={180}>
                 <p className="mt-4 max-w-md text-sm text-muted-foreground sm:text-base">
                   {t(
-                    "Four plates or four pitas for the family, combos for two, and shish taouk and shawarma as a sub, a poutine or a pizza.",
-                    "Quatre assiettes ou quatre pitas pour la famille, trios pour deux, et le shish taouk et le shawarma en sous-marin, en poutine ou sur pizza.",
+                    "One kitchen started it. PPP kept growing — pizza, chicken, poutine and subs made for the neighbourhood, now cooked in more than one part of the city.",
+                    "Une seule cuisine a tout lancé. PPP a continué de grandir — pizza, poulet, poutine et sous-marins faits pour le quartier, maintenant cuisinés dans plus d'un coin de la ville.",
                   )}
                 </p>
               </Reveal>
@@ -133,13 +138,18 @@ function AboutPage() {
               {/* 09 — location strip, derived from config */}
               <Reveal delay={280}>
                 <dl className="mt-6 flex flex-wrap items-stretch gap-x-6 gap-y-3 border-t border-border pt-4">
-                  {[{ n: openCount, l: t("Open now", "Ouverts") }].map((s) => (
-                    <div key={s.l} className="min-w-[5.5rem]">
-                      <dt className="sr-only">{s.l}</dt>
-                      <dd className="font-display text-3xl leading-none sm:text-4xl">{s.n}</dd>
-                      <p className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
+                  {[
+                    { n: openCount, l: t("In operation", "En activité", "En actividad") },
+                    { n: soonCount, l: t("Coming soon", "Bientôt") },
+                    { n: pastCount, l: t("In our history", "Dans notre histoire") },
+                  ].map((s) => (
+                    <div key={s.l} className="flex min-w-[5.5rem] flex-col">
+                      <dt className="order-2 mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
                         {s.l}
-                      </p>
+                      </dt>
+                      <dd className="order-1 font-display text-3xl leading-none sm:text-4xl">
+                        {s.n}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -151,8 +161,8 @@ function AboutPage() {
                 <img
                   src={storefront}
                   alt={t(
-                    "A Pita Libanais plate",
-                    "Une devanture Pita Libanais éclairée le soir à Montréal",
+                    "A PPP Pizzeria storefront lit up at night in Montréal",
+                    "Une devanture PPP Pizzeria éclairée le soir à Montréal",
                   )}
                   loading="eager"
                   className="h-full w-full object-cover"
@@ -167,18 +177,59 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* 03 — Pita Libanais TODAY */}
+        {/* 02 — WHERE PPP STARTED */}
+        {origin && (
+          <section className="mx-auto grid max-w-[80rem] gap-6 px-3 py-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:py-16">
+            <Reveal className="relative">
+              <div className="clip-rise relative overflow-hidden">
+                <img
+                  src={crew}
+                  alt=""
+                  loading="lazy"
+                  className="ken-burns h-56 w-full object-cover sm:h-96"
+                />
+                <span className="absolute left-0 top-0 bg-background px-2 py-1 font-display text-[0.55rem] uppercase tracking-[0.3em] text-muted-foreground">
+                  {t("Former location — closed", "Ancien emplacement — fermé")}
+                </span>
+              </div>
+            </Reveal>
+            <Reveal delay={90}>
+              <Eyebrow>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {t("Where PPP started", "Là où PPP a commencé")}
+                </span>
+              </Eyebrow>
+              <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
+                {origin.neighborhood}
+              </h2>
+              <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
+                {t(
+                  "PPP started in Montréal-Nord as a neighbourhood food operation built around what people actually order — pizza, chicken, poutine, subs and late-night comfort food. That original address is closed today, but it's still where the name and the menu come from.",
+                  "PPP a commencé à Montréal-Nord comme un commerce de quartier bâti autour de ce que les gens commandent vraiment — pizza, poulet, poutine, sous-marins et bouffe réconfort de fin de soirée. Cette adresse d'origine est fermée aujourd'hui, mais c'est de là que viennent le nom et le menu.",
+                )}
+              </p>
+              <Link
+                to="/locations/$slug"
+                params={{ slug: origin.slug }}
+                className="cta-motion mt-5 inline-flex items-center gap-2 border border-border px-5 py-3 font-display text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
+              >
+                {t("View the Montréal-Nord story", "Voir l'histoire de Montréal-Nord")}
+                <ArrowUpRight className="cta-arrow h-4 w-4" />
+              </Link>
+            </Reveal>
+          </section>
+        )}
+
+        {/* 03 — PPP TODAY */}
         <section className="border-y border-border bg-card/40">
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal>
-              <Eyebrow>{t("Pita Libanais today", "Pita Libanais aujourd'hui")}</Eyebrow>
+              <Eyebrow>{t("PPP today", "PPP aujourd'hui")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {openCount === 2
-                  ? t("Two kitchens. One Pita Libanais.", "Deux cuisines. Un seul Pita Libanais.")
-                  : t(
-                      "Pita Libanais is growing across Montréal.",
-                      "Pita Libanais grandit à travers Montréal.",
-                    )}
+                  ? t("Two kitchens. One PPP.", "Deux cuisines. Un seul PPP.")
+                  : t("PPP is growing across Montréal.", "PPP grandit à travers Montréal.")}
               </h2>
             </Reveal>
             <div className="mt-8 flex flex-col gap-px bg-border">
@@ -195,23 +246,23 @@ function AboutPage() {
             <Reveal>
               <Eyebrow>{t("The food", "La bouffe")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t("This is Pita Libanais.", "Ça, c'est Pita Libanais.")}
+                {t("This is PPP.", "Ça, c'est PPP.")}
               </h2>
               <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "Lebanese plates and pitas to share, shish taouk and shawarma, plus subs, poutines and pizzas made with the same meats.",
-                  "Assiettes et pitas libanais à partager, shish taouk et shawarma, ainsi que sous-marins, poutines et pizzas faits avec les mêmes viandes.",
+                  "Pizza, chicken, poutine, subs, pita and wraps, Mexican plates and desserts — the kind of menu Montréal reaches for when the craving hits, in one order.",
+                  "Pizza, poulet, poutine, sous-marins, pitas et wraps, plats mexicains et desserts — le genre de menu que Montréal choisit quand l'envie frappe, en une seule commande.",
                 )}
               </p>
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
                 {[
-                  t("Plates to share", "Assiettes à partager"),
-                  t("Pitas", "Pitas"),
-                  t("Shish taouk", "Shish taouk"),
-                  t("Shawarma", "Shawarma"),
-                  t("Subs", "Sous-marins"),
-                  t("Poutine", "Poutine"),
                   t("Pizza", "Pizza"),
+                  t("Chicken", "Poulet"),
+                  t("Poutine", "Poutine"),
+                  t("Subs", "Sous-marins"),
+                  t("Pita / Wrap", "Pita / Wrap"),
+                  t("Mexican", "Mexicain"),
+                  t("Desserts", "Desserts"),
                 ].map((c) => (
                   <li
                     key={c}
@@ -240,7 +291,12 @@ function AboutPage() {
 
             {/* overlapping editorial food composition */}
             <Reveal delay={120} className="relative min-w-0">
-              <div className="no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0">
+              <div
+                role="region"
+                tabIndex={0}
+                aria-label={t("Food photos", "Photos des plats", "Fotos de los platos")}
+                className="focus-ppp no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0"
+              >
                 <figure className="food-pop relative w-[70vw] shrink-0 overflow-hidden border border-border sm:w-80 lg:w-[78%]">
                   <img
                     src={foodPizza}
@@ -285,18 +341,33 @@ function AboutPage() {
         <section className="border-y border-border bg-card/40">
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal className="max-w-2xl">
-              <Eyebrow>{t("Where we cook", "Où on cuisine")}</Eyebrow>
+              <Eyebrow>{t("The road ahead", "La suite")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t("Two kitchens in Montréal", "Deux cuisines à Montréal")}
+                {t(
+                  "PPP isn't staying in one neighbourhood",
+                  "PPP ne reste pas dans un seul quartier",
+                )}
               </h2>
             </Reveal>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-6">
               <TimelineGroup
+                label={t("Past", "Passé")}
+                tone="past"
+                items={pastLocations}
+                note={t("Origin — closed", "Origine — fermé")}
+              />
+              <TimelineGroup
                 label={t("Now", "Maintenant")}
                 tone="now"
                 items={openLocations}
                 note={t("Open location", "Emplacement ouvert")}
+              />
+              <TimelineGroup
+                label={t("Next", "Prochain")}
+                tone="next"
+                items={comingSoonLocations}
+                note={t("Coming soon", "Bientôt")}
               />
             </div>
 
@@ -318,8 +389,8 @@ function AboutPage() {
             <Eyebrow>{t("Our neighbourhood", "Notre quartier")}</Eyebrow>
             <p className="mt-3 font-display text-2xl uppercase leading-[1.05] sm:text-3xl">
               {t(
-                "Pita Libanais cooks Lebanese food in Montréal, from NDG and Saint-Léonard.",
-                "Pita Libanais cuisine la nourriture libanaise à Montréal, depuis NDG et Saint-Léonard.",
+                "PPP started as a neighbourhood restaurant, and that local identity still shapes the brand as it grows.",
+                "PPP a commencé comme un restaurant de quartier, et cette identité locale façonne encore la marque en grandissant.",
               )}
             </p>
           </Reveal>
@@ -330,18 +401,16 @@ function AboutPage() {
           <div className="mx-auto max-w-[80rem] px-3 py-10 sm:px-6 lg:py-12">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Eyebrow>
-                  {t("Find Pita Libanais around the web", "Trouvez Pita Libanais sur le web")}
-                </Eyebrow>
+                <Eyebrow>{t("Find PPP around the web", "Trouvez PPP sur le web")}</Eyebrow>
                 <h2 className="mt-2 font-display text-3xl uppercase leading-[0.9] sm:text-4xl">
-                  {t("Where Pita Libanais already lives", "Où Pita Libanais est déjà présent")}
+                  {t("Where PPP already lives", "Où PPP est déjà présent")}
                 </h2>
               </div>
               <Link
                 to="/around-the-web"
                 className="cta-motion inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-xs uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
               >
-                {t("See Pita Libanais around the web", "Voir Pita Libanais sur le web")}
+                {t("See PPP around the web", "Voir PPP sur le web")}
                 <ArrowUpRight className="cta-arrow h-3.5 w-3.5" />
               </Link>
             </Reveal>
@@ -378,17 +447,14 @@ function AboutPage() {
         <section className="mx-auto grid max-w-[80rem] gap-3 px-3 py-10 sm:grid-cols-2 sm:px-6 lg:py-14">
           <CampaignPanel
             eyebrow={t("Franchise", "Franchise")}
-            title={t("Bring Pita Libanais to your city", "Amenez Pita Libanais dans votre ville")}
+            title={t("Bring PPP to your city", "Amenez PPP dans votre ville")}
             cta={t("Explore franchising", "Explorer la franchise")}
             to="/franchise"
             image={storefront}
           />
           <CampaignPanel
             eyebrow={t("Careers", "Carrières")}
-            title={t(
-              "Build the next Pita Libanais with us",
-              "Bâtissez le prochain Pita Libanais avec nous",
-            )}
+            title={t("Build the next PPP with us", "Bâtissez le prochain PPP avec nous")}
             cta={t("See open roles", "Voir les postes")}
             to="/careers"
             image={crew}
@@ -400,7 +466,7 @@ function AboutPage() {
         <section className="border-t border-border bg-card/40">
           <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-4 px-3 py-8 sm:px-6">
             <h2 className="font-display text-3xl uppercase leading-none sm:text-4xl">
-              {t("Craving Pita Libanais?", "Une envie de Pita Libanais ?")}
+              {t("Craving PPP?", "Une envie de PPP ?")}
             </h2>
             <div className="flex flex-wrap gap-3">
               <Link

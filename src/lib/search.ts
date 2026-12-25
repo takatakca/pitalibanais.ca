@@ -153,7 +153,8 @@ const ITEM_INDEX = new Map<string, ItemIndex>(
           .flatMap((g) => [
             g.labelEn,
             g.labelFr,
-            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr]),
+            g.labelEs ?? "",
+            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr, c.labelEs ?? ""]),
           ]),
       ),
     },
@@ -214,9 +215,7 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
     (i) => i.isAvailable && (!context.locationId || i.locationIds.includes(context.locationId)),
   );
 
-  const availableCategories = new Set(available.map((i) => i.categoryId));
   const scoredCats = categories
-    .filter((c) => availableCategories.has(c.id))
     .map((c) => ({ c, s: scoreCategory(c, terms) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s);
@@ -244,7 +243,7 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
     terms,
     categories: resultCats,
     items: scoredItems.map((x) => x.i),
-    related: categories.filter((c) => availableCategories.has(c.id) && relatedIds.has(c.id)),
+    related: categories.filter((c) => relatedIds.has(c.id)),
     isEmpty: resultCats.length === 0 && scoredItems.length === 0,
   };
 }

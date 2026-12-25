@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { NDG_LOCATION_ID } from "@/config/locations";
-import { DEFAULT_BRAND_ID, brandDishIds, getBrand } from "@/config/brands";
 import {
   deviceScope,
   mobileCatalog,
@@ -9,34 +7,38 @@ import {
 } from "@/lib/mobile/mobile-api.server";
 import { signOrderGrant, verifyOrderGrant } from "@/lib/security/order-access.server";
 import { appReturnUrls } from "@/lib/integration/providers/clover/orders";
+import { DEFAULT_BRAND_ID } from "@/config/brands";
 
 const KEY = "k".repeat(40);
 const OTHER = "o".repeat(40);
 
 describe("MontrealHub app catalog", () => {
-  const catalog = mobileCatalog("https://pitalibanais.ca", {
-    locationId: NDG_LOCATION_ID,
-    onlineOrdering: true,
-    interac: false,
-  });
+  const catalog = mobileCatalog("https://pppmtl.com", { onlineOrdering: true, interac: false });
 
   it("lists the real menu with absolute photo links", () => {
-    if (DEFAULT_BRAND_ID === "ppp") expect(catalog.items.length).toBeGreaterThan(100);
-    else expect(catalog.items).toHaveLength(brandDishIds(getBrand(DEFAULT_BRAND_ID)).length);
+    expect(catalog.items.length).toBeGreaterThan(100);
     for (const item of catalog.items) {
-      expect(item.image.startsWith("https://pitalibanais.ca/")).toBe(true);
+      // Photos réelles seulement : PPP héberge les siennes, le traiteur NOEL garde sa photo Clover.
+      expect(
+        item.image.startsWith("https://pppmtl.com/") ||
+          item.image.startsWith("https://cloverstatic.com/"),
+      ).toBe(true);
       expect(item.name.fr.length).toBeGreaterThan(0);
     }
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
   });
 
-  it("shows only restaurants served by this catalog, with rails pointing to menu items", () => {
-    expect(catalog.brands[0]?.id).toBe(DEFAULT_BRAND_ID);
-    if (DEFAULT_BRAND_ID === "ppp") expect(catalog.brands.length).toBe(17);
-    else {
-      expect(catalog.brands).toHaveLength(1);
-      expect(catalog.kitchens.map((k) => k.id)).toEqual(getBrand(DEFAULT_BRAND_ID).kitchens.map((k) => k.kitchen));
+  it("excludes retained unavailable deep links from the mobile catalog", () => {
+    const ids = new Set(catalog.items.map((item) => item.id));
+    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+      expect(ids.has(id), id).toBe(false);
     }
+    expect(ids.has("7up")).toBe(true);
+  });
+
+  it("shows every brand, default brand first, with rails pointing to menu items", () => {
+    expect(catalog.brands[0]?.id).toBe(DEFAULT_BRAND_ID);
+    expect(catalog.brands.length).toBe(17);
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
@@ -44,17 +46,36 @@ describe("MontrealHub app catalog", () => {
     }
   });
 
-  it("uses the Pita artwork without assigning it to another brand", () => {
-    const logo = "https://pitalibanais.ca/brand/pita-libanais.webp";
-    expect(catalog.brands.filter((b) => b.logo === logo).map((b) => b.id)).toEqual(["pitalibanais"]);
+  it("keeps the app on the active kitchens and verified public listings", () => {
+    expect(catalog.kitchens.map((k) => k.id)).toEqual(["ndg", "st-leonard"]);
+    for (const brand of catalog.brands) {
+      expect(
+        brand.kitchens.every((k) => catalog.kitchens.some((entry) => entry.id === k.kitchen)),
+      ).toBe(true);
+      expect(JSON.stringify(brand.description)).not.toMatch(/Hochelaga/i);
+    }
+    expect(catalog.brands.find((b) => b.id === "inntime")?.url).toBe(
+      "https://pppmtl.com/marques/inntime",
+    );
+    expect(catalog.brands.find((b) => b.id === "popoulet")?.kitchens.map((k) => k.kitchen)).toEqual(
+      ["st-leonard"],
+    );
+    expect(catalog.brands[0]?.kitchens.flatMap((k) => k.links)).toEqual([]);
+    expect(catalog.locations[0]?.marketplaces.map((m) => m.id)).toContain("doordash");
   });
 
-  it("returns the approved kitchen hours in the Pita Libanais app", () => {
-    if (DEFAULT_BRAND_ID === "pitalibanais") {
-      expect(catalog.kitchens.map((k) => k.hours)).toEqual([
-        { opens: "11:00", closes: "23:00" },
-        { opens: "11:00", closes: "23:00" },
-      ]);
+  it("excludes inactive or mismatched listings and keeps the correct merchant IDs", () => {
+    const links = catalog.brands.flatMap((b) => b.kitchens.flatMap((k) => k.links));
+    expect(JSON.stringify(links)).not.toMatch(
+      /34525477|32501399|uqIfuehDRmeJXh_n09uwzg|hochelaga/i,
+    );
+    for (const end of [
+      "bin-molle-%26-bin-dure-saint-leonard/dlawVUjRX0ampyoNI2aMCw",
+      "gateaux-montreal-saint-leonard/1OAMUJcfXrSvotSCMfmKSA",
+    ]) {
+      expect(links.some((link) => link.url.en.endsWith(end) && link.url.fr.endsWith(end))).toBe(
+        true,
+      );
     }
   });
 
@@ -63,47 +84,10 @@ describe("MontrealHub app catalog", () => {
     expect(text).not.toMatch(/token|secret|merchant/i);
   });
 
-  it("ties every advertised delivery location to the active checkout store", () => {
-    expect(catalog.checkout.locationId).toBe(NDG_LOCATION_ID);
-    expect(catalog.checkout.deliveryLocationSlugs).toEqual(["ndg"]);
-    expect(catalog.locations.filter((l) => l.delivery)).toMatchObject([
-      { id: NDG_LOCATION_ID, slug: "ndg" },
-    ]);
-  });
-
-  it.each([null, "loc-saint-leonard", "unknown"])(
-    "keeps the menu readable but disables checkout for %s despite stale flags",
-    (locationId) => {
-      const view = mobileCatalog("https://pitalibanais.ca", {
-        locationId,
-        onlineOrdering: true,
-        interac: true,
-      });
-      expect(view.checkout).toMatchObject({
-        locationId: null,
-        onlineOrdering: false,
-        card: false,
-        interac: false,
-        deliveryLocationSlugs: [],
-        deliveryAreas: [],
-      });
-      expect(view.locations.every((l) => !l.delivery)).toBe(true);
-      expect(view.items.length).toBe(catalog.items.length);
-      expect(view.items.every((i) => !i.orderable)).toBe(true);
-    },
-  );
-
   it("turns Interac off when online ordering is off", () => {
-    const off = mobileCatalog("https://pitalibanais.ca", {
-      locationId: NDG_LOCATION_ID,
-      onlineOrdering: false,
-      interac: true,
-    });
+    const off = mobileCatalog("https://pppmtl.com", { onlineOrdering: false, interac: true });
     expect(off.checkout.interac).toBe(false);
     expect(off.checkout.card).toBe(false);
-    expect(off.items.length).toBe(catalog.items.length);
-    expect(off.items.every((i) => !i.orderable)).toBe(true);
-    expect(catalog.items.some((i) => i.orderable)).toBe(true);
   });
 });
 
@@ -143,8 +127,8 @@ describe("MontrealHub app receipts", () => {
   });
 
   it("sends app payments back to the app page, never to the web receipt", () => {
-    const urls = appReturnUrls("https://pitalibanais.ca", "ord_abc12345");
-    expect(urls.success).toBe("https://pitalibanais.ca/app-return.html?order=ord_abc12345&paid=1");
+    const urls = appReturnUrls("https://pppmtl.com", "ord_abc12345");
+    expect(urls.success).toBe("https://pppmtl.com/app-return.html?order=ord_abc12345&paid=1");
     expect(urls.cancel).toContain("payment=cancelled");
   });
 });

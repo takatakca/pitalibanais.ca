@@ -11,9 +11,9 @@ import { getAdminOrders, type AdminOrderRow } from "@/lib/orders/orders.function
 export const Route = createFileRoute("/admin/orders")({
   head: () => ({
     meta: [
-      { title: "Orders monitor | Pita Libanais internal" },
+      { title: "Orders monitor | PPP internal" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "description", content: "Internal order engine monitor for Pita Libanais." },
+      { name: "description", content: "Internal order engine monitor for PPP Pizzeria." },
       { property: "og:title", content: "Orders monitor" },
       { property: "og:description", content: "Internal order engine monitor." },
       { property: "og:type", content: "website" },
@@ -48,7 +48,7 @@ function OrdersAdmin() {
       <header className="border border-border bg-card p-6">
         <div className="flex items-center justify-between gap-4">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            Pita Libanais internal
+            PPP internal
           </p>
           <button
             type="button"

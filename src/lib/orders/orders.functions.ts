@@ -12,19 +12,10 @@ import {
   isGuestOrderListInput,
   isGuestOrderReadInput,
 } from "./guest-request-input";
-import { safeCloverCheckoutUrl } from "./payment-links";
+import { matchesReceiptPhone } from "./receipt-phone";
+import { interacReceiptUrl, safeCloverCheckoutUrl, withoutPaymentLinks } from "./payment-links";
 import type { OrderError } from "./errors";
 import type { InternalOrder, OrderStatus, OrderType } from "./types";
-
-/** Interac's payment page from BMO, only as an https link (never a script or another scheme). */
-function safePayUrl(url: string | null | undefined): string | null {
-  try {
-    const u = new URL(url ?? "");
-    return u.protocol === "https:" ? u.toString() : null;
-  } catch {
-    return null;
-  }
-}
 
 export interface PlaceOrderInput {
   locationId: string;
@@ -106,13 +97,18 @@ export function toView(order: InternalOrder): OrderView {
     deliveryAddress: order.deliveryAddress,
     notes: order.notes,
     paymentStatus: order.paymentStatus,
-    paymentUrl: order.paymentStatus === "UNPAID" ? safeCloverCheckoutUrl(order.paymentUrl) : null,
+    paymentUrl:
+      order.status === "SUBMITTED" &&
+      order.paymentStatus === "UNPAID" &&
+      order.paymentMethod !== "INTERAC"
+        ? safeCloverCheckoutUrl(order.paymentUrl)
+        : null,
     paymentMethod: order.paymentMethod ?? "CARD",
     interac: order.interac
       ? {
           status: order.interac.status,
           amount: order.interac.amount,
-          payUrl: safePayUrl(order.interac.bmo?.gatewayUrl),
+          payUrl: interacReceiptUrl(order),
           viaBmo: Boolean(order.interac.bmo && order.interac.bmo.status !== "error"),
         }
       : null,
@@ -177,7 +173,11 @@ export const placeOrder = createServerFn({ method: "POST" })
     grantOrderAccess(created.data.id);
     const submitted = await submitOrder(created.data.id);
     if (!submitted.ok) {
-      return { ok: false, order: toView(created.data), error: submitted.error };
+      return {
+        ok: false,
+        order: toView(withoutPaymentLinks(created.data)),
+        error: submitted.error,
+      };
     }
     // The stored order for this same cart may be an earlier one (resubmitted across a restart).
     if (submitted.data.id !== created.data.id) grantOrderAccess(submitted.data.id);
@@ -211,15 +211,14 @@ export const listMyOrders = createServerFn({ method: "POST" })
     const { getOrderById: findOrder, listOrdersOfTakatakCustomer } =
       await import("./order-service");
     const { currentTakatakCustomer } = await import("@/lib/security/takatak-auth.server");
-    const phone = data.phone?.replace(/\D/g, "") ?? "";
     // This browser's receipts, plus every order of the signed-in TAKATAK customer (any device).
     const signedIn = currentTakatakCustomer();
     const byId = new Map<string, InternalOrder>();
     for (const o of await Promise.all(readableOrderIds().map(findOrder))) if (o) byId.set(o.id, o);
     if (signedIn)
       for (const o of await listOrdersOfTakatakCustomer(signedIn.sub)) byId.set(o.id, o);
-    const orders = [...byId.values()].filter(
-      (o) => !phone || (o.customer.phone ?? "").replace(/\D/g, "") === phone,
+    const orders = [...byId.values()].filter((o) =>
+      matchesReceiptPhone(o.customer.phone, data.phone),
     );
     return { orders: orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(toView) };
   });

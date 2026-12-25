@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { MessageCircleQuestion } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -11,19 +12,23 @@ import { usePPP } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/faq")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/support" });
+    }
+  },
   head: () => ({
     meta: [
-      { title: "FAQ | Pita Libanais Montréal" },
+      { title: "FAQ | PPP Pizzeria Montréal" },
       {
         name: "description",
         content:
-          "Answers about ordering, pickup, delivery, accounts, rewards, gift cards, locations and careers at Pita Libanais.",
+          "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at PPP Pizzeria.",
       },
-      { property: "og:title", content: "Pita Libanais FAQ" },
+      { property: "og:title", content: "PPP FAQ" },
       {
         property: "og:description",
-        content:
-          "Searchable answers about ordering, delivery, accounts and Pita Libanais locations.",
+        content: "Searchable answers about ordering, delivery, accounts and PPP locations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

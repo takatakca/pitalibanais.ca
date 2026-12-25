@@ -1,5 +1,4 @@
-import { PITA_CONTACT_EMAIL } from "@/config/brands";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -11,20 +10,26 @@ import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import crew from "@/assets/team-crew.jpg";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/careers")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/contact" });
+    }
+  },
   head: () => ({
     meta: [
-      { title: "Carrières chez Pita Libanais | Montréal" },
+      { title: "Careers at PPP Pizzeria | Work With PPP" },
       {
         name: "description",
         content:
-          "Renseignez-vous sur les postes en cuisine, au comptoir et en livraison chez Pita Libanais à Montréal. Retrouvez le courriel pour proposer votre candidature.",
+          "Kitchen, counter and delivery roles at PPP Pizzeria Montréal. See what it's like to work with PPP and how to apply.",
       },
-      { property: "og:title", content: "Carrières chez Pita Libanais" },
+      { property: "og:title", content: "Careers at PPP Pizzeria" },
       {
         property: "og:description",
-        content: "Cuisine, comptoir et livraison chez Pita Libanais à Montréal.",
+        content: "Work with PPP — kitchen, counter and delivery roles.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -38,8 +43,8 @@ export const Route = createFileRoute("/careers")({
 const roles = [
   {
     icon: ChefHat,
-    en: { t: "Kitchen", d: "Line cooks and prep, grill, pita and fry stations." },
-    fr: { t: "Cuisine", d: "Cuisiniers et préparation, grill, pitas et friture." },
+    en: { t: "Kitchen", d: "Line cooks and prep, rotisserie, pizza and fry stations." },
+    fr: { t: "Cuisine", d: "Cuisiniers et préparation, rôtisserie, pizza et friture." },
   },
   {
     icon: Users,
@@ -65,11 +70,8 @@ const roles = [
   },
   {
     icon: Wrench,
-    en: { t: "Management", d: "Shift leads and store management across Pita Libanais locations." },
-    fr: {
-      t: "Gestion",
-      d: "Chefs de quart et gestion de commerce dans les emplacements Pita Libanais.",
-    },
+    en: { t: "Management", d: "Shift leads and store management across PPP locations." },
+    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans les emplacements PPP." },
   },
 ];
 
@@ -92,7 +94,7 @@ function CareersPage() {
               {t("Careers", "Carrières")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Work with Pita Libanais", "Travaillez chez Pita Libanais")}
+              {t("Work with PPP", "Travaillez chez PPP")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
@@ -134,15 +136,15 @@ function CareersPage() {
           <div className="mx-auto max-w-[70rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal className="max-w-2xl">
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Life at Pita Libanais", "La vie chez Pita Libanais")}
+                {t("Life at PPP", "La vie chez PPP")}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t("Real kitchens, real teams", "De vraies cuisines, de vraies équipes")}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "Pita Libanais crews cook shish taouk, shawarma and pitas to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
-                  "Les équipes Pita Libanais cuisinent shish taouk, shawarma et pitas sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
+                  "PPP crews cook rotisserie, pizza and poutine to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
+                  "Les équipes PPP cuisinent rôtisserie, pizza et poutine sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
                 )}
               </p>
             </Reveal>
@@ -152,25 +154,18 @@ function CareersPage() {
         <section className="mx-auto max-w-[40rem] px-3 py-12 sm:px-6 lg:py-16">
           <Reveal>
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Apply", "Postuler")}
+              {t("Careers", "Carrières", "Empleo")}
             </p>
             <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-5xl">
-              {t("Send us your application", "Envoyez-nous votre candidature")}
+              {t("Ask how to apply", "Comment postuler", "Cómo postularte")}
             </h2>
           </Reveal>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {t(
-              "In your email, include the role and location that interest you.",
-              "Dans votre courriel, indiquez le poste et la succursale qui vous intéressent.",
-              "Indica en tu correo el puesto y la sucursal que te interesan.",
-            )}
-          </p>
-          <a
-            href={`mailto:${PITA_CONTACT_EMAIL}?subject=Candidature`}
-            className="mt-4 inline-flex break-all border border-border bg-card px-4 py-3 text-sm font-semibold focus-ppp"
+          <Link
+            to="/contact"
+            className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
           >
-            {PITA_CONTACT_EMAIL}
-          </a>
+            {t("Contact PPP", "Contacter PPP", "Contactar PPP")}
+          </Link>
         </section>
       </main>
       <PPPFooter />

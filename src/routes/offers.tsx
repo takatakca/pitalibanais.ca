@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { currentBrand } from "@/lib/brand/current";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -13,18 +14,23 @@ import { orderSearch } from "@/lib/order-links";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/offers")({
+  beforeLoad: () => {
+    if (currentBrand().id === "pitalibanais") {
+      throw redirect({ to: "/menu" });
+    }
+  },
   head: () => ({
     meta: [
-      { title: "Offers & Deals | Pita Libanais NDG Montréal" },
+      { title: "Offers & Deals | PPP Pizzeria NDG Montréal" },
       {
         name: "description",
         content:
-          "Every current Pita Libanais NDG discount in one place — promotions on Lebanese plates, pitas and more, for pickup or delivery from 6280 Av. Somerled.",
+          "Every current PPP NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
       },
-      { property: "og:title", content: "Offers & Deals | Pita Libanais NDG" },
+      { property: "og:title", content: "Offers & Deals | PPP Pizzeria NDG" },
       {
         property: "og:description",
-        content: "All current Pita Libanais Notre-Dame-de-Grâce discounts, straight from the menu.",
+        content: "All current PPP Notre-Dame-de-Grâce discounts, straight from the menu.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },

@@ -42,10 +42,10 @@ export function AuthShell({
         {/* Desktop brand panel */}
         <aside className="relative hidden overflow-hidden bg-primary p-10 lg:block">
           <p className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            Pita Libanais {pppBusiness.shortLocationName}
+            PPP {pppBusiness.shortLocationName}
           </p>
           <h2 className="mt-2 font-display text-6xl uppercase leading-[0.85] text-primary-foreground">
-            {t("Your Pita Libanais.", "Votre Pita Libanais.")}
+            {t("Your PPP.", "Votre PPP.")}
             <br />
             {t("Ready when you are.", "Prêt quand vous l'êtes.")}
           </h2>
@@ -83,7 +83,7 @@ export function AuthShell({
           <div className="mt-5 max-w-md">{children}</div>
           <p className="mt-6 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
             <Link to="/" className="focus-ppp underline">
-              {t("Back to Pita Libanais", "Retour à Pita Libanais")}
+              {t("Back to PPP", "Retour à PPP")}
             </Link>
           </p>
         </section>
