@@ -16,7 +16,7 @@ function signedCookie() {
 }
 
 function request(cookie?: string) {
-  return new Request("https://pppmtl.com/dev/menu-audit", {
+  return new Request("https://pitalibanais.ca/dev/menu-audit", {
     headers: cookie ? { cookie } : {},
   });
 }
@@ -33,6 +33,9 @@ describe("internal /dev route access control", () => {
       "/%64ev/menu-audit",
       "/dev%2Fmenu-audit",
       "/dev%252Fmenu-audit",
+      "/dev%25252Fmenu-audit",
+      "/dev%5Cmenu-audit",
+      "/dev/%ZZ",
     ]) {
       expect(isProtectedDevPath(path)).toBe(true);
     }
