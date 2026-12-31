@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { applyHttpSecurityHeaders } from "../http-response-headers.server";
 
 function request(path: string, method = "GET") {
-  return new Request(`https://pppmtl.com${path}`, { method });
+  return new Request(`https://pitalibanais.ca${path}`, { method });
 }
 
-describe("PPP HTTP security response baseline", () => {
+describe("Pita Libanais HTTP security response baseline", () => {
   it("protects public SSR against clickjacking/MIME sniffing without blocking scripts", () => {
-    const original = new Response("<h1>PPP</h1>", {
+    const original = new Response("<h1>Pita Libanais</h1>", {
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=60",
@@ -33,6 +33,12 @@ describe("PPP HTTP security response baseline", () => {
     "/%61dmin/orders",
     "/admin%252Forders",
     "/%64ev%2fmenu-audit",
+    "/_server",
+    "/_server/functions",
+    "/admin%25252Forders",
+    "/admin%5Corders",
+    "/admin/%ZZ",
+    "/ADMIN/orders",
   ])("keeps sensitive page %s out of caches and search engines", (path) => {
     const result = applyHttpSecurityHeaders(
       request(path),
@@ -47,6 +53,8 @@ describe("PPP HTTP security response baseline", () => {
       { path: "/api/public/webhooks/clover", method: "GET", response: new Response("ok") },
       { path: "/menu", method: "POST", response: new Response("ok") },
       { path: "/menu", method: "GET", response: new Response("oops", { status: 500 }) },
+      { path: "/menu", method: "GET", response: new Response("unauthorized", { status: 401 }) },
+      { path: "/menu", method: "GET", response: new Response("forbidden", { status: 403 }) },
       {
         path: "/menu",
         method: "GET",
@@ -79,6 +87,15 @@ describe("PPP HTTP security response baseline", () => {
     expect(result.headers.getSetCookie()).toHaveLength(2);
   });
 
+  it("preserves public cache policy for HEAD responses", () => {
+    const response = new Response(null, {
+      headers: { "cache-control": "public, max-age=60" },
+    });
+    const result = applyHttpSecurityHeaders(request("/menu", "HEAD"), response);
+    expect(result.headers.get("cache-control")).toBe("public, max-age=60");
+    expect(result.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
   it("adds only a frame-ancestors directive if another CSP already exists", () => {
     const response = new Response("ok", {
       headers: { "content-security-policy": "default-src 'self'; img-src https:" },
@@ -89,10 +106,10 @@ describe("PPP HTTP security response baseline", () => {
   });
 
   it("retains immutable redirect Location and status without throwing", () => {
-    const response = Response.redirect("https://pppmtl.com/admin/sign-in", 302);
+    const response = Response.redirect("https://pitalibanais.ca/admin/sign-in", 302);
     const result = applyHttpSecurityHeaders(request("/admin/orders"), response);
     expect(result.status).toBe(302);
-    expect(result.headers.get("location")).toBe("https://pppmtl.com/admin/sign-in");
+    expect(result.headers.get("location")).toBe("https://pitalibanais.ca/admin/sign-in");
     expect(result.headers.get("cache-control")).toBe("no-store");
     expect(result.headers.get("x-frame-options")).toBe("SAMEORIGIN");
   });
