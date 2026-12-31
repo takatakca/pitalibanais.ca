@@ -122,4 +122,14 @@ jobs:
       - name: Prove durable Clover orders and courier dispatch on PostgreSQL as the limited role
         env:
           PPP_TEST_DATABASE_URL: postgres://ppp_ci_role:ppp-ci-tenant-test-password@127.0.0.1:5432/postgres
-        run: bunx vitest run src/lib/orders/__tests__/durable-orders.pg.test.ts src/lib/delivery/__tests__/dispatch.pg.test.ts src/lib/payments/__tests__/interac.pg.test.ts src/lib/payments/bmo/__tests__/bmo.pg.test.ts
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${PPP_TEST_DATABASE_URL:?Missing PostgreSQL test connection}"
+          shopt -s globstar nullglob
+          tests=(src/**/*.pg.test.ts)
+          if (( ${#tests[@]} == 0 )); then
+            echo "::error::No PostgreSQL test files found under src"
+            exit 1
+          fi
+          bunx vitest run "${tests[@]}"
